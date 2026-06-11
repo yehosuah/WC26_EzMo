@@ -1,0 +1,22 @@
+= AFC Asian Cup qualification 2018
+
+# Date       Thu Mar 22 - Tue Mar 27 2018 (5d)
+# Teams      24
+# Matches    13
+
+Thu Mar 22
+  Kyrgyzstan             5-1 Myanmar                  @ Incheon, South Korea
+Tue Mar 27
+  Afghanistan            2-1 Cambodia                 @ Dushanbe, Tajikistan
+  Bahrain                4-0 Turkmenistan             @ Riffa, Bahrain
+  Myanmar                1-0 Macau                    @ Yangon, Myanmar
+  Jordan                 1-1 Vietnam                  @ Amman, Jordan
+  North Korea            2-0 Hong Kong                @ Pyongyang, North Korea
+  Kyrgyzstan             2-1 India                    @ Bishkek, Kyrgyzstan
+  Lebanon                2-1 Malaysia                 @ Beirut, Lebanon
+  Maldives               7-0 Bhutan                   @ Malé, Maldives
+  Oman                   1-0 Palestine                @ Muscat, Oman
+  Philippines            2-1 Tajikistan               @ Manila, Philippines
+  Taiwan                 1-0 Singapore                @ Taipei, Taiwan
+  Yemen                  2-1 Nepal                    @ Doha, Qatar
+

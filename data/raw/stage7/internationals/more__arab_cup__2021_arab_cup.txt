@@ -1,0 +1,49 @@
+= Arab Cup 2021
+
+# Date       Tue Nov 30 - Sat Dec 18 2021 (18d)
+# Teams      16
+# Matches    32
+
+Tue Nov 30
+  Iraq                   1-1 Oman                     @ Al Wakrah, Qatar
+  Qatar                  1-0 Bahrain                  @ Al Khor, Qatar
+  Tunisia                5-1 Mauritania               @ Al Rayyan, Qatar
+  United Arab Emirates   2-1 Syria                    @ Doha, Qatar
+Wed Dec 1
+  Morocco                4-0 Palestine                @ Al Wakrah, Qatar
+  Saudi Arabia           0-1 Jordan                   @ Al Rayyan, Qatar
+  Algeria                4-0 Sudan                    @ Al Rayyan, Qatar
+  Egypt                  1-0 Lebanon                  @ Doha, Qatar
+Fri Dec 3
+  Bahrain                0-0 Iraq                     @ Doha, Qatar
+  Qatar                  2-1 Oman                     @ Al Rayyan, Qatar
+  Mauritania             0-1 United Arab Emirates     @ Doha, Qatar
+  Syria                  2-0 Tunisia                  @ Al Khor, Qatar
+Sat Dec 4
+  Jordan                 0-4 Morocco                  @ Al Rayyan, Qatar
+  Palestine              1-1 Saudi Arabia             @ Al Rayyan, Qatar
+  Lebanon                0-2 Algeria                  @ Al Wakrah, Qatar
+  Sudan                  0-5 Egypt                    @ Doha, Qatar
+Mon Dec 6
+  Oman                   3-0 Bahrain                  @ Al Rayyan, Qatar
+  Qatar                  3-0 Iraq                     @ Al Khor, Qatar
+  Syria                  1-2 Mauritania               @ Al Wakrah, Qatar
+  Tunisia                1-0 United Arab Emirates     @ Doha, Qatar
+Tue Dec 7
+  Jordan                 5-1 Palestine                @ Doha, Qatar
+  Morocco                1-0 Saudi Arabia             @ Doha, Qatar
+  Algeria                1-1 Egypt                    @ Al Wakrah, Qatar
+  Lebanon                1-0 Sudan                    @ Al Rayyan, Qatar
+Fri Dec 10
+  Tunisia                2-1 Oman                     @ Al Rayyan, Qatar
+  Qatar                  5-0 United Arab Emirates     @ Al Khor, Qatar
+Sat Dec 11
+  Egypt                  3-1 Jordan                   @ Al Wakrah, Qatar
+  Morocco                2-2 Algeria                  @ Doha, Qatar   [Algeria wins on penalties]
+Wed Dec 15
+  Tunisia                1-0 Egypt                    @ Doha, Qatar
+  Qatar                  1-2 Algeria                  @ Doha, Qatar
+Sat Dec 18
+  Qatar                  0-0 Egypt                    @ Doha, Qatar   [Qatar wins on penalties]
+  Tunisia                0-2 Algeria                  @ Al Khor, Qatar
+

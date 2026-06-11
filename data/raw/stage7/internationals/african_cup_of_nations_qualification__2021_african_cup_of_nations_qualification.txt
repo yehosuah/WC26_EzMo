@@ -1,0 +1,63 @@
+= African Cup of Nations qualification 2021
+
+# Date       Wed Mar 24 - Tue Jun 15 2021 (83d)
+# Teams      48
+# Matches    48
+
+Wed Mar 24
+  Chad                   0-3 Namibia                  @ N'Djamena, Chad
+  Guinea                 1-0 Mali                     @ Clermont-Ferrand, France
+  South Sudan            0-1 Malawi                   @ Omdurman, Sudan
+  Uganda                 0-0 Burkina Faso             @ Kampala, Uganda
+  São Tomé and Príncipe  0-2 Sudan                    @ São Tomé, São Tomé and Príncipe
+  Rwanda                 1-0 Mozambique               @ Kigali, Rwanda
+  Ethiopia               4-0 Madagascar               @ Bahir Dar, Ethiopia
+Thu Mar 25
+  South Africa           1-1 Ghana                    @ Johannesburg, South Africa
+  Gambia                 1-0 Angola                   @ Bakau, Gambia
+  Gabon                  3-0 DR Congo                 @ Franceville, Gabon
+  Comoros                0-0 Togo                     @ Moroni, Comoros
+  Kenya                  1-1 Egypt                    @ Nairobi, Kenya
+  Botswana               0-1 Zimbabwe                 @ Francistown, Botswana
+  Zambia                 3-3 Algeria                  @ Lusaka, Zambia
+  Equatorial Guinea      1-0 Tanzania                 @ Malabo, Equatorial Guinea
+  Libya                  2-5 Tunisia                  @ Benina, Libya
+Fri Mar 26
+  Burundi                2-2 Central African Republic   @ Bujumbura, Burundi
+  Mauritania             0-0 Morocco                  @ Nouakchott, Mauritania
+  Cape Verde             3-1 Cameroon                 @ Praia, Cape Verde
+  Eswatini               1-3 Guinea-Bissau            @ Manzini, Eswatini
+  Congo                  0-0 Senegal                  @ Brazzaville, Congo
+  Niger                  0-3 Ivory Coast              @ Lomé, Togo
+Sat Mar 27
+  Lesotho                0-0 Sierra Leone             @ Maseru, Lesotho
+  Benin                  0-1 Nigeria                  @ Porto-Novo, Benin
+Sun Mar 28
+  Namibia                2-1 Guinea                   @ Windhoek, Namibia
+  Mali                   3-0 Chad                     @ Bamako, Mali
+  Ghana                  3-1 São Tomé and Príncipe    @ Cape Coast, Ghana
+  Sudan                  2-0 South Africa             @ Omdurman, Sudan
+  Tunisia                2-1 Equatorial Guinea        @ Radès, Tunisia
+  Tanzania               1-0 Libya                    @ Dar es Salaam, Tanzania
+Mon Mar 29
+  Burkina Faso           1-0 South Sudan              @ Ouagadougou, Burkina Faso
+  Malawi                 1-0 Uganda                   @ Lilongwe, Malawi
+  Angola                 2-0 Gabon                    @ Luanda, Angola
+  DR Congo               1-0 Gambia                   @ Kinshasa, DR Congo
+  Togo                   1-2 Kenya                    @ Lomé, Togo
+  Egypt                  4-0 Comoros                  @ Cairo, Egypt
+  Algeria                5-0 Botswana                 @ Algiers, Algeria
+  Zimbabwe               0-2 Zambia                   @ Harare, Zimbabwe
+Tue Mar 30
+  Central African Republic 0-1 Mauritania               @ Bangui, Central African Republic
+  Morocco                1-0 Burundi                  @ Rabat, Morocco
+  Cameroon               0-0 Rwanda                   @ Douala, Cameroon
+  Mozambique             0-1 Cape Verde               @ Maputo, Mozambique
+  Guinea-Bissau          3-0 Congo                    @ Bissau, Guinea-Bissau
+  Senegal                1-1 Eswatini                 @ Thiès, Senegal
+  Ivory Coast            3-1 Ethiopia                 @ Abidjan, Ivory Coast
+  Madagascar             0-0 Niger                    @ Toamasina, Madagascar
+  Nigeria                3-0 Lesotho                  @ Lagos, Nigeria
+Tue Jun 15
+  Sierra Leone           1-0 Benin                    @ Conakry, Guinea
+

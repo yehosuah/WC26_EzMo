@@ -1,0 +1,19 @@
+= Gold Cup qualification 2023
+
+# Date       Fri Jun 16 - Tue Jun 20 2023 (4d)
+# Teams      12
+# Matches    9
+
+Fri Jun 16
+  Antigua and Barbuda    0-5 Guadeloupe               @ Fort Lauderdale, United States
+  Martinique             3-1 Saint Lucia              @ Fort Lauderdale, United States
+  Curaçao                1-1 Saint Kitts and Nevis    @ Fort Lauderdale, United States   [Saint Kitts and Nevis wins on penalties]
+Sat Jun 17
+  Guyana                 1-1 Grenada                  @ Fort Lauderdale, United States   [Guyana wins on penalties]
+  Suriname               0-0 Puerto Rico              @ Fort Lauderdale, United States   [Puerto Rico wins on penalties]
+  French Guiana          4-1 Sint Maarten             @ Fort Lauderdale, United States
+Tue Jun 20
+  Guadeloupe             2-0 Guyana                   @ Fort Lauderdale, United States
+  Martinique             2-0 Puerto Rico              @ Fort Lauderdale, United States
+  Saint Kitts and Nevis  1-1 French Guiana            @ Fort Lauderdale, United States   [Saint Kitts and Nevis wins on penalties]
+

@@ -1,0 +1,15 @@
+= Morocco, Capital of African Football 2026
+
+# Date       Fri Mar 27 - Tue Mar 31 2026 (4d)
+# Teams      6
+# Matches    6
+
+Fri Mar 27
+  Guinea                 2-2 Togo                     @ Rabat, Morocco
+  Liberia                0-1 Benin                    @ Casablanca, Morocco
+  Libya                  0-0 Niger                    @ Casablanca, Morocco
+Tue Mar 31
+  Benin                  1-0 Guinea                   @ Casablanca, Morocco
+  Liberia                2-2 Libya                    @ Casablanca, Morocco
+  Niger                  0-1 Togo                     @ Casablanca, Morocco
+

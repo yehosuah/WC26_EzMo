@@ -1,0 +1,437 @@
+= Friendly 2022
+
+# Date       Sun Jan 2 - Fri Dec 30 2022 (362d)
+# Teams      182
+# Matches    348
+
+Sun Jan 2
+  Gabon                  0-3 Burkina Faso             @ Dubai, United Arab Emirates
+  Sudan                  0-0 Zimbabwe                 @ Yaoundé, Cameroon
+Mon Jan 3
+  Rwanda                 3-0 Guinea                   @ Kigali, Rwanda
+Tue Jan 4
+  Mauritania             1-1 Gabon                    @ Dubai, United Arab Emirates
+Wed Jan 5
+  Algeria                3-0 Ghana                    @ Al Rayyan, Qatar
+Thu Jan 6
+  Rwanda                 0-2 Guinea                   @ Kigali, Rwanda
+Wed Jan 12
+  Iceland                1-1 Uganda                   @ Belek, Turkey
+Sat Jan 15
+  South Korea            5-1 Iceland                  @ Antalya, Turkey
+Sun Jan 16
+  Colombia               2-1 Honduras                 @ Fort Lauderdale, United States
+  Peru                   1-1 Panama                   @ Lima, Peru
+Tue Jan 18
+  Moldova                2-3 Uganda                   @ Belek, Turkey
+Thu Jan 20
+  South Korea            4-0 Moldova                  @ Antalya, Turkey
+  Peru                   3-0 Jamaica                  @ Lima, Peru
+Fri Jan 21
+  Bolivia                5-0 Trinidad and Tobago      @ Sucre, Bolivia
+  Iraq                   1-0 Uganda                   @ Baghdad, Iraq
+Thu Jan 27
+  Bahrain                3-1 Uganda                   @ Riffa, Bahrain
+  Indonesia              4-1 Timor-Leste              @ Gianyar, Indonesia
+  Uzbekistan             3-0 South Sudan              @ Dubai, United Arab Emirates
+Fri Jan 28
+  Jordan                 3-1 New Zealand              @ Abu Dhabi, United Arab Emirates
+  Suriname               1-0 Barbados                 @ Paramaribo, Suriname
+Sat Jan 29
+  Kuwait                 2-0 Libya                    @ Kuwait City, Kuwait
+  Nepal                  1-0 Mauritius                @ Kathmandu, Nepal
+  Nicaragua              4-0 Belize                   @ Managua, Nicaragua
+Sun Jan 30
+  Indonesia              3-0 Timor-Leste              @ Gianyar, Indonesia
+Tue Feb 1
+  Bahrain                1-0 DR Congo                 @ Riffa, Bahrain
+  Kuwait                 0-2 Libya                    @ Kuwait City, Kuwait
+  Nepal                  1-0 Mauritius                @ Kathmandu, Nepal
+  Nicaragua              1-1 Belize                   @ Managua, Nicaragua
+  Suriname               2-1 Guyana                   @ Paramaribo, Suriname
+Fri Mar 18
+  Iraq                   3-1 Zambia                   @ Baghdad, Iraq
+Sat Mar 19
+  Mauritius              0-0 Seychelles               @ Saint Pierre, Mauritius
+Wed Mar 23
+  Bahrain                2-1 India                    @ Riffa, Bahrain
+  Gibraltar              0-0 Grenada                  @ Gibraltar, Gibraltar
+  Guinea-Bissau          3-0 Equatorial Guinea        @ Óbidos, Portugal
+  Guadeloupe             0-2 Cape Verde               @ Orléans, France
+  Laos                   1-0 Mongolia                 @ Vientiane, Laos
+  Malaysia               2-0 Philippines              @ Kallang, Singapore
+  Mozambique             1-1 Niger                    @ Nouakchott, Mauritania
+  Tanzania               3-1 Central African Republic   @ Dar es Salaam, Tanzania
+Thu Mar 24
+  Armenia                1-0 Montenegro               @ Yerevan, Armenia
+  Guatemala              1-0 Cuba                     @ Antigua Guatemala City, Guatemala
+  Hungary                0-1 Serbia                   @ Budapest, Hungary
+  Kosovo                 5-0 Burkina Faso             @ Pristina, Kosovo
+  Liberia                0-4 Benin                    @ Antalya, Turkey
+  Maldives               2-0 Bangladesh               @ Malé, Maldives
+  Scotland               1-1 Poland                   @ Glasgow, Scotland
+  Thailand               2-0 Nepal                    @ Chonburi, Thailand
+  Togo                   3-0 Sierra Leone             @ Antalya, Turkey
+Fri Mar 25
+  Andorra                1-0 Saint Kitts and Nevis    @ Andorra la Vella, Andorra
+  Bosnia and Herzegovina 0-1 Georgia                  @ Zenica, Bosnia and Herzegovina
+  Cape Verde             6-0 Liechtenstein            @ San Pedro del Pinatar, Spain
+  Comoros                2-1 Ethiopia                 @ Moroni, Comoros
+  Congo                  1-3 Zambia                   @ Antalya, Turkey
+  France                 2-1 Ivory Coast              @ Marseille, France
+  Latvia                 1-1 Kuwait                   @ Ta' Qali, Malta
+  Luxembourg             1-3 Northern Ireland         @ Luxembourg, Luxembourg
+  Malta                  1-0 Azerbaijan               @ Ta' Qali, Malta
+  Norway                 2-0 Slovakia                 @ Oslo, Norway
+  Romania                0-1 Greece                   @ Bucharest, Romania
+  San Marino             1-2 Lithuania                @ Serravalle, San Marino
+  South Africa           0-0 Guinea                   @ Kortrijk, Belgium
+  Trinidad and Tobago    9-0 Barbados                 @ Port of Spain, Trinidad and Tobago
+Sat Mar 26
+  Angola                 3-2 Guinea-Bissau            @ Óbidos, Portugal
+  Bahrain                1-0 Burundi                  @ Arad, Iran
+  Belarus                3-0 India                    @ Isa Town, Bahrain
+  Central African Republic 0-0 Sudan                    @ Dar es Salaam, Tanzania
+  Croatia                1-1 Slovenia                 @ Al Rayyan, Qatar
+  England                2-1 Switzerland              @ London, England
+  Finland                1-1 Iceland                  @ Murcia, Spain
+  Germany                2-0 Israel                   @ Sinsheim, Germany
+  Gibraltar              0-0 Faroe Islands            @ Gibraltar, Gibraltar
+  Libya                  2-1 Niger                    @ Nouakchott, Mauritania
+  Mauritania             2-1 Mozambique               @ Nouakchott, Mauritania
+  Netherlands            4-2 Denmark                  @ Amsterdam, Netherlands
+  Qatar                  2-1 Bulgaria                 @ Al Rayyan, Qatar
+  Republic of Ireland    2-2 Belgium                  @ Dublin, Republic of Ireland
+  Singapore              2-1 Malaysia                 @ Kallang, Singapore
+  Spain                  2-1 Albania                  @ Barcelona, Spain
+Sun Mar 27
+  Barbados               0-5 Guyana                   @ Port of Spain, Trinidad and Tobago
+  Belize                 0-3 Cuba                     @ Belmopan, Belize
+  Benin                  2-1 Zambia                   @ Antalya, Turkey
+  Guatemala              2-1 Haiti                    @ Fort Lauderdale, United States
+  Laos                   3-2 Brunei                   @ Vientiane, Laos
+  Liberia                0-1 Sierra Leone             @ Antalya, Turkey
+  Thailand               1-0 Suriname                 @ Pathum Thani, Thailand
+Mon Mar 28
+  Andorra                1-0 Grenada                  @ Andorra la Vella, Andorra
+  Cape Verde             2-0 San Marino               @ San Pedro del Pinatar, Spain
+  Montenegro             1-0 Greece                   @ Podgorica, Montenegro
+  Vanuatu                1-2 Fiji                     @ Doha, Qatar
+Tue Mar 29
+  Albania                0-0 Georgia                  @ Tirana, Albania
+  Angola                 0-0 Equatorial Guinea        @ Óbidos, Portugal
+  Austria                2-2 Scotland                 @ Vienna, Austria
+  Azerbaijan             0-1 Latvia                   @ Ta' Qali, Malta
+  Bahrain                0-1 Belarus                  @ Riffa, Bahrain
+  Bangladesh             0-0 Mongolia                 @ Sylhet, Bangladesh
+  Belgium                3-0 Burkina Faso             @ Anderlecht, Belgium
+  Bosnia and Herzegovina 1-0 Luxembourg               @ Zenica, Bosnia and Herzegovina
+  Congo                  1-2 Sierra Leone             @ Antalya, Turkey
+  Croatia                2-1 Bulgaria                 @ Al Rayyan, Qatar
+  Denmark                3-0 Serbia                   @ Copenhagen, Denmark
+  England                3-0 Ivory Coast              @ London, England
+  Faroe Islands          1-0 Liechtenstein            @ San Pedro del Pinatar, Spain
+  Finland                0-2 Slovakia                 @ Murcia, Spain
+  France                 5-0 South Africa             @ Villeneuve D'Ascq, Algeria
+  Israel                 2-2 Romania                  @ Netanya, Israel
+  Liberia                1-2 Burundi                  @ Antalya, Turkey
+  Malta                  2-0 Kuwait                   @ Ta' Qali, Malta
+  Mauritania             2-0 Libya                    @ Nouakchott, Mauritania
+  Netherlands            1-1 Germany                  @ Amsterdam, Netherlands
+  Northern Ireland       0-1 Hungary                  @ Belfast, Northern Ireland
+  Norway                 9-0 Armenia                  @ Oslo, Norway
+  Qatar                  0-0 Slovenia                 @ Al Rayyan, Qatar
+  Republic of Ireland    1-0 Lithuania                @ Dublin, Republic of Ireland
+  Singapore              2-0 Philippines              @ Kallang, Singapore
+  Spain                  5-0 Iceland                  @ La Coruña, Spain
+  Switzerland            1-1 Kosovo                   @ Zürich, Switzerland
+  Tanzania               1-1 Sudan                    @ Dar es Salaam, Tanzania
+  Togo                   1-1 Benin                    @ Antalya, Turkey
+  Trinidad and Tobago    1-1 Guyana                   @ Port of Spain, Trinidad and Tobago
+  Turkey                 2-3 Italy                    @ Konya, Turkey
+  Wales                  1-1 Czech Republic           @ Cardiff, Wales
+Sun Apr 24
+  El Salvador            0-4 Guatemala                @ San Jose, United States
+Wed Apr 27
+  Mexico                 0-0 Guatemala                @ Orlando, United States
+Thu May 12
+  Bahamas                4-2 Turks and Caicos Islands   @ Nassau, Bahamas
+  Dominica               2-1 Saint Vincent and the Grenadines   @ Roseau, Dominica
+Sat May 14
+  Bahamas                1-2 Turks and Caicos Islands   @ Nassau, Bahamas
+Sun May 15
+  Dominica               3-1 Saint Vincent and the Grenadines   @ Roseau, Dominica
+Tue May 24
+  Mozambique             0-1 Eswatini                 @ Maputo, Mozambique
+  Thailand               3-1 Bahrain                  @ Bangkok, Thailand
+Fri May 27
+  Bahrain                2-0 Myanmar                  @ Pathum Thani, Thailand
+  Malaysia               4-0 Brunei                   @ Kuala Lumpur, Malaysia
+  Thailand               1-0 Turkmenistan             @ Sisaket, Thailand
+Sat May 28
+  Ethiopia               1-1 Lesotho                  @ Adama, Ethiopia
+  India                  0-2 Jordan                   @ Doha, Qatar
+  Mexico                 2-1 Nigeria                  @ Arlington, United States
+Sun May 29
+  United Arab Emirates   1-1 Gambia                   @ Dubai, United Arab Emirates
+Mon May 30
+  Ethiopia               1-1 Lesotho                  @ Adama, Ethiopia
+  Trinidad and Tobago    1-0 Saint Lucia              @ San Fernando, Trinidad and Tobago
+Tue May 31
+  Thailand               1-2 Bahrain                  @ Pathum Thani, Thailand
+Wed Jun 1
+  Australia              2-1 Jordan                   @ Al Wakrah, Qatar
+  Indonesia              0-0 Bangladesh               @ Soreang, Indonesia
+  Malta                  0-1 Venezuela                @ Ta' Qali, Malta
+  Kuwait                 2-0 Singapore                @ Abu Dhabi, United Arab Emirates
+  Malaysia               2-0 Hong Kong                @ Kuala Lumpur, Malaysia
+  Syria                  1-0 Tajikistan               @ Dubai, United Arab Emirates
+  United States          3-0 Morocco                  @ Cincinnati, United States
+  Vietnam                2-0 Afghanistan              @ Ho Chi Minh City, Vietnam
+Thu Jun 2
+  Cambodia               2-1 Timor-Leste              @ Phnom Penh, Cambodia
+  Ecuador                1-0 Nigeria                  @ Harrison, United States
+  Japan                  4-1 Paraguay                 @ Sapporo, Japan
+  South Korea            1-5 Brazil                   @ Seoul, South Korea
+  Mexico                 0-3 Uruguay                  @ Glendale, United States
+Fri Jun 3
+  Nepal                  0-2 Oman                     @ Doha, Qatar
+Sun Jun 5
+  Argentina              5-0 Estonia                  @ Pamplona, Spain
+  Mexico                 0-0 Ecuador                  @ Chicago, United States
+  Peru                   1-0 New Zealand              @ Barcelona, Spain
+  Saudi Arabia           0-1 Colombia                 @ Murcia, Spain
+  United States          0-0 Uruguay                  @ Kansas City, United States
+Mon Jun 6
+  South Korea            2-0 Chile                    @ Daejeon, South Korea
+  Japan                  0-1 Brazil                   @ Tokyo, Japan
+Thu Jun 9
+  New Zealand            0-0 Oman                     @ Al Rayyan, Qatar
+  San Marino             0-1 Iceland                  @ Serravalle, San Marino
+  Saudi Arabia           0-1 Venezuela                @ Murcia, Spain
+Fri Jun 10
+  South Korea            2-2 Paraguay                 @ Suwon, South Korea
+Sat Jun 11
+  Ecuador                1-0 Cape Verde               @ Fort Lauderdale, United States
+  Uruguay                5-0 Panama                   @ Montevideo, Uruguay
+Sun Jun 12
+  Iran                   1-2 Algeria                  @ Doha, Qatar
+Mon Jun 13
+  Albania                0-0 Estonia                  @ Tirana, Albania
+Tue Jun 14
+  South Korea            4-1 Egypt                    @ Seoul, South Korea
+Sat Jul 16
+  Elba Island            5-0 Raetia                   @ Capoliveri, Italy
+Sun Aug 7
+  Raetia                 3-3 Tibet                    @ Chur, Switzerland
+Wed Aug 31
+  Mexico                 0-1 Paraguay                 @ Atlanta, United States
+Wed Sep 21
+  Brunei                 0-3 Maldives                 @ Bandar Seri Begawan, Brunei
+  Hong Kong              2-0 Myanmar                  @ Hong Kong, Hong Kong
+  Libya                  0-0 Uganda                   @ Benghazi, Libya
+  San Marino             0-0 Seychelles               @ Serravalle, San Marino
+  Vietnam                4-0 Singapore                @ Ho Chi Minh City, Vietnam
+Thu Sep 22
+  Australia              1-0 New Zealand              @ Brisbane, Australia
+  Cambodia               0-1 Bangladesh               @ Phnom Penh, Cambodia
+  Comoros                0-1 Tunisia                  @ Orléans, France
+  Iceland                1-0 Venezuela                @ Maria Enzersdorf, Austria
+  Suriname               2-1 Nicaragua                @ Almere, Netherlands
+Fri Sep 23
+  Algeria                1-0 Guinea                   @ Oran, Algeria
+  Argentina              3-0 Honduras                 @ Miami Gardens, United States
+  Bahrain                1-2 Cape Verde               @ Riffa, Bahrain
+  Brazil                 3-0 Ghana                    @ Le Havre, France
+  Cameroon               0-2 Uzbekistan               @ Goyang, South Korea
+  Canada                 2-0 Qatar                    @ Vienna, Austria
+  DR Congo               0-1 Burkina Faso             @ Casablanca, Morocco
+  Egypt                  3-0 Niger                    @ Alexandria, Egypt
+  Iran                   1-0 Uruguay                  @ Sankt Pölten, Austria
+  South Korea            2-2 Costa Rica               @ Goyang, South Korea
+  Mali                   1-0 Zambia                   @ Bamako, Mali
+  Morocco                2-0 Chile                    @ Barcelona, Spain
+  Paraguay               1-0 United Arab Emirates     @ Wiener Neustadt, Austria
+  Rwanda                 0-0 Equatorial Guinea        @ Berrechid, Egypt
+  Saudi Arabia           0-0 Ecuador                  @ Murcia, Spain
+Sat Sep 24
+  Bolivia                0-2 Senegal                  @ Orléans, France
+  Colombia               4-1 Guatemala                @ Harrison, United States
+  Grenada                1-3 Saint Vincent and the Grenadines   @ Carriacou, Grenada
+  Hong Kong              0-0 Myanmar                  @ Hong Kong, Hong Kong
+  India                  1-1 Singapore                @ Ho Chi Minh City, Vietnam
+  Indonesia              3-2 Curaçao                  @ Bandung, Indonesia
+  Ivory Coast            2-1 Togo                     @ Rouen, France
+  Laos                   1-3 Maldives                 @ Bandar Seri Begawan, Brunei
+  Madagascar             3-3 Congo                    @ Mohammedia, Morocco
+  Mauritania             1-0 Benin                    @ Mohammedia, Morocco
+  Mexico                 1-0 Peru                     @ Pasadena, United States
+  South Africa           4-0 Sierra Leone             @ Johannesburg, South Africa
+  Tanzania               1-0 Uganda                   @ Benghazi, Libya
+  Kyrgyzstan             1-2 Russia                   @ Bishkek, Kyrgyzstan
+Sun Sep 25
+  New Zealand            0-2 Australia                @ Auckland, New Zealand
+  Niger                  0-0 Liberia                  @ Cairo, Egypt
+Mon Sep 26
+  Ethiopia               2-2 Sudan                    @ Addis Ababa, Ethiopia
+Tue Sep 27
+  Algeria                2-1 Nigeria                  @ Oran, Algeria
+  Argentina              3-0 Jamaica                  @ Harrison, United States
+  Bahrain                0-2 Panama                   @ Riffa, Bahrain
+  Brazil                 5-1 Tunisia                  @ Paris, France
+  Brunei                 1-0 Laos                     @ Bandar Seri Begawan, Brunei
+  Burkina Faso           2-1 Comoros                  @ Casablanca, Morocco
+  Canada                 0-2 Uruguay                  @ Bratislava, Slovakia
+  DR Congo               3-0 Sierra Leone             @ Casablanca, Morocco
+  Costa Rica             2-1 Uzbekistan               @ Suwon, South Korea
+  Egypt                  3-0 Liberia                  @ Alexandria, Egypt
+  Equatorial Guinea      2-2 Togo                     @ Casablanca, Morocco
+  Ghana                  1-0 Nicaragua                @ Lorca, Spain
+  Honduras               2-1 Guatemala                @ Houston, United States
+  Indonesia              2-1 Curaçao                  @ Cibinong, Indonesia
+  Iran                   1-1 Senegal                  @ Maria Enzersdorf, Austria
+  Ivory Coast            3-1 Guinea                   @ Amiens, France
+  South Korea            1-0 Cameroon                 @ Seoul, South Korea
+  Libya                  2-1 Tanzania                 @ Benghazi, Libya
+  Madagascar             3-1 Benin                    @ Mohammedia, Morocco
+  Malta                  2-1 Israel                   @ Ta' Qali, Malta
+  Mauritania             2-0 Congo                    @ Mohammedia, Morocco
+  Mexico                 2-3 Colombia                 @ Santa Clara, United States
+  Nepal                  3-1 Bangladesh               @ Kathmandu, Nepal
+  Paraguay               0-0 Morocco                  @ Seville, Spain
+  Peru                   4-1 El Salvador              @ Washington, D.C., United States
+  Qatar                  2-2 Chile                    @ Vienna, Austria
+  Saudi Arabia           0-0 United States            @ Murcia, Spain
+  South Africa           1-0 Botswana                 @ Johannesburg, South Africa
+  United Arab Emirates   0-4 Venezuela                @ Wiener Neustadt, Austria
+  Vietnam                3-0 India                    @ Ho Chi Minh City, Vietnam
+Sat Oct 1
+  Saint Vincent and the Grenadines 1-5 Grenada                  @ Kingstown, Saint Vincent and the Grenadines
+Sat Oct 22
+  Saudi Arabia           1-0 North Macedonia          @ Abu Dhabi, United Arab Emirates
+Sun Oct 23
+  Qatar                  2-0 Guatemala                @ Málaga, Spain
+Wed Oct 26
+  Saudi Arabia           1-1 Albania                  @ Abu Dhabi, United Arab Emirates
+Thu Oct 27
+  Qatar                  1-0 Honduras                 @ Marbella, Spain
+Sun Oct 30
+  Saudi Arabia           0-0 Honduras                 @ Abu Dhabi, United Arab Emirates
+Sun Nov 6
+  Saudi Arabia           1-0 Iceland                  @ Abu Dhabi, United Arab Emirates
+Mon Nov 7
+  Qatar                  2-1 Panama                   @ Marbella, Spain
+Wed Nov 9
+  Albania                0-1 Qatar                    @ Marbella, Spain
+  Cameroon               1-1 Jamaica                  @ Yaoundé, Cameroon
+  Costa Rica             2-0 Nigeria                  @ San José, Costa Rica
+  Mexico                 4-0 Iraq                     @ Girona, Spain
+Thu Nov 10
+  Iran                   1-0 Nicaragua                @ Tehran, Iran
+  Saudi Arabia           1-1 Panama                   @ Abu Dhabi, United Arab Emirates
+Fri Nov 11
+  Bahrain                2-2 Canada                   @ Isa Town, Bahrain
+  South Korea            1-0 Iceland                  @ Hwaseong, South Korea
+Sat Nov 12
+  Iraq                   0-0 Ecuador                  @ Madrid, Spain
+Sun Nov 13
+  Syria                  0-1 Algeria                  @ Sharjah, United Arab Emirates
+  West Papua             1-1 Raetia                   @ The Hague, Netherlands
+Tue Nov 15
+  Venezuela              2-2 Panama                   @ Al Hamriyah, United Arab Emirates
+Wed Nov 16
+  Albania                1-3 Italy                    @ Tirana, Albania
+  Algeria                1-1 Mali                     @ Oran, Algeria
+  Andorra                0-1 Austria                  @ Málaga, Spain
+  Cyprus                 0-2 Bulgaria                 @ Larnaca, Cyprus
+  Czech Republic         5-0 Faroe Islands            @ Olomouc, Czech Republic
+  Dominican Republic     2-4 Cuba                     @ Santiago de los Caballeros, Dominican Republic
+  Gibraltar              2-0 Liechtenstein            @ Gibraltar, Gibraltar
+  Iran                   0-2 Tunisia                  @ Doha, Qatar
+  Ivory Coast            4-0 Burundi                  @ Marrakech, Morocco
+  Kosovo                 2-2 Armenia                  @ Pristina, Kosovo
+  Mexico                 1-2 Sweden                   @ Girona, Spain
+  Moldova                1-2 Azerbaijan               @ Chișinău, Moldova
+  Nepal                  1-0 Pakistan                 @ Kathmandu, Nepal
+  Nicaragua              1-0 El Salvador              @ Managua, Nicaragua
+  Oman                   0-1 Germany                  @ Muscat, Oman
+  Peru                   1-0 Paraguay                 @ Lima, Peru
+  Poland                 1-0 Chile                    @ Warsaw, Poland
+  Saudi Arabia           0-1 Croatia                  @ Riyadh, Saudi Arabia
+  Turkey                 2-1 Scotland                 @ Diyarbakir, Turkey
+  United Arab Emirates   0-5 Argentina                @ Abu Dhabi, United Arab Emirates
+  Uzbekistan             2-0 Kazakhstan               @ Tashkent, Uzbekistan
+Thu Nov 17
+  Angola                 1-0 Botswana                 @ Soweto, South Africa
+  Gabon                  3-1 Guinea-Bissau            @ Antalya, Turkey
+  Israel                 4-2 Zambia                   @ Petah Tikva, Israel
+  Japan                  1-2 Canada                   @ Dubai, United Arab Emirates
+  Jordan                 1-3 Spain                    @ Amman, Jordan
+  Luxembourg             2-2 Hungary                  @ Luxembourg, Luxembourg
+  Malta                  2-2 Greece                   @ Ta' Qali, Malta
+  Montenegro             2-2 Slovakia                 @ Podgorica, Montenegro
+  Morocco                3-0 Georgia                  @ Sharjah, United Arab Emirates
+  Niger                  2-3 Libya                    @ Antalya, Turkey
+  North Macedonia        1-1 Finland                  @ Skopje, North Macedonia
+  Portugal               4-0 Nigeria                  @ Lisbon, Portugal
+  Republic of Ireland    1-2 Norway                   @ Dublin, Republic of Ireland
+  Romania                1-2 Slovenia                 @ Cluj-Napoca, Romania
+  Rwanda                 0-0 Sudan                    @ Kigali, Rwanda
+  South Africa           2-1 Mozambique               @ Mbombela, South Africa
+  Saint Lucia            1-1 San Marino               @ Gros Islet, Saint Lucia
+  Switzerland            0-2 Ghana                    @ Abu Dhabi, United Arab Emirates
+  Syria                  0-1 Belarus                  @ Dubai, United Arab Emirates
+  Tajikistan             0-0 Russia                   @ Dushanbe, Tajikistan
+Fri Nov 18
+  Bahrain                1-5 Serbia                   @ Arad, Bahrain
+  Cameroon               1-1 Panama                   @ Abu Dhabi, United Arab Emirates
+  Dominican Republic     1-1 Cuba                     @ San Cristóbal, Dominican Republic
+  Egypt                  2-1 Belgium                  @ Kuwait City, Kuwait
+Sat Nov 19
+  Albania                2-0 Armenia                  @ Tirana, Albania
+  Colombia               2-0 Paraguay                 @ Fort Lauderdale, United States
+  Gibraltar              1-0 Andorra                  @ Gibraltar, Gibraltar
+  Guatemala              3-1 Nicaragua                @ Carson, United States
+  Ivory Coast            1-2 Burkina Faso             @ Marrakech, Morocco
+  Kosovo                 1-1 Faroe Islands            @ Pristina, Kosovo
+  Kuwait                 2-0 Lebanon                  @ Dubai, United Arab Emirates
+  Peru                   1-0 Bolivia                  @ Arequipa, Peru
+  Rwanda                 1-0 Sudan                    @ Kigali, Rwanda
+  Sweden                 2-0 Algeria                  @ Malmö, Sweden
+  Turkey                 2-1 Czech Republic           @ Gaziantep, Turkey
+  United Arab Emirates   2-1 Kazakhstan               @ Abu Dhabi, United Arab Emirates
+Sun Nov 20
+  Austria                2-0 Italy                    @ Vienna, Austria
+  Gambia                 0-0 Guinea-Bissau            @ Antalya, Turkey
+  Hungary                2-1 Greece                   @ Budapest, Hungary
+  Israel                 2-3 Cyprus                   @ Petah Tikva, Israel
+  Luxembourg             0-0 Bulgaria                 @ Luxembourg, Luxembourg
+  Malta                  0-1 Republic of Ireland      @ Ta' Qali, Malta
+  Moldova                0-5 Romania                  @ Chișinău, Moldova
+  Niger                  1-3 Gabon                    @ Antalya, Turkey
+  North Macedonia        1-3 Azerbaijan               @ Skopje, North Macedonia
+  Norway                 1-1 Finland                  @ Oslo, Norway
+  Oman                   2-0 Belarus                  @ Al Ain, United Arab Emirates
+  Slovakia               0-0 Chile                    @ Bratislava, Slovakia
+  Slovenia               1-0 Montenegro               @ Ljubljana, Slovenia
+  South Africa           1-1 Angola                   @ Mbombela, South Africa
+  Saint Lucia            1-0 San Marino               @ Gros Islet, Saint Lucia
+  Syria                  1-2 Venezuela                @ Dubai, United Arab Emirates
+  Uzbekistan             0-0 Russia                   @ Tashkent, Uzbekistan
+Fri Dec 9
+  Malaysia               4-0 Cambodia                 @ Kuala Lumpur, Malaysia
+Sun Dec 11
+  Thailand               6-0 Myanmar                  @ Pathum Thani, Thailand
+Wed Dec 14
+  Malaysia               3-0 Maldives                 @ Kuala Lumpur, Malaysia
+  Thailand               0-1 Taiwan                   @ Pathum Thani, Thailand
+  Vietnam                1-0 Philippines              @ Hanoi, Vietnam
+Sat Dec 17
+  Singapore              3-1 Maldives                 @ Singapore, Singapore
+Fri Dec 23
+  Oman                   2-1 Syria                    @ Dubai, United Arab Emirates
+Fri Dec 30
+  Iraq                   1-0 Kuwait                   @ Basra, Iraq
+  Oman                   1-0 Syria                    @ Dubai, United Arab Emirates
+  United Arab Emirates   1-0 Lebanon                  @ Abu Dhabi, United Arab Emirates
+

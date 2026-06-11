@@ -1,0 +1,20 @@
+= UEFA Nations League 2023
+
+# Date       Wed Jun 14 - Sun Jun 18 2023 (4d)
+# Teams      4
+# Matches    4
+
+Wed Jun 14
+  Netherlands            2-4 Croatia                  @ Rotterdam, Netherlands
+     (Donyell Malen 34' Noa Lang 90';
+      Andrej Kramarić 55'(p) Mario Pašalić 72' Bruno Petković 98' Luka Modrić 116'(p))
+Thu Jun 15
+  Spain                  2-1 Italy                    @ Enschede, Netherlands
+     (Yeremy Pino 3' Joselu 88';
+      Ciro Immobile 11'(p))
+Sun Jun 18
+  Netherlands            2-3 Italy                    @ Enschede, Netherlands
+     (Steven Bergwijn 68' Georginio Wijnaldum 89';
+      Federico Dimarco 6' Davide Frattesi 20' Federico Chiesa 72')
+  Croatia                0-0 Spain                    @ Rotterdam, Netherlands   [Spain wins on penalties]
+

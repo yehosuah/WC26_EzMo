@@ -1,0 +1,627 @@
+= FIFA World Cup qualification 2024
+
+# Date       Thu Mar 21 - Tue Nov 19 2024 (243d)
+# Teams      141
+# Matches    255
+
+Thu Mar 21
+  Qatar                  3-0 Kuwait                   @ Doha, Qatar
+     (Akram Afif 47',68' Ahmed Al-Rawi 51')
+  Afghanistan            0-0 India                    @ Abha, Saudi Arabia
+  Myanmar                1-1 Syria                    @ Yangon, Myanmar
+     (Soe Moe Kyaw 35';
+      Alaa Al Dali 71')
+  Japan                  1-0 North Korea              @ Tokyo, Japan
+     (Ao Tanaka 2')
+  South Korea            1-1 Thailand                 @ Seoul, South Korea
+     (Son Heung-min 42';
+      Suphanat Mueanta 61')
+  Singapore              2-2 China PR                 @ Kallang, Singapore
+     (Faris Ramli 53' Jacob Mahler 81';
+      Wu Lei 10',45')
+  Taiwan                 0-2 Kyrgyzstan               @ Taipei, Taiwan
+     (Valery Kichin 54'(p) Kai Merk 80')
+  Oman                   2-0 Malaysia                 @ Muscat, Oman
+     (Issam Al-Sabhi 58' Muhsen Al-Ghassani 88')
+  Iran                   5-0 Turkmenistan             @ Tehran, Iran
+     (Hossein Kanaanizadegan 10',48' Sardar Azmoun 13' Mohammad Mohebi 56' Omid Noorafkan 90')
+  Hong Kong              0-2 Uzbekistan               @ Hong Kong, Hong Kong
+     (Eldor Shomurodov 49' Rustam Ashurmatov 66')
+  Indonesia              1-0 Vietnam                  @ Jakarta, Indonesia
+     (Egy Maulana Vikri 52')
+  Iraq                   1-0 Philippines              @ Basra, Iraq
+     (Mohanad Ali 84')
+  Pakistan               0-3 Jordan                   @ Islamabad, Pakistan
+     (Musa Al-Taamari 2',86' Ali Olwan 9'(p))
+  Saudi Arabia           1-0 Tajikistan               @ Riyadh, Saudi Arabia
+     (Salem Al-Dawsari 23')
+  Bahrain                5-0 Nepal                    @ Riffa, Bahrain
+     (Mahdi Al-Humaidan 2' Sayed Baqer 4' Ali Madan 45' Ebrahim Al-Khattal 87' Ismail Abdullatif 90')
+  United Arab Emirates   2-1 Yemen                    @ Abu Dhabi, United Arab Emirates
+     (Ali Saleh 24'(p) Sultan Adil 72';
+      Abdulla Idrees 69'(og))
+  Australia              2-0 Lebanon                  @ Sydney, Australia
+     (Keanu Baccus 5' Kye Rowles 54')
+  Palestine              5-0 Bangladesh               @ Kuwait City, Kuwait
+     (Oday Dabbagh 43',53',77' Shehab Qunbar 45',49')
+Fri Mar 22
+  Anguilla               0-0 Turks and Caicos Islands   @ The Valley, Anguilla
+  United States Virgin Islands 1-1 British Virgin Islands   @ Saint Croix, United States Virgin Islands
+     (Jett Blaschka 73';
+      Hugo Liziario 90')
+Tue Mar 26
+  India                  1-2 Afghanistan              @ Guwahati, India
+     (Sunil Chhetri 38'(p);
+      Rahmat Akbari 70' Sharif Mukhammad 88'(p))
+  Kuwait                 1-2 Qatar                    @ Al Farwaniyah, Kuwait
+     (Mohammad Daham 79';
+      Almoez Ali 77',80')
+  Syria                  7-0 Myanmar                  @ Dammam, Saudi Arabia
+     (Omar Khribin 30',54',63'(p) Ibrahim Hesar 47' Moayad Ajan 51',68' Alaa Al-Dali 80')
+  Thailand               0-3 South Korea              @ Bangkok, Thailand
+     (Lee Jae-sung 19' Son Heung-min 54' Park Jin-seob 82')
+  China PR               4-1 Singapore                @ Tianjin, China PR
+     (Wu Lei 21',85' Fernandinho 65'(p) Wei Shihao 90';
+      Faris Ramli 22')
+  Kyrgyzstan             5-1 Taiwan                   @ Bishkek, Kyrgyzstan
+     (Joel Kojo 17',38',45' Khristiyan Brauzman 79' Kimi Merk 90';
+      Wu Yen-shu 87'(p))
+  Malaysia               0-2 Oman                     @ Kuala Lumpur, Malaysia
+     (Omar Al-Malki 45'(p) Mohammed Al-Ghafri 90')
+  Uzbekistan             3-0 Hong Kong                @ Tashkent, Uzbekistan
+     (Eldor Shomurodov 20' Khojimat Erkinov 63' Oston Urunov 70')
+  Turkmenistan           0-1 Iran                     @ Ashgabat, Turkmenistan
+     (Mehdi Ghayedi 45')
+  Philippines            0-5 Iraq                     @ Manila, Philippines
+     (Aymen Hussein 14'(p),36' Amir Al-Ammari 30' Zidane Iqbal 62' Zaid Tahseen 77')
+  Vietnam                0-3 Indonesia                @ Hanoi, Vietnam
+     (Jay Idzes 9' Ragnar Oratmangoen 23' Ramadhan Sananta 90')
+  Tajikistan             1-1 Saudi Arabia             @ Dushanbe, Tajikistan
+     (Rustam Soirov 80';
+      Firas Al-Buraikan 46')
+  Jordan                 7-0 Pakistan                 @ Amman, Jordan
+     (Musa Al-Taamari 15',62',79' Yazan Al-Naimat 28'(p) Saed Al-Rosan 52' Ali Olwan 75' Mohammad Abu Zrayq 83')
+  Bahrain                3-0 Nepal                    @ Riffa, Bahrain
+     (Sayed Baqer 7' Abdulla Yusuf Helal 18'(p) Kamil Al-Aswad 36')
+  Yemen                  0-3 United Arab Emirates     @ Khobar, Saudi Arabia
+     (Fábio Lima 14',22' Sultan Adil 35')
+  Bangladesh             0-1 Palestine                @ Dhaka, Bangladesh
+     (Michel Termanini 90')
+  Australia              5-0 Lebanon                  @ Canberra, Australia
+     (Kusini Yengi 2' Bassel Jradi 47'(og) Craig Goodwin 48',81' John Iredale 68')
+  British Virgin Islands 0-0 United States Virgin Islands   @ Road Town, British Virgin Islands   [British Virgin Islands wins on penalties]
+  Turks and Caicos Islands 1-1 Anguilla                 @ Providenciales, Turks and Caicos Islands   [Anguilla wins on penalties]
+     (Billy Forbes 23';
+      Luke Paris 45'(p))
+Wed Jun 5
+  Sierra Leone           2-1 Djibouti                 @ El Jadida, Morocco
+     (Curtis Davies 12' Augustus Kargbo 51';
+      Gabriel Dadzie 35'(p))
+  Togo                   1-1 South Sudan              @ Lomé, Togo
+     (Khaled Narey 61';
+      Roger Aholou 68'(og))
+  Namibia                1-1 Liberia                  @ Johannesburg, South Africa
+     (Tjipe Karuuombe 8';
+      Terry Sackor 65')
+  Tunisia                1-0 Equatorial Guinea        @ Radès, Tunisia
+     (Mohamed Ali Ben Romdhane 82'(p))
+  Central African Republic 1-0 Chad                     @ Oujda, Morocco
+     (Vénuste Baboula 29')
+  Antigua and Barbuda    1-1 Bermuda                  @ Piggotts, Antigua and Barbuda
+     (Raheem Deterville 26';
+      Sachiel Ming 90')
+  Trinidad and Tobago    2-2 Grenada                  @ Port of Spain, Trinidad and Tobago
+     (Ryan Telfer 43' Reon Moore 74';
+      Myles Hippolyte 24'(p),28')
+  Curaçao                4-1 Barbados                 @ Willemstad, Curaçao
+     (Rangelo Janga 25',62',86'(p) Gervane Kastaneer 90';
+      Niall Reid-Stephen 90'(p))
+  Nicaragua              4-1 Montserrat               @ Managua, Nicaragua
+     (Jaime Moreno 3' Donervon Daniels 23'(og) Jacob Montes 69' Harold Medina 90';
+      Brandon Barzey 9')
+  Guatemala              6-0 Dominica                 @ Guatemala City, Guatemala
+     (Alejandro Galindo 4',48' Allen Yanes 27' Rubio Rubin 58' José Carlos Martínez 78' José Morales 83')
+  Suriname               4-1 Saint Vincent and the Grenadines   @ Paramaribo, Suriname
+     (Sheraldo Becker 39'(p) Jeredy Hilterman 45' Justin Lonwijk 46' Jaden Montnor 70';
+      Oalex Anderson 31')
+Thu Jun 6
+  Guinea-Bissau          0-0 Ethiopia                 @ Bissau, Guinea-Bissau
+  Egypt                  2-1 Burkina Faso             @ Cairo, Egypt
+     (Trézéguet 3',8';
+      Lassina Traoré 57')
+  Mauritania             0-2 Sudan                    @ Nouakchott, Mauritania
+     (Seif Teiri 15' Aly Abeid 29'(og))
+  Senegal                1-1 DR Congo                 @ Diamniadio, Senegal
+     (Ismaïla Sarr 45';
+      Fiston Mayele 85')
+  Benin                  1-0 Rwanda                   @ Abidjan, Ivory Coast
+     (Dodo Dokou 37')
+  Libya                  2-1 Mauritius                @ Benghazi, Libya
+     (Faisal Al Badri 20'(p) Ahmed Krawa'a 40';
+      Kévin Bru 34')
+  Algeria                1-2 Guinea                   @ Algiers, Algeria
+     (Yasser Baldé 52'(og);
+      Morlaye Sylla 50' Aguibou Camara 63')
+  Malawi                 3-1 São Tomé and Príncipe    @ Lilongwe, Malawi
+     (Chawanangwa Kawonga 6' Lanjesi Nkhoma 14' Chifundo Mphasi 78';
+      Denilson Silva 67')
+  Mali                   1-2 Ghana                    @ Bamako, Mali
+     (Kamory Doumbia 45';
+      Ernest Nuamah 58' Jordan Ayew 90')
+  Afghanistan            0-0 Qatar                    @ Al Hofuf, Saudi Arabia
+  India                  0-0 Kuwait                   @ Kolkota, India
+  Myanmar                0-5 Japan                    @ Yangon, Myanmar
+     (Keito Nakamura 17',90' Ritsu Dōan 34' Koki Ogawa 75',83')
+  North Korea            1-0 Syria                    @ Vientiane, Laos
+     (Jong Il-gwan 90')
+  China PR               1-1 Thailand                 @ Shenyang, China PR
+     (Zhang Yuning 79';
+      Supachok Sarachat 20')
+  Singapore              0-7 South Korea              @ Kallang, Singapore
+     (Lee Kang-in 9',54' Joo Min-kyu 20' Son Heung-min 53',56' Bae Jun-ho 79' Hwang Hee-chan 81')
+  Taiwan                 0-3 Oman                     @ Taipei, Taiwan
+     (Abdulrahman Al-Mushaifri 31',55',75')
+  Kyrgyzstan             1-1 Malaysia                 @ Bishkek, Kyrgyzstan
+     (Gulzhigit Alykulov 24';
+      Odilzhon Abdurakhmanov 38'(og))
+  Uzbekistan             3-1 Turkmenistan             @ Tashkent, Uzbekistan
+     (Husniddin Aliqulov 17' Oston Urunov 29' Sherzod Nasrullaev 70';
+      Şanazar Tirkişow 25')
+  Hong Kong              2-4 Iran                     @ Hong Kong, Hong Kong
+     (Ma Hei Wai 14' Anthony Pinto 59';
+      Mehdi Taremi 12'(p),34'(p),56' Sardar Azmoun 65')
+  Indonesia              0-2 Iraq                     @ Jakarta, Indonesia
+     (Aymen Hussein 54'(p) Ali Jasim 88')
+  Vietnam                3-2 Philippines              @ Hanoi, Vietnam
+     (Nguyễn Tiến Linh 65',76' Phạm Tuấn Hải 90';
+      Patrick Reichelt 62' Kevin Ingreso 89')
+  Jordan                 3-0 Tajikistan               @ Amman, Jordan
+     (Ali Olwan 51' Yazan Al-Naimat 68' Ibrahim Sadeh 90')
+  Pakistan               0-3 Saudi Arabia             @ Islamabad, Pakistan
+     (Firas Al-Buraikan 26',41' Musab Al-Juwayr 59')
+  Nepal                  0-4 United Arab Emirates     @ Dammam, Saudi Arabia
+     (Harib Abdalla 12',14' Ali Saleh 53' Hazem Mohammad 75')
+  Bahrain                0-0 Yemen                    @ Riffa, Bahrain
+  Bangladesh             0-2 Australia                @ Dhaka, Bangladesh
+     (Ajdin Hrustic 29' Kusini Yengi 62')
+  Palestine              0-0 Lebanon                  @ Doha, Qatar
+  Honduras               3-1 Cuba                     @ Tegucigalpa, Honduras
+     (Anthony Lozano 26' Edwin Rodríguez 45' Rubilio Castillo 82';
+      Maikel Reyes 23')
+  Costa Rica             4-0 Saint Kitts and Nevis    @ San José, Costa Rica
+     (Orlando Galo 40',50' Josimar Alcócer 83' Andy Rojas 84')
+  Haiti                  2-1 Saint Lucia              @ Bridgetown, Barbados
+     (Jean-Kévin Duverne 47' Duckens Nazon 78';
+      Caniggia Elva 18')
+  Panama                 2-0 Guyana                   @ Panama City, Panama
+     (Cristian Martínez 62' José Luis Rodríguez 65')
+  Jamaica                1-0 Dominican Republic       @ Kingston, Jamaica
+     (Shamar Nicholson 17')
+  El Salvador            0-0 Puerto Rico              @ San Salvador, El Salvador
+Fri Jun 7
+  Zimbabwe               0-2 Lesotho                  @ Johannesburg, South Africa
+     (Rethabile Rasethuntša 21' Jane Thabantso 31')
+  Nigeria                1-1 South Africa             @ Uyo, Nigeria
+     (Fisayo Dele-Bashiru 46';
+      Themba Zwane 29')
+  Angola                 1-0 Eswatini                 @ Luanda, Angola
+     (Mabululu 2')
+  Morocco                2-1 Zambia                   @ Agadir, Morocco
+     (Hakim Ziyech 6'(p) Eliesse Ben Seghir 67';
+      Edward Chilufya 80')
+  Kenya                  1-1 Burundi                  @ Lilongwe, Malawi
+     (Duke Abuya 72';
+      Sudi Abdallah 85')
+  Ivory Coast            1-0 Gabon                    @ Korhogo, Ivory Coast
+     (Seko Fofana 36')
+  Mozambique             2-1 Somalia                  @ Maputo, Mozambique
+     (Alfons Amade 14' Stanley Ratifo 29';
+      Ismael Shirwa 66')
+  Uganda                 1-0 Botswana                 @ Kira, Uganda
+     (Muhammad Shaban 74')
+  Madagascar             2-1 Comoros                  @ Johannesburg, South Africa
+     (Rayan Raveloson 1',66';
+      El Fardou Ben Nabouhane 90')
+Sat Jun 8
+  Cameroon               4-1 Cape Verde               @ Yaoundé, Cameroon
+     (Michael Ngadeu-Ngadjui 13' Vincent Aboubakar 25',44'(p) Nouhou Tolo 54';
+      Jamiro Monteiro 37')
+  Gambia                 5-1 Seychelles               @ Berkane, Morocco
+     (Muhammed Badamosi 10',66' Musa Barrow 52'(p) Yankuba Minteh 55' Adama Sidibeh 78';
+      Ryan Henriette 14')
+  Cayman Islands         1-0 Antigua and Barbuda      @ George Town, Cayman Islands
+     (Joshwa Campbell 90')
+  Bahamas                1-7 Trinidad and Tobago      @ Basseterre, Saint Kitts and Nevis
+     (Wood Julmis 86';
+      Malcolm Shaw 6',66' Alvin Jones 14'(p) Duane Muckette 43',45' Reon Moore 56' Nathaniel James 84')
+  Aruba                  0-2 Curaçao                  @ Oranjestad, Aruba
+     (Juninho Bacuna 59' Xander Severina 90')
+  Belize                 0-4 Nicaragua                @ Belmopan, Belize
+     (Bancy Hernández 40',65' Juan Barrera 56' Jaime Moreno 89')
+  British Virgin Islands 0-3 Guatemala                @ Road Town, British Virgin Islands
+     (Óscar Castellanos 23' Rubio Rubin 45' José Carlos Pinto 47'(p))
+  Anguilla               0-4 Suriname                 @ The Valley, Anguilla
+     (Tyrone Conraad 10',75' Shaquille Pinas 62' Steven Austin 88'(og))
+Sun Jun 9
+  Djibouti               1-1 Ethiopia                 @ El Jadida, Morocco
+     (Gabriel Dadzie 29';
+      Minyelu Wondimu 31')
+  Mauritania             0-1 Senegal                  @ Nouakchott, Mauritania
+     (Habib Diallo 27')
+  DR Congo               1-0 Togo                     @ Kinshasa, DR Congo
+     (Meschak Elia 6')
+  São Tomé and Príncipe  0-1 Liberia                  @ Oujda, Morocco
+     (Sheikh Sesay 90')
+  Namibia                0-0 Tunisia                  @ Johannesburg, South Africa
+  Bermuda                1-6 Honduras                 @ Hamilton, Bermuda
+     (Zeiko Lewis 45';
+      Kervin Arriaga 15' David Ruiz 49' Edwin Rodríguez 53' Luis Vega 57' Andy Najar 62' Bryan Róchez 90')
+  Grenada                0-3 Costa Rica               @ St. George's, Grenada
+     (Manfred Ugalde 9' Álvaro Zamora 34' Gerald Taylor 70')
+  Barbados               1-3 Haiti                    @ Bridgetown, Barbados
+     (Niall Reid-Stephen 73';
+      Louicius Don Deedson 12' Duke Lacroix 45' Bryan Labissiere 84')
+  Montserrat             1-3 Panama                   @ Managua, Nicaragua
+     (Kaleem Simon 49';
+      Jovani Welch 41' José Fajardo 62' José Luis Rodríguez 71')
+  Dominica               2-3 Jamaica                  @ Roseau, Dominica
+     (Javid George 83' Troy Jules 89';
+      Shamar Nicholson 31',80'(p) Kaheim Dixon 43')
+  Saint Vincent and the Grenadines 1-3 El Salvador              @ Paramaribo, Suriname
+     (Oalex Anderson 43';
+      Jairo Henríquez 10' Rafael Tejada 60' Nelson Bonilla 83')
+Mon Jun 10
+  Guinea-Bissau          1-1 Egypt                    @ Bissau, Guinea-Bissau
+     (Mama Baldé 42';
+      Mohamed Salah 70')
+  Burkina Faso           2-2 Sierra Leone             @ Bamako, Mali
+     (Dango Ouattara 41' Lassina Traoré 45'(p);
+      Augustus Kargbo 58' Amadou Bakayoko 88')
+  Benin                  2-1 Nigeria                  @ Abidjan, Ivory Coast
+     (Jodel Dossou 37' Steve Mounié 45';
+      Raphael Onyedika 27')
+  Somalia                1-3 Botswana                 @ Maputo, Mozambique
+     (Sak Hassan 74';
+      Thabang Sesinyi 10' Mosha Gaolaolwe 53' Kabelo Seakanyeng 72'(p))
+  Uganda                 1-2 Algeria                  @ Kira, Uganda
+     (Travis Mutyaba 10';
+      Houssem Aouar 46' Said Benrahma 58')
+  Guinea                 0-1 Mozambique               @ El Jadida, Morocco
+     (Geny Catamo 90'(p))
+  Equatorial Guinea      1-0 Malawi                   @ Malabo, Equatorial Guinea
+     (Iban Salvador 81')
+  Ghana                  4-3 Central African Republic   @ Kumasi, Ghana
+     (Jordan Ayew 6'(p),60',69' Abdul Fatawu 62';
+      Louis Mafouta 11',41',90')
+Tue Jun 11
+  South Sudan            0-3 Sudan                    @ Juba, South Sudan
+     (Walieldin Khedr 45' Yaser Muzmel 51' Mohamed Abdelrahman 78')
+  Lesotho                0-1 Rwanda                   @ Durban, South Africa
+     (Jojea Kwizera 67')
+  South Africa           3-1 Zimbabwe                 @ Bloemfontein, South Africa
+     (Iqraam Rayners 1' Thapelo Morena 55',76';
+      Tawanda Chirewa 2')
+  Cape Verde             1-0 Libya                    @ Praia, Cape Verde
+     (Diney 10')
+  Mauritius              2-1 Eswatini                 @ Saint Pierre, Mauritius
+     (Mike Gaspard 19' Lindsay Rose 45';
+      Andy Junior Magagula 66')
+  Angola                 1-1 Cameroon                 @ Luanda, Angola
+     (Michael Ngadeu-Ngadjui 54'(og);
+      Bryan Mbeumo 11')
+  Zambia                 0-1 Tanzania                 @ Ndola, Zambia
+     (Junior Waziri 5')
+  Morocco                6-0 Congo                    @ Agadir, Morocco
+     (Azzedine Ounahi 8' Chadi Riad 16' Ayoub El Kaabi 30',39',53' Soufiane Rahimi 62')
+  Kenya                  0-0 Ivory Coast              @ Lilongwe, Malawi
+  Gabon                  3-2 Gambia                   @ Franceville, Gabon
+     (Jim Allevinah 52' Pierre-Emerick Aubameyang 70' Denis Bouanga 71';
+      Yankuba Minteh 33' Ebou Adams 76')
+  Seychelles             1-3 Burundi                  @ Berkane, Morocco
+     (Lorenzo Hoareau 78';
+      Sudi Abdallah 34' Bienvenue Kanakimana 62',69')
+  Madagascar             0-0 Mali                     @ Johannesburg, South Africa
+  Chad                   0-2 Comoros                  @ Oujda, Morocco
+     (Myziane Maolida 59' El Fardou Ben Nabouhane 76')
+  Kuwait                 1-0 Afghanistan              @ Kuwait City, Kuwait
+     (Eid Al Rashidi 81')
+  Qatar                  2-1 India                    @ Al Rayyan, Qatar
+     (Yousef Aymen 73' Ahmed Al-Rawi 85';
+      Lallianzuala Chhangte 37')
+  Japan                  5-0 Syria                    @ Hiroshima, Japan
+     (Ayase Ueda 13' Ritsu Dōan 19' Thaer Krouma 21'(og) Yuki Soma 73'(p) Takumi Minamino 85')
+  North Korea            4-1 Myanmar                  @ Vientiane, Laos
+     (Ri Il-song 12' Ri Jo-guk 16',43',87'(p);
+      Wai Lin Aung 57')
+  Thailand               3-1 Singapore                @ Bangkok, Thailand
+     (Suphanat Mueanta 37' Poramet Arjvirai 79' Jaroensak Wonggorn 86';
+      Ikhsan Fandi 57')
+  South Korea            1-0 China PR                 @ Seoul, South Korea
+     (Lee Kang-in 61')
+  Oman                   1-1 Kyrgyzstan               @ Muscat, Oman
+     (Alimardon Shukurov 57'(og);
+      Eldiyar Zarypbekov 19')
+  Malaysia               3-1 Taiwan                   @ Kuala Lumpur, Malaysia
+     (Safawi Rasid 53' Paulo Josué 69' Adib Raop 90';
+      Yu Yao-hsing 20')
+  Turkmenistan           0-0 Hong Kong                @ Ashgabat, Turkmenistan
+  Iran                   0-0 Uzbekistan               @ Tehran, Iran
+  Indonesia              2-0 Philippines              @ Jakarta, Indonesia
+     (Thom Haye 32' Rizky Ridho 56')
+  Iraq                   3-1 Vietnam                  @ Basra, Iraq
+     (Hussein Ali 12' Ali Jasim 71' Aymen Hussein 90';
+      Phạm Tuấn Hải 84')
+  Tajikistan             3-0 Pakistan                 @ Dushanbe, Tajikistan
+     (Shervoni Mabatshoev 35' Manuchekhr Safarov 65' Vahdat Hanonov 70')
+  Saudi Arabia           1-2 Jordan                   @ Riyadh, Saudi Arabia
+     (Ali Lajami 16';
+      Ali Olwan 27' Noor Al-Rawabdeh 45')
+  United Arab Emirates   1-1 Bahrain                  @ Dubai, United Arab Emirates
+     (Sultan Adil 10';
+      Mahdi Abduljabbar 4')
+  Yemen                  2-2 Nepal                    @ Dammam, Saudi Arabia
+     (Nasser Al-Gahwashi 9'(p) Mohammed Al-Dahi 90';
+      Sanjeeb Bista 22' Gillespye Jung Karki 66')
+  Lebanon                4-0 Bangladesh               @ Al Rayyan, Qatar
+     (Hassan Maatouk 5'(p),49',60' Nader Matar 45')
+  Australia              5-0 Palestine                @ Perth, Australia
+     (Kusini Yengi 5'(p),41' Adam Taggart 26' Martin Boyle 53' Nestory Irankunda 87'(p))
+  Cuba                   3-0 Cayman Islands           @ Santiago, Cuba
+  Saint Kitts and Nevis  1-0 Bahamas                  @ Basseterre, Saint Kitts and Nevis
+     (Ethan Bristow 12')
+  Saint Lucia            2-2 Aruba                    @ Bridgetown, Barbados
+     (Ridel Stanislas 45' Peter Pearson 66';
+      Walter Bennett 22' Isaï Marselia 43'(p))
+  Guyana                 3-1 Belize                   @ Bridgetown, Barbados
+     (Deon Moore 66',72' Liam Gordon 67';
+      Carlos Bernárdez 89')
+  Dominican Republic     4-0 British Virgin Islands   @ San Cristóbal, Dominican Republic
+     (Rafael Núñez 2',31' Dorny Romero 15'(p),90')
+  Puerto Rico            8-0 Anguilla                 @ Bayamón, Puerto Rico
+     (Jeremy de León 20'(p),51' Roberto Ydrach 31' Wilfredo Rivera 48',65' Leandro Antonetti 59' Darren Ríos 71' Nicolás Cardona 90')
+Thu Sep 5
+  Bolivia                4-0 Venezuela                @ El Alto, Bolivia
+     (Ramiro Vaca 13' Carmelo Algarañaz 45'(p) Miguel Terceros 46' Enzo Monteiro 89')
+  Argentina              3-0 Chile                    @ Buenos Aires, Argentina
+     (Alexis Mac Allister 48' Julián Alvarez 84' Paulo Dybala 90')
+  Qatar                  1-3 United Arab Emirates     @ Al Rayyan, Qatar
+     (Ibrahim Al-Hassan 38';
+      Harib Abdalla 68' Khaled Ibrahim 80' Ali Saleh 90')
+  Uzbekistan             1-0 North Korea              @ Tashkent, Uzbekistan
+     (Jaloliddin Masharipov 20')
+  Iran                   1-0 Kyrgyzstan               @ Fuladshahr, Iran
+     (Mehdi Taremi 34')
+  Iraq                   1-0 Oman                     @ Basra, Iraq
+     (Aymen Hussein 13')
+  South Korea            0-0 Palestine                @ Seoul, South Korea
+  Jordan                 1-1 Kuwait                   @ Amman, Jordan
+     (Musa Al-Taamari 14';
+      Yousef Nasser 90'(p))
+  Japan                  7-0 China PR                 @ Saitama, Japan
+     (Wataru Endo 12' Kaoru Mitoma 45' Takumi Minamino 52',58' Junya Itō 77' Daizen Maeda 87' Takefusa Kubo 90')
+  Australia              0-1 Bahrain                  @ Robina, Australia
+     (Harry Souttar 89'(og))
+  Saudi Arabia           1-1 Indonesia                @ Jeddah, Saudi Arabia
+     (Musab Al-Juwayr 45';
+      Sandy Walsh 19')
+Fri Sep 6
+  Cook Islands           1-3 Tonga                    @ Apia, Samoa
+     (Taci Kumsuz 63';
+      Viliami Tikoipau 27' Hemaloto Polovili 39'(p) Christopher Kefu 79')
+  Samoa                  2-0 American Samoa           @ Apia, Samoa
+     (Dilo Tumua 59'(p) Jarvis Vaai 90')
+  Peru                   1-1 Colombia                 @ Lima, Peru
+     (Alexander Callens 68';
+      Luis Díaz 82')
+  Uruguay                0-0 Paraguay                 @ Montevideo, Uruguay
+  Brazil                 1-0 Ecuador                  @ Curitiba, Brazil
+     (Rodrygo 30')
+Mon Sep 9
+  Samoa                  2-1 Tonga                    @ Apia, Samoa
+     (Luke Salisbury 82' Jefferson Faamatau 105';
+      Ulafala Sonasi 45')
+Tue Sep 10
+  Colombia               2-1 Argentina                @ Barranquilla, Colombia
+     (Yerson Mosquera 25' James Rodríguez 60'(p);
+      Nicolás González 48')
+  Ecuador                1-0 Peru                     @ Quito, Ecuador
+     (Enner Valencia 54')
+  Chile                  1-2 Bolivia                  @ Santiago, Chile
+     (Eduardo Vargas 39';
+      Carmelo Algarañaz 13' Miguel Terceros 45')
+  Venezuela              0-0 Uruguay                  @ Maturín, Venezuela
+  Paraguay               1-0 Brazil                   @ Asunción, Paraguay
+     (Diego Gómez 20')
+  North Korea            2-2 Qatar                    @ Vientiane, Laos
+     (Ri Il-song 19' Kang Kuk-chol 52';
+      Akram Afif 31'(p) Almoez Ali 44')
+  Kyrgyzstan             2-3 Uzbekistan               @ Bishkek, Kyrgyzstan
+     (Joel Kojo 15' Odilzhon Abdurakhmanov 35';
+      Eldor Shomurodov 17' Husniddin Aliqulov 45' Oston Urunov 72')
+  United Arab Emirates   0-1 Iran                     @ Al Ain, United Arab Emirates
+     (Mehdi Ghayedi 45')
+  Oman                   1-3 South Korea              @ Muscat, Oman
+     (Jung Seung-hyun 45'(og);
+      Hwang Hee-chan 10' Son Heung-min 82' Joo Min-kyu 90')
+  Kuwait                 0-0 Iraq                     @ Kuwait City, Kuwait
+  Palestine              1-3 Jordan                   @ Kuala Lumpur, Malaysia
+     (Wessam Abou Ali 41';
+      Yazan Al-Naimat 5',50' Noor Al-Rawabdeh 72')
+  Bahrain                0-5 Japan                    @ Riffa, Bahrain
+     (Ayase Ueda 37'(p),47' Hidemasa Morita 61',64' Koki Ogawa 81')
+  Indonesia              0-0 Australia                @ Jakarta, Indonesia
+  China PR               1-2 Saudi Arabia             @ Dalian, China PR
+     (Ali Lajami 14'(og);
+      Hassan Kadesh 39',90')
+Thu Oct 10
+  Bolivia                1-0 Colombia                 @ El Alto, Bolivia
+     (Miguel Terceros 58')
+  Ecuador                0-0 Paraguay                 @ Quito, Ecuador
+  Venezuela              1-1 Argentina                @ Maturín, Venezuela
+     (Salomón Rondón 65';
+      Nicolás Otamendi 13')
+  Chile                  1-2 Brazil                   @ Santiago, Chile
+     (Eduardo Vargas 2';
+      Igor Jesus 45' Luiz Henrique 89')
+  Papua New Guinea       1-3 New Caledonia            @ Suva, Fiji
+     (Tommy Semmy 78';
+      Joseph Athale 20'(p) Georges Gope-Fenepej 45' Germain Haewegene 83')
+  Fiji                   1-0 Solomon Islands          @ Suva, Fiji
+     (Roy Krishna 13')
+  Qatar                  3-1 Kyrgyzstan               @ Doha, Qatar
+     (Almoez Ali 39' Tamirlan Kozubaev 63'(og) Ibrahim Al-Hassan 81';
+      Alimardon Shukurov 76')
+  Uzbekistan             0-0 Iran                     @ Tashkent, Uzbekistan
+  United Arab Emirates   1-1 North Korea              @ Al Ain, United Arab Emirates
+     (Yahya Al-Ghassani 66';
+      Jong Il-gwan 86')
+  Jordan                 0-2 South Korea              @ Amman, Jordan
+     (Lee Jae-sung 38' Oh Hyeon-gyu 68')
+  Oman                   4-0 Kuwait                   @ Muscat, Oman
+     (Abdulrahman Al-Mushaifri 17',58' Muhsen Al-Ghassani 30' Abdullah Fawaz 79')
+  Iraq                   1-0 Palestine                @ Basra, Iraq
+     (Aymen Hussein 31')
+  Bahrain                2-2 Indonesia                @ Riffa, Bahrain
+     (Mohamed Marhoon 15',90';
+      Ragnar Oratmangoen 45' Rafael Struick 74')
+  Australia              3-1 China PR                 @ Adelaide, Australia
+     (Lewis Miller 45' Craig Goodwin 53' Nishan Velupillay 90';
+      Xie Wenneng 20')
+  Saudi Arabia           0-2 Japan                    @ Jeddah, Saudi Arabia
+     (Daichi Kamada 14' Kōki Ogawa 81')
+Fri Oct 11
+  Peru                   1-0 Uruguay                  @ Lima, Peru
+     (Miguel Araujo 88')
+  New Zealand            3-0 Tahiti                   @ Port Vila, Vanuatu
+     (Elijah Just 2' Chris Wood 67' Ben Waine 89')
+Sat Oct 12
+  Vanuatu                4-1 Samoa                    @ Port Vila, Vanuatu
+     (Mitch Cooper 7' John Alick 36',57' Bong Kalo 90';
+      Nathan Viliamu 55')
+Tue Oct 15
+  Colombia               4-0 Chile                    @ Barranquilla, Colombia
+     (Davinson Sánchez 34' Luis Díaz 52' Jhon Durán 84' Luis Sinisterra 90')
+  Paraguay               2-1 Venezuela                @ Asunción, Paraguay
+     (Antonio Sanabria 59',74';
+      Jon Aramburu 25')
+  Uruguay                0-0 Ecuador                  @ Montevideo, Uruguay
+  Argentina              6-0 Bolivia                  @ Buenos Aires, Argentina
+     (Lionel Messi 19',84',86' Lautaro Martínez 43' Julián Alvarez 45' Thiago Almada 69')
+  Brazil                 4-0 Peru                     @ Brasília, Brazil
+     (Raphinha 38'(p),54'(p) Andreas Pereira 71' Luiz Henrique 74')
+  Uzbekistan             1-0 United Arab Emirates     @ Tashkent, Uzbekistan
+     (Otabek Shukurov 76'(p))
+  Iran                   4-1 Qatar                    @ Dubai, United Arab Emirates
+     (Sardar Azmoun 42',48' Mohammad Mohebi 65' Ismaeel Mohammad 90'(og);
+      Almoez Ali 17')
+  Kyrgyzstan             1-0 North Korea              @ Bishkek, Kyrgyzstan
+     (Khristiyan Brauzman 11')
+  Jordan                 4-0 Oman                     @ Amman, Jordan
+     (Yazan Al-Naimat 26',54' Ali Olwan 49'(p),87')
+  Palestine              2-2 Kuwait                   @ Al Rayyan, Qatar
+     (Wessam Abou Ali 41'(p) Zaid Qunbar 90';
+      Yousef Nasser 31'(p),80')
+  South Korea            3-2 Iraq                     @ Yongin, South Korea
+     (Oh Se-hun 41' Oh Hyeon-gyu 74' Lee Jae-sung 83';
+      Aymen Hussein 50' Ibrahim Bayesh 90')
+  Japan                  1-1 Australia                @ Saitama, Japan
+     (Cameron Burgess 76'(og);
+      Shogo Taniguchi 58'(og))
+  China PR               2-1 Indonesia                @ Qingdao, China PR
+     (Behram Abduweli 21' Zhang Yuning 44';
+      Thom Haye 86')
+  Saudi Arabia           0-0 Bahrain                  @ Jeddah, Saudi Arabia
+Thu Nov 14
+  Venezuela              1-1 Brazil                   @ Maturín, Venezuela
+     (Telasco Segovia 46';
+      Raphinha 43')
+  Ecuador                4-0 Bolivia                  @ Guayaquil, Ecuador
+     (Enner Valencia 26'(p) Gonzalo Plata 28',49' Alan Minda 61')
+  Paraguay               2-1 Argentina                @ Asunción, Paraguay
+     (Antonio Sanabria 19' Omar Alderete 47';
+      Lautaro Martínez 11')
+  Solomon Islands        2-3 New Caledonia            @ Port Moresby, Papua New Guinea
+     (Raphael Lea'i 9' Javin Alick 39';
+      Joseph Athale 6'(p),59'(p) Gérard Waia 69')
+  Papua New Guinea       3-3 Fiji                     @ Port Moresby, Papua New Guinea
+     (Joseph Joe 2' Ati Kepo 45' Raymond Gunemba 90';
+      Thomas Dunn 42' Roy Krishna 54'(p) Merrill Nand 90')
+  North Korea            2-3 Iran                     @ Vientiane, Laos
+     (Mehdi Taremi 56'(og) Kim Yu-song 59';
+      Mehdi Ghayedi 29' Mohammad Mohebi 41',45')
+  Qatar                  3-2 Uzbekistan               @ Al Rayyan, Qatar
+     (Almoez Ali 25',41' Lucas Mendes 90';
+      Abbosbek Fayzullaev 75',80')
+  United Arab Emirates   3-0 Kyrgyzstan               @ Abu Dhabi, United Arab Emirates
+     (Harib Abdalla 15',89' Marcus Meloni 35')
+  Kuwait                 1-3 South Korea              @ Kuwait City, Kuwait
+     (Mohammad Daham 60';
+      Oh Se-hun 10' Son Heung-min 19'(p) Bae Jun-ho 74')
+  Iraq                   0-0 Jordan                   @ Basra, Iraq
+  Oman                   1-0 Palestine                @ Muscat, Oman
+     (Muhsen Al-Ghassani 83')
+  Bahrain                0-1 China PR                 @ Riffa, Bahrain
+     (Zhang Yuning 90')
+  Australia              0-0 Saudi Arabia             @ Melbourne, Australia
+Fri Nov 15
+  Peru                   0-0 Chile                    @ Lima, Peru
+  Uruguay                3-2 Colombia                 @ Montevideo, Uruguay
+     (Davinson Sánchez 57'(og) Rodrigo Aguirre 60' Manuel Ugarte 90';
+      Juan Fernando Quintero 31' Andrés Gómez 90')
+  Samoa                  0-3 Tahiti                   @ Hamilton, New Zealand
+     (Eddy Kaspard 59' Benoît Mathon 65' Teaonui Tehau 87')
+  New Zealand            8-1 Vanuatu                  @ Hamilton, New Zealand
+     (Matthew Garbett 11' Chris Wood 23',24' Tyler Bindon 32' Brian Kaltak 38'(og) Elijah Just 74' Sarpreet Singh 82' Callum McCowatt 89';
+      Jordy Tasip 17')
+  Indonesia              0-4 Japan                    @ Jakarta, Indonesia
+     (Justin Hubner 35'(og) Takumi Minamino 40' Hidemasa Morita 49' Yukinari Sugawara 69')
+Sun Nov 17
+  Fiji                   1-1 New Caledonia            @ Port Moresby, Papua New Guinea
+     (Roy Krishna 45'(p);
+      Jean-Jacques Katrawa 59')
+  Papua New Guinea       1-2 Solomon Islands          @ Port Moresby, Papua New Guinea
+     (Tommy Semmy 90';
+      Junior David 41' Micah Lea'alafa 68')
+Mon Nov 18
+  Tahiti                 2-0 Vanuatu                  @ Auckland, New Zealand
+     (Johnathan Spokeyjack 8'(og) Benoît Mathon 67'(p))
+  New Zealand            8-0 Samoa                    @ Auckland, New Zealand
+     (Callum McCowatt 24' Chris Wood 28',34',60' Marko Stamenić 62' Francis de Vries 75' Elijah Just 87' Ben Waine 90'(p))
+Tue Nov 19
+  Bolivia                2-2 Paraguay                 @ El Alto, Bolivia
+     (Ervin Vaca 15' Miguel Terceros 80'(p);
+      Miguel Almirón 71' Julio Enciso 90')
+  Colombia               0-1 Ecuador                  @ Barranquilla, Colombia
+     (Enner Valencia 7')
+  Argentina              1-0 Peru                     @ Buenos Aires, Argentina
+     (Lautaro Martínez 55')
+  Chile                  4-2 Venezuela                @ Santiago, Chile
+     (Eduardo Vargas 20' Tomás Rincón 29'(og) Lucas Cepeda 38',47';
+      Jefferson Savarino 13' Rubén Ramírez 22')
+  Brazil                 1-1 Uruguay                  @ Salvador, Brazil
+     (Gerson 62';
+      Federico Valverde 55')
+  North Korea            0-1 Uzbekistan               @ Vientiane, Laos
+     (Abbosbek Fayzullaev 44')
+  Kyrgyzstan             2-3 Iran                     @ Bishkek, Kyrgyzstan
+     (Joel Kojo 51',64'(p);
+      Mehdi Taremi 12' Saleh Hardani 33' Sardar Azmoun 76')
+  United Arab Emirates   5-0 Qatar                    @ Abu Dhabi, United Arab Emirates
+     (Fábio Lima 4',45'(p),45',56'(p) Yahya Al-Ghassani 73')
+  Palestine              1-1 South Korea              @ Amman, Jordan
+     (Zaid Qunbar 12';
+      Son Heung-min 16')
+  Oman                   0-1 Iraq                     @ Muscat, Oman
+     (Youssef Amyn 36')
+  Kuwait                 1-1 Jordan                   @ Kuwait City, Kuwait
+     (Mohammad Daham 68';
+      Yazan Al-Naimat 21')
+  Bahrain                2-2 Australia                @ Riffa, Bahrain
+     (Mahdi Abduljabbar 75',77';
+      Kusini Yengi 1',90')
+  Indonesia              2-0 Saudi Arabia             @ Jakarta, Indonesia
+     (Marselino Ferdinan 32',57')
+  China PR               1-3 Japan                    @ Xiamen, China PR
+     (Lin Liangming 48';
+      Kōki Ogawa 39',54' Ko Itakura 45')
+

@@ -1,0 +1,27 @@
+= CONCACAF Series 2026
+
+# Date       Thu Mar 26 - Mon Mar 30 2026 (4d)
+# Teams      16
+# Matches    16
+
+Thu Mar 26
+  Martinique             2-2 Cuba                     @ Santiago de los Caballeros, Dominican Republic
+  Dominican Republic     2-2 El Salvador              @ Santiago de los Caballeros, Dominican Republic
+  Saint Martin           3-1 Barbados                 @ Rincon, Bonaire
+  Bonaire                3-1 Saint Vincent and the Grenadines   @ Rincon, Bonaire
+  Bahamas                1-3 Anguilla                 @ George Town, Cayman Islands
+  Cayman Islands         1-1 British Virgin Islands   @ George Town, Cayman Islands
+Fri Mar 27
+  Guyana                 2-0 Dominica                 @ Santiago de los Caballeros, Dominican Republic
+  Belize                 2-3 Sint Maarten             @ Santiago de los Caballeros, Dominican Republic
+Sun Mar 29
+  Martinique             0-1 El Salvador              @ Santiago de los Caballeros, Dominican Republic
+  Dominican Republic     1-1 Cuba                     @ Santiago de los Caballeros, Dominican Republic
+  Barbados               2-3 Saint Vincent and the Grenadines   @ Rincon, Bonaire
+  Bonaire                0-3 Saint Martin             @ Rincon, Bonaire
+  British Virgin Islands 4-0 Anguilla                 @ George Town, Cayman Islands
+  Cayman Islands         1-0 Bahamas                  @ George Town, Cayman Islands
+Mon Mar 30
+  Guyana                 3-1 Belize                   @ Santiago de los Caballeros, Dominican Republic
+  Dominica               0-0 Sint Maarten             @ Santiago de los Caballeros, Dominican Republic
+

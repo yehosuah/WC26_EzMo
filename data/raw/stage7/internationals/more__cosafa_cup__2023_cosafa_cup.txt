@@ -1,0 +1,39 @@
+= COSAFA Cup 2023
+
+# Date       Wed Jul 5 - Sun Jul 16 2023 (11d)
+# Teams      12
+# Matches    22
+
+Wed Jul 5
+  Eswatini               0-1 Botswana                 @ Durban, South Africa
+  South Africa           1-1 Namibia                  @ Durban, South Africa
+Thu Jul 6
+  Seychelles             0-3 Comoros                  @ Durban, South Africa
+  Zambia                 0-1 Malawi                   @ Durban, South Africa
+Fri Jul 7
+  Mauritius              0-2 Lesotho                  @ Durban, South Africa
+  Mozambique             1-1 Angola                   @ Durban, South Africa
+Sat Jul 8
+  South Africa           2-1 Botswana                 @ Durban, South Africa
+  Namibia                1-2 Eswatini                 @ Durban, South Africa
+Sun Jul 9
+  Zambia                 2-1 Comoros                  @ Durban, South Africa
+  Malawi                 2-0 Seychelles               @ Durban, South Africa
+Mon Jul 10
+  Angola                 0-1 Mauritius                @ KwaMashu, South Africa
+  Mozambique             0-1 Lesotho                  @ KwaMashu, South Africa
+Tue Jul 11
+  Namibia                0-0 Botswana                 @ Durban, South Africa
+  South Africa           2-1 Eswatini                 @ KwaMashu, South Africa
+  Malawi                 2-0 Comoros                  @ Durban, South Africa
+  Seychelles             2-4 Zambia                   @ KwaMashu, South Africa
+Wed Jul 12
+  Angola                 4-2 Lesotho                  @ Durban, South Africa
+  Mauritius              0-1 Mozambique               @ KwaMashu, South Africa
+Fri Jul 14
+  Malawi                 1-1 Lesotho                  @ Durban, South Africa   [Lesotho wins on penalties]
+  South Africa           1-2 Zambia                   @ Durban, South Africa
+Sun Jul 16
+  South Africa           0-0 Malawi                   @ Durban, South Africa   [South Africa wins on penalties]
+  Lesotho                0-1 Zambia                   @ Durban, South Africa
+

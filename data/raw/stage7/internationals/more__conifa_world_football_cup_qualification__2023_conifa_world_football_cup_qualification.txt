@@ -1,0 +1,17 @@
+= CONIFA World Football Cup qualification 2023
+
+# Date       Sat Jun 17 - Sun Jul 16 2023 (29d)
+# Teams      7
+# Matches    5
+
+Sat Jun 17
+  Ticino                 1-8 Raetia                   @ Tenero-Contra, Switzerland
+Fri Jun 30
+  Székely Land           3-2 Chameria                 @ Miercurea Ciuc, Hungary
+Sat Jul 1
+  Chameria               3-1 Two Sicilies             @ Miercurea Ciuc, Hungary
+Sun Jul 2
+  Székely Land           7-0 Two Sicilies             @ Miercurea Ciuc, Hungary
+Sun Jul 16
+  Kernow                 2-1 Sápmi                    @ Falmouth, England
+

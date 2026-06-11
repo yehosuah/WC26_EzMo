@@ -1,0 +1,16 @@
+= AFC Asian Cup qualification 2024
+
+# Date       Thu Sep 5 - Tue Sep 10 2024 (5d)
+# Teams      6
+# Matches    6
+
+Thu Sep 5
+  Sri Lanka              0-0 Cambodia                 @ Colombo, Sri Lanka
+  Timor-Leste            4-1 Mongolia                 @ Gianyar, Indonesia
+Fri Sep 6
+  Brunei                 3-0 Macau                    @ Bandar Seri Begawan, Brunei
+Tue Sep 10
+  Cambodia               2-2 Sri Lanka                @ Phnom Penh, Cambodia   [Sri Lanka wins on penalties]
+  Macau                  0-1 Brunei                   @ Taipa, Macau
+  Mongolia               2-0 Timor-Leste              @ Ulaanbaatar, Mongolia
+

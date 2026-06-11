@@ -1,0 +1,50 @@
+= African Cup of Nations 2026
+
+# Date       Sat Jan 3 - Sun Jan 18 2026 (15d)
+# Teams      16
+# Matches    16
+
+Sat Jan 3
+  Senegal                3-1 Sudan                    @ Tangier, Morocco
+     (Pape Gueye 29',45' Ibrahim Mbaye 77';
+      Aamir Abdallah 6')
+  Mali                   1-1 Tunisia                  @ Casablanca, Morocco   [Mali wins on penalties]
+     (Lassine Sinayoko 90'(p);
+      Firas Chaouat 88')
+Sun Jan 4
+  Morocco                1-0 Tanzania                 @ Rabat, Morocco
+     (Brahim Díaz 64')
+  South Africa           1-2 Cameroon                 @ Rabat, Morocco
+     (Evidence Makgopa 88';
+      Junior Tchamadeu 34' Christian Kofane 47')
+Mon Jan 5
+  Egypt                  3-1 Benin                    @ Agadir, Morocco
+     (Marwan Attia 69' Yasser Ibrahim 97' Mohamed Salah 120';
+      Jodel Dossou 83')
+  Nigeria                4-0 Mozambique               @ Fez, Morocco
+     (Ademola Lookman 20' Victor Osimhen 25',47' Akor Adams 75')
+Tue Jan 6
+  Algeria                1-0 DR Congo                 @ Rabat, Morocco
+     (Adil Boulbina 119')
+  Ivory Coast            3-0 Burkina Faso             @ Marrakesh, Morocco
+     (Amad Diallo 20' Yan Diomande 32' Bazoumana Touré 87')
+Fri Jan 9
+  Mali                   0-1 Senegal                  @ Tangier, Morocco
+     (Iliman Ndiaye 27')
+  Morocco                2-0 Cameroon                 @ Rabat, Morocco
+     (Brahim Díaz 26' Ismael Saibari 74')
+Sat Jan 10
+  Algeria                0-2 Nigeria                  @ Marrakesh, Morocco
+     (Victor Osimhen 47' Akor Adams 57')
+  Egypt                  3-2 Ivory Coast              @ Agadir, Morocco
+     (Omar Marmoush 4' Ramy Rabia 32' Mohamed Salah 52';
+      Ahmed Abou El Fotouh 40'(og) Guéla Doué 73')
+Wed Jan 14
+  Senegal                1-0 Egypt                    @ Tangier, Morocco
+     (Sadio Mané 78')
+  Morocco                0-0 Nigeria                  @ Rabat, Morocco   [Morocco wins on penalties]
+Sat Jan 17
+  Egypt                  0-0 Nigeria                  @ Casablanca, Morocco   [Nigeria wins on penalties]
+Sun Jan 18
+  Morocco                3-0 Senegal                  @ Rabat, Morocco
+

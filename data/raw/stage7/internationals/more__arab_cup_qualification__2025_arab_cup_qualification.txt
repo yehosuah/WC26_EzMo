@@ -1,0 +1,16 @@
+= Arab Cup qualification 2025
+
+# Date       Tue Nov 25 - Wed Nov 26 2025 (1d)
+# Teams      14
+# Matches    7
+
+Tue Nov 25
+  Mauritania             0-2 Kuwait                   @ Al Rayyan, Qatar
+  Syria                  2-0 South Sudan              @ Doha, Qatar
+  Palestine              0-0 Libya                    @ Al Rayyan, Qatar   [Palestine wins on penalties]
+Wed Nov 26
+  Oman                   0-0 Somalia                  @ Doha, Qatar   [Oman wins on penalties]
+  Bahrain                1-0 Djibouti                 @ Al Rayyan, Qatar
+  Sudan                  2-1 Lebanon                  @ Al Rayyan, Qatar
+  Comoros                4-4 Yemen                    @ Doha, Qatar   [Comoros wins on penalties]
+

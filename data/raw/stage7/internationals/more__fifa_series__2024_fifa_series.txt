@@ -1,0 +1,36 @@
+= FIFA Series 2024
+
+# Date       Thu Mar 21 - Tue Mar 26 2024 (5d)
+# Teams      24
+# Matches    24
+
+Thu Mar 21
+  South Africa           1-1 Andorra                  @ Annaba, Algeria
+  Cape Verde             1-0 Guyana                   @ Jeddah, Saudi Arabia
+  Guinea                 6-0 Vanuatu                  @ Jeddah, Saudi Arabia
+Fri Mar 22
+  Algeria                3-2 Bolivia                  @ Algiers, Algeria
+  Azerbaijan             1-0 Mongolia                 @ Baku, Azerbaijan
+  Bulgaria               1-0 Tanzania                 @ Baku, Azerbaijan
+  Egypt                  1-0 New Zealand              @ Cairo, Egypt
+  Equatorial Guinea      2-0 Cambodia                 @ Jeddah, Saudi Arabia
+  Brunei                 0-2 Bermuda                  @ Jeddah, Saudi Arabia
+  Central African Republic 6-0 Bhutan                   @ Colombo, Sri Lanka
+  Sri Lanka              0-0 Papua New Guinea         @ Colombo, Sri Lanka
+Sat Mar 23
+  Tunisia                0-0 Croatia                  @ Cairo, Egypt   [Croatia wins on penalties]
+Mon Mar 25
+  Bolivia                1-0 Andorra                  @ Annaba, Algeria
+  Azerbaijan             1-1 Bulgaria                 @ Baku, Azerbaijan
+  Tanzania               3-0 Mongolia                 @ Baku, Azerbaijan
+  Cape Verde             1-0 Equatorial Guinea        @ Jeddah, Saudi Arabia
+  Bermuda                1-5 Guinea                   @ Jeddah, Saudi Arabia
+  Central African Republic 4-0 Papua New Guinea         @ Colombo, Sri Lanka
+  Sri Lanka              2-0 Bhutan                   @ Colombo, Sri Lanka
+Tue Mar 26
+  Algeria                3-3 South Africa             @ Algiers, Algeria
+  Egypt                  2-4 Croatia                  @ Cairo, Egypt
+  New Zealand            0-0 Tunisia                  @ Cairo, Egypt   [Tunisia wins on penalties]
+  Cambodia               1-4 Guyana                   @ Jeddah, Saudi Arabia
+  Brunei                 3-2 Vanuatu                  @ Jeddah, Saudi Arabia
+

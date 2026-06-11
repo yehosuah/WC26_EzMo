@@ -1,0 +1,98 @@
+= African Cup of Nations qualification 2019
+
+# Date       Fri Mar 22 - Tue Nov 19 2019 (242d)
+# Teams      52
+# Matches    79
+
+Fri Mar 22
+  Botswana               0-1 Angola                   @ Francistown, Botswana
+  Sudan                  1-4 Equatorial Guinea        @ Omdurman, Sudan
+  Malawi                 0-0 Morocco                  @ Blantyre, Malawi
+  Algeria                1-1 Gambia                   @ Blida, Algeria
+  Nigeria                3-1 Seychelles               @ Asaba, Nigeria
+  Burkina Faso           1-0 Mauritania               @ Ouagadougou, Burkina Faso
+  Tunisia                4-0 Eswatini                 @ Radès, Tunisia
+Sat Mar 23
+  Senegal                2-0 Madagascar               @ Thiès, Senegal
+  Cameroon               3-0 Comoros                  @ Yaoundé, Cameroon
+  Mali                   3-0 South Sudan              @ Bamako, Mali
+  Ghana                  1-0 Kenya                    @ Accra, Ghana
+  Niger                  1-1 Egypt                    @ Niamey, Niger
+  Zambia                 4-1 Namibia                  @ Lusaka, Zambia
+  Burundi                1-1 Gabon                    @ Bujumbura, Burundi
+  Ivory Coast            3-0 Rwanda                   @ Abidjan, Ivory Coast
+  Guinea-Bissau          2-2 Mozambique               @ Bissau, Guinea-Bissau
+Sun Mar 24
+  Benin                  2-1 Togo                     @ Cotonou, Benin
+  Libya                  1-2 South Africa             @ Sfax, Tunisia
+  Zimbabwe               2-0 Congo                    @ Harare, Zimbabwe
+  Central African Republic 0-0 Guinea                   @ Bangui, Central African Republic
+  Tanzania               3-0 Uganda                   @ Dar es Salaam, Tanzania
+  DR Congo               1-0 Liberia                  @ Kinshasa, DR Congo
+  Cape Verde             0-0 Lesotho                  @ Praia, Cape Verde
+Wed Oct 9
+  Djibouti               1-1 Gambia                   @ Djibouti, Djibouti
+  Liberia                1-0 Chad                     @ Monrovia, Liberia
+  Mauritius              1-3 São Tomé and Príncipe    @ Belle Vue Harel, Mauritius
+  South Sudan            2-1 Seychelles               @ Omdurman, Sudan
+Sun Oct 13
+  Gambia                 1-1 Djibouti                 @ Bakau, Gambia   [Gambia wins on penalties]
+  Chad                   1-0 Liberia                  @ N'Djamena, Chad   [Chad wins on penalties]
+  São Tomé and Príncipe  2-1 Mauritius                @ São Tomé, São Tomé and Príncipe
+  Seychelles             0-1 South Sudan              @ Victoria, Seychelles
+Wed Nov 13
+  Namibia                2-1 Chad                     @ Windhoek, Namibia
+  Malawi                 1-0 South Sudan              @ Blantyre, Malawi
+  Burkina Faso           0-0 Uganda                   @ Ouagadougou, Burkina Faso
+  Sudan                  4-0 São Tomé and Príncipe    @ Omdurman, Sudan
+  Angola                 1-3 Gambia                   @ Luanda, Angola
+  Central African Republic 2-0 Burundi                  @ Bangui, Central African Republic
+  Cameroon               0-0 Cape Verde               @ Yaoundé, Cameroon
+  Guinea-Bissau          3-0 Eswatini                 @ Bissau, Guinea-Bissau
+  Senegal                2-0 Congo                    @ Thiès, Senegal
+  Nigeria                2-1 Benin                    @ Uyo, Nigeria
+  Sierra Leone           1-1 Lesotho                  @ Freetown, Sierra Leone
+Thu Nov 14
+  Mali                   2-2 Guinea                   @ Bamako, Mali
+  Ghana                  2-0 South Africa             @ Cape Coast, Ghana
+  DR Congo               0-0 Gabon                    @ Kinshasa, DR Congo
+  Mozambique             2-0 Rwanda                   @ Maputo, Mozambique
+  Egypt                  1-1 Kenya                    @ Alexandria, Egypt
+  Togo                   0-1 Comoros                  @ Lomé, Togo
+  Algeria                5-0 Zambia                   @ Blida, Algeria
+Fri Nov 15
+  Morocco                0-0 Mauritania               @ Rabat, Morocco
+  Zimbabwe               0-0 Botswana                 @ Harare, Zimbabwe
+  Tanzania               2-1 Equatorial Guinea        @ Dar es Salaam, Tanzania
+  Tunisia                4-1 Libya                    @ Radès, Tunisia
+Sat Nov 16
+  Ivory Coast            1-0 Niger                    @ Abidjan, Ivory Coast
+  Madagascar             1-0 Ethiopia                 @ Antananarivo, Madagascar
+Sun Nov 17
+  Chad                   0-2 Mali                     @ N'Djamena, Chad
+  Guinea                 2-0 Namibia                  @ Conakry, Guinea
+  South Sudan            1-2 Burkina Faso             @ Khartoum, Sudan
+  Uganda                 2-0 Malawi                   @ Kira, Uganda
+  South Africa           1-0 Sudan                    @ Johannesburg, South Africa
+  Gabon                  2-1 Angola                   @ Franceville, Gabon
+  Rwanda                 0-1 Cameroon                 @ Kigali, Rwanda
+  Congo                  3-0 Guinea-Bissau            @ Brazzaville, Congo
+  Eswatini               1-4 Senegal                  @ Manzini, Eswatini
+  Benin                  1-0 Sierra Leone             @ Porto-Novo, Benin
+  Lesotho                2-4 Nigeria                  @ Maseru, Lesotho
+Mon Nov 18
+  São Tomé and Príncipe  0-1 Ghana                    @ São Tomé, São Tomé and Príncipe
+  Gambia                 2-2 DR Congo                 @ Bakau, Gambia
+  Cape Verde             2-2 Mozambique               @ Praia, Cape Verde
+  Comoros                0-0 Egypt                    @ Moroni, Comoros
+  Kenya                  1-1 Togo                     @ Kasarani, Kenya
+  Botswana               0-1 Algeria                  @ Gaborone, Botswana
+  Niger                  2-6 Madagascar               @ Niamey, Niger
+Tue Nov 19
+  Burundi                0-3 Morocco                  @ Bujumbura, Burundi
+  Mauritania             2-0 Central African Republic   @ Nouakchott, Mauritania
+  Zambia                 1-2 Zimbabwe                 @ Lusaka, Zambia
+  Equatorial Guinea      0-1 Tunisia                  @ Malabo, Equatorial Guinea
+  Libya                  2-1 Tanzania                 @ Monastir, Tunisia
+  Ethiopia               2-1 Ivory Coast              @ Ethiopia, Ethiopia
+

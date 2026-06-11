@@ -1,0 +1,184 @@
+= UEFA Euro 2021
+
+# Date       Fri Jun 11 - Sun Jul 11 2021 (30d)
+# Teams      24
+# Matches    51
+
+
+▪ Group A
+Fri Jun 11
+  Italy                  3-0 Turkey                   @ Rome, Italy
+     (Merih Demiral 53'(og) Ciro Immobile 66' Lorenzo Insigne 79')
+Sat Jun 12
+  Wales                  1-1 Switzerland              @ Cardiff, Wales
+     (Kieffer Moore 74';
+      Breel Embolo 49')
+Wed Jun 16
+  Italy                  3-0 Switzerland              @ Rome, Italy
+     (Manuel Locatelli 26',52' Ciro Immobile 89')
+  Turkey                 0-2 Wales                    @ Baku, Azerbaijan
+     (Aaron Ramsey 42' Connor Roberts 90')
+Sun Jun 20
+  Italy                  1-0 Wales                    @ Rome, Italy
+     (Matteo Pessina 39')
+  Switzerland            3-1 Turkey                   @ Baku, Azerbaijan
+     (Haris Seferovic 6' Xherdan Shaqiri 26',68';
+      İrfan Kahveci 62')
+
+▪ Group B
+Sat Jun 12
+  Denmark                0-1 Finland                  @ Copenhagen, Denmark
+     (Joel Pohjanpalo 60')
+  Russia                 0-3 Belgium                  @ Saint Petersburg, Russia
+     (Romelu Lukaku 10',88' Thomas Meunier 34')
+Wed Jun 16
+  Russia                 1-0 Finland                  @ Saint Petersburg, Russia
+     (Aleksei Miranchuk 45')
+Thu Jun 17
+  Denmark                1-2 Belgium                  @ Copenhagen, Denmark
+     (Yussuf Poulsen 2';
+      Thorgan Hazard 55' Kevin De Bruyne 70')
+Mon Jun 21
+  Denmark                4-1 Russia                   @ Copenhagen, Denmark
+     (Mikkel Damsgaard 38' Yussuf Poulsen 59' Andreas Christensen 79' Joakim Mæhle 82';
+      Artem Dzyuba 70'(p))
+  Finland                0-2 Belgium                  @ Saint Petersburg, Russia
+     (Lukáš Hrádecký 74'(og) Romelu Lukaku 81')
+
+▪ Group C
+Sun Jun 13
+  Netherlands            3-2 Ukraine                  @ Amsterdam, Netherlands
+     (Georginio Wijnaldum 52' Wout Weghorst 58' Denzel Dumfries 85';
+      Andriy Yarmolenko 75' Roman Yaremchuk 79')
+  Austria                3-1 North Macedonia          @ Bucharest, Romania
+     (Stefan Lainer 18' Michael Gregoritsch 78' Marko Arnautović 89';
+      Goran Pandev 28')
+Thu Jun 17
+  Ukraine                2-1 North Macedonia          @ Bucharest, Romania
+     (Andriy Yarmolenko 29' Roman Yaremchuk 34';
+      Ezgjan Alioski 57')
+  Netherlands            2-0 Austria                  @ Amsterdam, Netherlands
+     (Memphis Depay 11'(p) Denzel Dumfries 67')
+Mon Jun 21
+  Ukraine                0-1 Austria                  @ Bucharest, Romania
+     (Christoph Baumgartner 21')
+  Netherlands            3-0 North Macedonia          @ Amsterdam, Netherlands
+     (Memphis Depay 24' Georginio Wijnaldum 50',58')
+
+▪ Group D
+Sun Jun 13
+  England                1-0 Croatia                  @ London, England
+     (Raheem Sterling 57')
+Mon Jun 14
+  Scotland               0-2 Czech Republic           @ Glasgow, Scotland
+     (Patrik Schick 42',52')
+Fri Jun 18
+  Croatia                1-1 Czech Republic           @ Glasgow, Scotland
+     (Ivan Perišić 47';
+      Patrik Schick 37'(p))
+  England                0-0 Scotland                 @ London, England
+Tue Jun 22
+  Scotland               1-3 Croatia                  @ Glasgow, Scotland
+     (Callum McGregor 42';
+      Nikola Vlašić 17' Luka Modrić 62' Ivan Perišić 77')
+  England                1-0 Czech Republic           @ London, England
+     (Raheem Sterling 12')
+
+▪ Group E
+Mon Jun 14
+  Spain                  0-0 Sweden                   @ Seville, Spain
+  Poland                 1-2 Slovakia                 @ Saint Petersburg, Russia
+     (Karol Linetty 46';
+      Wojciech Szczęsny 18'(og) Milan Škriniar 69')
+Fri Jun 18
+  Sweden                 1-0 Slovakia                 @ Saint Petersburg, Russia
+     (Emil Forsberg 77'(p))
+Sat Jun 19
+  Spain                  1-1 Poland                   @ Seville, Spain
+     (Álvaro Morata 25';
+      Robert Lewandowski 54')
+Wed Jun 23
+  Sweden                 3-2 Poland                   @ Saint Petersburg, Russia
+     (Emil Forsberg 2',59' Viktor Claesson 90';
+      Robert Lewandowski 61',84')
+  Spain                  5-0 Slovakia                 @ Seville, Spain
+     (Martin Dúbravka 30'(og) Aymeric Laporte 45' Pablo Sarabia 56' Ferran Torres 67' Juraj Kucka 71'(og))
+
+▪ Group F
+Tue Jun 15
+  Hungary                0-3 Portugal                 @ Budapest, Hungary
+     (Raphaël Guerreiro 84' Cristiano Ronaldo 87'(p),90')
+  Germany                0-1 France                   @ Munich, Germany
+     (Mats Hummels 20'(og))
+Sat Jun 19
+  Hungary                1-1 France                   @ Budapest, Hungary
+     (Attila Fiola 45';
+      Antoine Griezmann 66')
+  Germany                4-2 Portugal                 @ Munich, Germany
+     (Rúben Dias 35'(og) Raphaël Guerreiro 39'(og) Kai Havertz 51' Robin Gosens 60';
+      Cristiano Ronaldo 15' Diogo Jota 67')
+Wed Jun 23
+  Germany                2-2 Hungary                  @ Munich, Germany
+     (Kai Havertz 66' Leon Goretzka 84';
+      Ádám Szalai 11' András Schäfer 68')
+  Portugal               2-2 France                   @ Budapest, Hungary
+     (Cristiano Ronaldo 31'(p),60'(p);
+      Karim Benzema 45'(p),47')
+
+▪ Round of 16
+Sat Jun 26
+  Italy                  2-1 Austria                  @ London, England
+     (Federico Chiesa 95' Matteo Pessina 105';
+      Saša Kalajdžić 114')
+  Wales                  0-4 Denmark                  @ Amsterdam, Netherlands
+     (Kasper Dolberg 27',48' Joakim Mæhle 88' Martin Braithwaite 90')
+Sun Jun 27
+  Netherlands            0-2 Czech Republic           @ Budapest, Hungary
+     (Tomáš Holeš 68' Patrik Schick 80')
+  Belgium                1-0 Portugal                 @ Seville, Spain
+     (Thorgan Hazard 42')
+Mon Jun 28
+  Croatia                3-5 Spain                    @ Copenhagen, Denmark
+     (Pedri 20'(og) Mislav Oršić 85' Mario Pašalić 90';
+      Pablo Sarabia 38' César Azpilicueta 57' Ferran Torres 77' Álvaro Morata 100' Mikel Oyarzabal 103')
+  France                 3-3 Switzerland              @ Bucharest, Romania   [Switzerland wins on penalties]
+     (Karim Benzema 57',59' Paul Pogba 75';
+      Haris Seferovic 15',81' Mario Gavranović 90')
+Tue Jun 29
+  England                2-0 Germany                  @ London, England
+     (Raheem Sterling 75' Harry Kane 86')
+  Sweden                 1-2 Ukraine                  @ Glasgow, Scotland
+     (Emil Forsberg 43';
+      Oleksandr Zinchenko 27' Artem Dovbyk 120')
+
+▪ Quarter-final
+Fri Jul 2
+  Switzerland            1-1 Spain                    @ Saint Petersburg, Russia   [Spain wins on penalties]
+     (Xherdan Shaqiri 68';
+      Denis Zakaria 8'(og))
+  Belgium                1-2 Italy                    @ Munich, Germany
+     (Romelu Lukaku 45'(p);
+      Nicolò Barella 31' Lorenzo Insigne 44')
+Sat Jul 3
+  Czech Republic         1-2 Denmark                  @ Baku, Azerbaijan
+     (Patrik Schick 49';
+      Thomas Delaney 5' Kasper Dolberg 42')
+  Ukraine                0-4 England                  @ Rome, Italy
+     (Harry Kane 4',50' Harry Maguire 46' Jordan Henderson 63')
+
+▪ Semi-final
+Tue Jul 6
+  Italy                  1-1 Spain                    @ London, England   [Italy wins on penalties]
+     (Federico Chiesa 60';
+      Álvaro Morata 80')
+Wed Jul 7
+  England                2-1 Denmark                  @ London, England
+     (Simon Kjær 39'(og) Harry Kane 104';
+      Mikkel Damsgaard 30')
+
+▪ Final
+Sun Jul 11
+  England                1-1 Italy                    @ London, England   [Italy wins on penalties]
+     (Luke Shaw 2';
+      Leonardo Bonucci 67')
+

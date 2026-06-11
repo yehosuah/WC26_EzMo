@@ -1,0 +1,13 @@
+= Kirin Cup 2022
+
+# Date       Fri Jun 10 - Tue Jun 14 2022 (4d)
+# Teams      4
+# Matches    4
+
+Fri Jun 10
+  Chile                  0-2 Tunisia                  @ Kobe, Japan
+  Japan                  4-1 Ghana                    @ Kobe, Japan
+Tue Jun 14
+  Chile                  0-0 Ghana                    @ Suita, Japan   [Ghana wins on penalties]
+  Japan                  0-3 Tunisia                  @ Suita, Japan
+

@@ -1,0 +1,11 @@
+= Soccer Ashes 2025
+
+# Date       Fri Sep 5 - Tue Sep 9 2025 (4d)
+# Teams      2
+# Matches    2
+
+Fri Sep 5
+  Australia              1-0 New Zealand              @ Canberra, Australia
+Tue Sep 9
+  New Zealand            1-3 Australia                @ Auckland, New Zealand
+

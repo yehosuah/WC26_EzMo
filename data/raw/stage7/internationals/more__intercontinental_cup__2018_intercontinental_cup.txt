@@ -1,0 +1,21 @@
+= Intercontinental Cup 2018
+
+# Date       Fri Jun 1 - Sun Jun 10 2018 (9d)
+# Teams      4
+# Matches    7
+
+Fri Jun 1
+  India                  5-0 Taiwan                   @ Mumbai, India
+Sat Jun 2
+  Kenya                  2-1 New Zealand              @ Mumbai, India
+Mon Jun 4
+  India                  3-0 Kenya                    @ Mumbai, India
+Tue Jun 5
+  Taiwan                 0-1 New Zealand              @ Mumbai, India
+Thu Jun 7
+  India                  1-2 New Zealand              @ Mumbai, India
+Fri Jun 8
+  Taiwan                 0-4 Kenya                    @ Mumbai, India
+Sun Jun 10
+  India                  2-0 Kenya                    @ Mumbai, India
+

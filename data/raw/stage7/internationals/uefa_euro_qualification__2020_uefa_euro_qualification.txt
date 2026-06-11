@@ -1,0 +1,39 @@
+= UEFA Euro qualification 2020
+
+# Date       Thu Oct 8 - Thu Nov 12 2020 (35d)
+# Teams      16
+# Matches    12
+
+Thu Oct 8
+  Iceland                2-1 Romania                  @ Reykjavík, Iceland
+     (Gylfi Sigurðsson 16',34';
+      Alexandru Maxim 63'(p))
+  Bulgaria               1-3 Hungary                  @ Sofia, Bulgaria
+     (Georgi Yomov 89';
+      Willi Orbán 17' Zsolt Kalmár 47' Nemanja Nikolić 75')
+  Bosnia and Herzegovina 1-1 Northern Ireland         @ Sarajevo, Bosnia and Herzegovina   [Northern Ireland wins on penalties]
+     (Rade Krunić 14';
+      Niall McGinn 53')
+  Slovakia               0-0 Republic of Ireland      @ Bratislava, Slovakia   [Slovakia wins on penalties]
+  Scotland               0-0 Israel                   @ Glasgow, Scotland   [Scotland wins on penalties]
+  Norway                 1-2 Serbia                   @ Oslo, Norway
+     (Mathias Normann 88';
+      Sergej Milinković-Savić 82',102')
+  Georgia                1-0 Belarus                  @ Tbilisi, Georgia
+     (Tornike Okriashvili 7'(p))
+  North Macedonia        2-1 Kosovo                   @ Skopje, North Macedonia
+     (Benjamin Kololli 16'(og) Darko Velkovski 33';
+      Florent Hadergjonaj 29')
+Thu Nov 12
+  Hungary                2-1 Iceland                  @ Budapest, Hungary
+     (Loïc Négo 88' Dominik Szoboszlai 90';
+      Gylfi Sigurðsson 11')
+  Northern Ireland       1-2 Slovakia                 @ Belfast, Northern Ireland
+     (Milan Škriniar 88'(og);
+      Juraj Kucka 17' Michal Ďuriš 110')
+  Serbia                 1-1 Scotland                 @ Belgrade, Serbia   [Scotland wins on penalties]
+     (Luka Jović 90';
+      Ryan Christie 52')
+  Georgia                0-1 North Macedonia          @ Tbilisi, Georgia
+     (Goran Pandev 56')
+

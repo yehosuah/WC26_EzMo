@@ -1,0 +1,13 @@
+= CONCACAF Nations League 2021
+
+# Date       Thu Jun 3 - Sun Jun 6 2021 (3d)
+# Teams      4
+# Matches    4
+
+Thu Jun 3
+  Mexico                 0-0 Costa Rica               @ Denver, United States   [Mexico wins on penalties]
+  United States          1-0 Honduras                 @ Denver, United States
+Sun Jun 6
+  Honduras               2-2 Costa Rica               @ Denver, United States   [Honduras wins on penalties]
+  United States          3-2 Mexico                   @ Denver, United States
+

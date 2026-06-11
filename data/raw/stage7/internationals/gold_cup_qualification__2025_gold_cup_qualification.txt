@@ -1,0 +1,23 @@
+= Gold Cup qualification 2025
+
+# Date       Fri Mar 21 - Tue Mar 25 2025 (4d)
+# Teams      14
+# Matches    14
+
+Fri Mar 21
+  Belize                 0-7 Costa Rica               @ Belmopan, Belize
+  Guyana                 3-2 Guatemala                @ Wildey, Barbados
+  Bermuda                3-5 Honduras                 @ Hamilton, Bermuda
+  Saint Vincent and the Grenadines 1-1 Jamaica                  @ Kingstown, Saint Vincent and the Grenadines
+  Suriname               1-0 Martinique               @ Paramaribo, Suriname
+  Guadeloupe             1-0 Nicaragua                @ Le Gosier, Guadeloupe
+  Cuba                   1-2 Trinidad and Tobago      @ Santiago, Cuba
+Tue Mar 25
+  Costa Rica             6-1 Belize                   @ San José, Costa Rica
+  Guatemala              2-0 Guyana                   @ Guatemala City, Guatemala
+  Honduras               2-0 Bermuda                  @ Tegucigalpa, Honduras
+  Jamaica                3-0 Saint Vincent and the Grenadines   @ Kingston, Jamaica
+  Martinique             0-1 Suriname                 @ Fort de France, Martinique
+  Nicaragua              0-1 Guadeloupe               @ Managua, Nicaragua
+  Trinidad and Tobago    4-0 Cuba                     @ Couva, Trinidad and Tobago
+

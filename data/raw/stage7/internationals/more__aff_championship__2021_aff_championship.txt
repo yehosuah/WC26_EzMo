@@ -1,0 +1,47 @@
+= AFF Championship 2021
+
+# Date       Sun Dec 5 - Wed Dec 29 2021 (24d)
+# Teams      10
+# Matches    25
+
+Sun Dec 5
+  Timor-Leste            0-2 Thailand                 @ Kallang, Singapore
+  Singapore              3-0 Myanmar                  @ Kallang, Singapore
+Mon Dec 6
+  Cambodia               1-3 Malaysia                 @ Bishan, Singapore
+  Laos                   0-2 Vietnam                  @ Bishan, Singapore
+Wed Dec 8
+  Myanmar                2-0 Timor-Leste              @ Kallang, Singapore
+  Singapore              2-1 Philippines              @ Kallang, Singapore
+Thu Dec 9
+  Malaysia               4-0 Laos                     @ Bishan, Singapore
+  Indonesia              4-2 Cambodia                 @ Bishan, Singapore
+Sat Dec 11
+  Timor-Leste            0-7 Philippines              @ Kallang, Singapore
+  Thailand               4-0 Myanmar                  @ Kallang, Singapore
+Sun Dec 12
+  Laos                   1-5 Indonesia                @ Bishan, Singapore
+  Vietnam                3-0 Malaysia                 @ Bishan, Singapore
+Tue Dec 14
+  Philippines            1-2 Thailand                 @ Kallang, Singapore
+  Singapore              2-0 Timor-Leste              @ Kallang, Singapore
+Wed Dec 15
+  Cambodia               3-0 Laos                     @ Bishan, Singapore
+  Indonesia              0-0 Vietnam                  @ Bishan, Singapore
+Sat Dec 18
+  Singapore              0-2 Thailand                 @ Kallang, Singapore
+  Myanmar                2-3 Philippines              @ Bishan, Singapore
+Sun Dec 19
+  Vietnam                4-0 Cambodia                 @ Bishan, Singapore
+  Malaysia               1-4 Indonesia                @ Kallang, Singapore
+Wed Dec 22
+  Singapore              1-1 Indonesia                @ Kallang, Singapore
+Thu Dec 23
+  Vietnam                0-2 Thailand                 @ Kallang, Singapore
+Sat Dec 25
+  Singapore              2-4 Indonesia                @ Kallang, Singapore
+Sun Dec 26
+  Thailand               0-0 Vietnam                  @ Kallang, Singapore
+Wed Dec 29
+  Indonesia              0-4 Thailand                 @ Kallang, Singapore
+

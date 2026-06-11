@@ -1,0 +1,41 @@
+= Island Games 2023
+
+# Date       Sun Jul 9 - Fri Jul 14 2023 (5d)
+# Teams      15
+# Matches    29
+
+Sun Jul 9
+  Åland Islands          0-2 Isle of Wight            @ Saint Sampson, Guernsey
+  Guernsey               1-0 Western Isles            @ Saint Sampson, Guernsey
+  Isle of Man            3-0 Falkland Islands         @ Saint Martin, Guernsey
+  Ynys Môn               2-0 Shetland                 @ Saint Sampson, Guernsey
+  Orkney                 2-2 Greenland                @ Saint Martin, Guernsey   [Greenland wins on penalties]
+  Jersey                 1-0 Gozo                     @ Saint Sampson, Guernsey
+  Menorca                5-0 Saint Helena             @ Saint Sampson, Guernsey
+Mon Jul 10
+  Western Isles          0-1 Isle of Wight            @ Saint Martin, Guernsey
+  Guernsey               4-1 Åland Islands            @ Saint Sampson, Guernsey
+  Falkland Islands       1-5 Ynys Môn                 @ Saint Sampson, Guernsey
+  Shetland               3-2 Isle of Man              @ Saint Sampson, Guernsey
+  Greenland              2-0 Frøya                    @ Saint Sampson, Guernsey
+  Gozo                   3-0 Saint Helena             @ Saint Sampson, Guernsey
+  Jersey                 4-0 Menorca                  @ Saint Sampson, Guernsey
+Tue Jul 11
+  Guernsey               1-2 Isle of Wight            @ Saint Sampson, Guernsey
+  Åland Islands          0-2 Western Isles            @ Saint Sampson, Guernsey
+  Falkland Islands       1-4 Shetland                 @ Saint Sampson, Guernsey
+  Isle of Man            1-2 Ynys Môn                 @ Saint Martin, Guernsey
+  Frøya                  2-3 Orkney                   @ St. Peter Port, Guernsey
+  Menorca                0-1 Gozo                     @ Saint Martin, Guernsey
+  Saint Helena           0-5 Jersey                   @ Saint Sampson, Guernsey
+Thu Jul 13
+  Frøya                  4-2 Saint Helena             @ Saint Martin, Guernsey
+  Åland Islands          1-1 Falkland Islands         @ Saint Sampson, Guernsey   [Åland Islands wins on penalties]
+  Western Isles          2-1 Menorca                  @ Saint Sampson, Guernsey
+  Orkney                 0-1 Isle of Man              @ Saint Sampson, Guernsey
+  Shetland               5-1 Greenland                @ Saint Sampson, Guernsey
+  Guernsey               1-0 Gozo                     @ Saint Martin, Guernsey
+  Isle of Wight          2-3 Jersey                   @ Saint Sampson, Guernsey
+Fri Jul 14
+  Ynys Môn               2-5 Jersey                   @ St. Peter Port, Guernsey
+

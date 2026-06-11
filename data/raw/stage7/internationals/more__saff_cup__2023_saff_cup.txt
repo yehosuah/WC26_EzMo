@@ -1,0 +1,30 @@
+= SAFF Cup 2023
+
+# Date       Wed Jun 21 - Tue Jul 4 2023 (13d)
+# Teams      8
+# Matches    15
+
+Wed Jun 21
+  Kuwait                 3-1 Nepal                    @ Bengaluru, India
+  India                  4-0 Pakistan                 @ Bengaluru, India
+Thu Jun 22
+  Lebanon                2-0 Bangladesh               @ Bengaluru, India
+  Maldives               2-0 Bhutan                   @ Bengaluru, India
+Sat Jun 24
+  Pakistan               0-4 Kuwait                   @ Bengaluru, India
+  India                  2-0 Nepal                    @ Bengaluru, India
+Sun Jun 25
+  Bangladesh             3-1 Maldives                 @ Bengaluru, India
+  Bhutan                 1-4 Lebanon                  @ Bengaluru, India
+Tue Jun 27
+  Nepal                  1-0 Pakistan                 @ Bengaluru, India
+  India                  1-1 Kuwait                   @ Bengaluru, India
+Wed Jun 28
+  Lebanon                1-0 Maldives                 @ Bengaluru, India
+  Bhutan                 1-3 Bangladesh               @ Bengaluru, India
+Sat Jul 1
+  India                  0-0 Lebanon                  @ Bengaluru, India   [India wins on penalties]
+  Kuwait                 1-0 Bangladesh               @ Bengaluru, India
+Tue Jul 4
+  India                  1-1 Kuwait                   @ Bengaluru, India   [India wins on penalties]
+

@@ -1,0 +1,16 @@
+= MSG Prime Minister's Cup 2025
+
+# Date       Thu Nov 13 - Sun Nov 23 2025 (10d)
+# Teams      4
+# Matches    5
+
+Thu Nov 13
+  Papua New Guinea       1-0 Solomon Islands          @ Port Moresby, Papua New Guinea
+Mon Nov 17
+  Vanuatu                2-0 Fiji                     @ Port Moresby, Papua New Guinea
+Thu Nov 20
+  Vanuatu                2-1 Solomon Islands          @ Port Moresby, Papua New Guinea
+  Papua New Guinea       2-0 Fiji                     @ Port Moresby, Papua New Guinea
+Sun Nov 23
+  Papua New Guinea       2-2 Vanuatu                  @ Port Moresby, Papua New Guinea   [Vanuatu wins on penalties]
+

@@ -1,0 +1,42 @@
+= COSAFA Cup 2018
+
+# Date       Sun May 27 - Sat Jun 9 2018 (13d)
+# Teams      14
+# Matches    23
+
+Sun May 27
+  Madagascar             2-1 Mozambique               @ Polokwane, South Africa
+  Comoros                1-1 Seychelles               @ Polokwane, South Africa
+Mon May 28
+  Malawi                 0-1 Mauritius                @ Polokwane, South Africa
+  Angola                 1-2 Botswana                 @ Polokwane, South Africa
+Tue May 29
+  Madagascar             1-1 Seychelles               @ Polokwane, South Africa
+  Comoros                0-3 Mozambique               @ Polokwane, South Africa
+Wed May 30
+  Malawi                 1-1 Botswana                 @ Polokwane, South Africa
+  Angola                 1-0 Mauritius                @ Polokwane, South Africa
+Thu May 31
+  Mozambique             2-1 Seychelles               @ Polokwane, South Africa
+  Comoros                0-1 Madagascar               @ Polokwane, South Africa
+Fri Jun 1
+  Botswana               6-0 Mauritius                @ Polokwane, South Africa
+  Angola                 0-0 Malawi                   @ Polokwane, South Africa
+Sat Jun 2
+  Zambia                 0-0 Namibia                  @ Polokwane, South Africa   [Zambia wins on penalties]
+  Lesotho                1-0 Eswatini                 @ Polokwane, South Africa
+Sun Jun 3
+  South Africa           0-0 Madagascar               @ Polokwane, South Africa   [Madagascar wins on penalties]
+  Zimbabwe               1-1 Botswana                 @ Polokwane, South Africa   [Zimbabwe wins on penalties]
+Tue Jun 5
+  South Africa           4-1 Namibia                  @ Polokwane, South Africa
+  Eswatini               0-2 Botswana                 @ Polokwane, South Africa
+Wed Jun 6
+  Zambia                 1-0 Madagascar               @ Polokwane, South Africa
+  Lesotho                0-0 Zimbabwe                 @ Polokwane, South Africa   [Zimbabwe wins on penalties]
+Fri Jun 8
+  South Africa           3-0 Botswana                 @ Polokwane, South Africa
+  Madagascar             0-1 Lesotho                  @ Polokwane, South Africa
+Sat Jun 9
+  Zambia                 2-4 Zimbabwe                 @ Polokwane, South Africa
+

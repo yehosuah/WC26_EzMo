@@ -1,0 +1,19 @@
+= Gold Cup qualification 2021
+
+# Date       Fri Jul 2 - Tue Jul 6 2021 (4d)
+# Teams      12
+# Matches    9
+
+Fri Jul 2
+  Haiti                  6-1 Saint Vincent and the Grenadines   @ Fort Lauderdale, United States
+  Trinidad and Tobago    6-1 Montserrat               @ Fort Lauderdale, United States
+  Bermuda                8-1 Barbados                 @ Fort Lauderdale, United States
+Sat Jul 3
+  Guatemala              4-0 Guyana                   @ Fort Lauderdale, United States
+  Cuba                   0-3 French Guiana            @ Fort Lauderdale, United States
+  Guadeloupe             2-0 Bahamas                  @ Fort Lauderdale, United States
+Tue Jul 6
+  Haiti                  4-1 Bermuda                  @ Fort Lauderdale, United States
+  Guatemala              1-1 Guadeloupe               @ Fort Lauderdale, United States   [Guadeloupe wins on penalties]
+  Trinidad and Tobago    1-1 French Guiana            @ Fort Lauderdale, United States   [Trinidad and Tobago wins on penalties]
+

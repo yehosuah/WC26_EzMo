@@ -1,0 +1,27 @@
+= SAFF Cup 2018
+
+# Date       Tue Sep 4 - Sat Sep 15 2018 (11d)
+# Teams      7
+# Matches    12
+
+Tue Sep 4
+  Nepal                  1-2 Pakistan                 @ Dhaka, Bangladesh
+  Bangladesh             2-0 Bhutan                   @ Dhaka, Bangladesh
+Wed Sep 5
+  India                  2-0 Sri Lanka                @ Dhaka, Bangladesh
+Thu Sep 6
+  Nepal                  4-0 Bhutan                   @ Dhaka, Bangladesh
+  Bangladesh             1-0 Pakistan                 @ Dhaka, Bangladesh
+Fri Sep 7
+  Maldives               0-0 Sri Lanka                @ Dhaka, Bangladesh
+Sat Sep 8
+  Pakistan               3-0 Bhutan                   @ Dhaka, Bangladesh
+  Bangladesh             0-2 Nepal                    @ Dhaka, Bangladesh
+Sun Sep 9
+  India                  2-0 Maldives                 @ Dhaka, Bangladesh
+Wed Sep 12
+  India                  3-1 Pakistan                 @ Dhaka, Bangladesh
+  Nepal                  0-3 Maldives                 @ Dhaka, Bangladesh
+Sat Sep 15
+  Maldives               2-1 India                    @ Dhaka, Bangladesh
+

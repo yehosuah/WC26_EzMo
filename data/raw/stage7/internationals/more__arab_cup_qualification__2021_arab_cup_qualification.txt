@@ -1,0 +1,19 @@
+= Arab Cup qualification 2021
+
+# Date       Sat Jun 19 - Fri Jun 25 2021 (6d)
+# Teams      12
+# Matches    6
+
+Sat Jun 19
+  Libya                  0-1 Sudan                    @ Doha, Qatar
+Sun Jun 20
+  Oman                   2-1 Somalia                  @ Doha, Qatar
+Tue Jun 22
+  Mauritania             2-0 Yemen                    @ Doha, Qatar
+Wed Jun 23
+  Lebanon                1-0 Djibouti                 @ Doha, Qatar
+Thu Jun 24
+  Palestine              5-1 Comoros                  @ Doha, Qatar
+Fri Jun 25
+  Bahrain                2-0 Kuwait                   @ Doha, Qatar
+

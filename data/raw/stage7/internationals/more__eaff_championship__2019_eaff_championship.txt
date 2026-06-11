@@ -1,0 +1,18 @@
+= EAFF Championship 2019
+
+# Date       Tue Dec 10 - Wed Dec 18 2019 (8d)
+# Teams      4
+# Matches    6
+
+Tue Dec 10
+  China PR               1-2 Japan                    @ Busan, South Korea
+Wed Dec 11
+  South Korea            2-0 Hong Kong                @ Busan, South Korea
+Sat Dec 14
+  Japan                  5-0 Hong Kong                @ Busan, South Korea
+Sun Dec 15
+  South Korea            1-0 China PR                 @ Busan, South Korea
+Wed Dec 18
+  Hong Kong              0-2 China PR                 @ Busan, South Korea
+  South Korea            1-0 Japan                    @ Busan, South Korea
+

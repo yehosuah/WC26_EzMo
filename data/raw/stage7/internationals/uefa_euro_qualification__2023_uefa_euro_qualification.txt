@@ -1,0 +1,583 @@
+= UEFA Euro qualification 2023
+
+# Date       Thu Mar 23 - Tue Nov 21 2023 (243d)
+# Teams      53
+# Matches    230
+
+Thu Mar 23
+  Italy                  1-2 England                  @ Napoli, Italy
+     (Mateo Retegui 56';
+      Declan Rice 13' Harry Kane 44'(p))
+  North Macedonia        2-1 Malta                    @ Skopje, North Macedonia
+     (Elif Elmas 66' Darko Churlinov 72';
+      Yannick Yankam 85')
+  Denmark                3-1 Finland                  @ Copenhagen, Denmark
+     (Rasmus Højlund 21',82',90';
+      Oliver Antman 53')
+  San Marino             0-2 Northern Ireland         @ Serravalle, San Marino
+     (Dion Charles 24',55')
+  Kazakhstan             1-2 Slovenia                 @ Astana, Kazakhstan
+     (Maksim Samorodov 23';
+      David Brekalo 47' Žan Vipotnik 78')
+  Portugal               4-0 Liechtenstein            @ Lisbon, Portugal
+     (João Cancelo 8' Bernardo Silva 47' Cristiano Ronaldo 51'(p),63')
+  Bosnia and Herzegovina 3-0 Iceland                  @ Zenica, Bosnia and Herzegovina
+     (Rade Krunić 14',40' Amar Dedić 63')
+  Slovakia               0-0 Luxembourg               @ Trnava, Slovakia
+Fri Mar 24
+  Gibraltar              0-3 Greece                   @ Faro-Loulé, Portugal
+     (Giorgos Masouras 11' Manolis Siopis 45' Tasos Bakasetas 58')
+  France                 4-0 Netherlands              @ Paris, France
+     (Antoine Griezmann 2' Dayot Upamecano 8' Kylian Mbappé 21',88')
+  Czech Republic         3-1 Poland                   @ Prague, Czech Republic
+     (Ladislav Krejčí 1' Tomáš Čvančara 3' Jan Kuchta 64';
+      Damian Szymański 87')
+  Moldova                1-1 Faroe Islands            @ Chișinău, Moldova
+     (Ion Nicolaescu 87'(p);
+      Mads Boe Mikkelsen 27')
+  Austria                4-1 Azerbaijan               @ Pasching, Austria
+     (Marcel Sabitzer 27',50' Michael Gregoritsch 29' Christoph Baumgartner 69';
+      Emin Mahmudov 64')
+  Sweden                 0-3 Belgium                  @ Stockholm, Sweden
+     (Romelu Lukaku 35',49',83')
+  Bulgaria               0-1 Montenegro               @ Razgrad, Bulgaria
+     (Nikola Krstović 70')
+  Serbia                 2-0 Lithuania                @ Belgrade, Serbia
+     (Dušan Tadić 16' Dušan Vlahović 53')
+Sat Mar 25
+  Scotland               3-0 Cyprus                   @ Glasgow, Scotland
+     (John McGinn 21' Scott McTominay 87',90')
+  Spain                  3-0 Norway                   @ Málaga, Spain
+     (Dani Olmo 13' Joselu 84',85')
+  Croatia                1-1 Wales                    @ Split, Croatia
+     (Andrej Kramarić 28';
+      Nathan Broadhead 90')
+  Armenia                1-2 Turkey                   @ Yerevan, Armenia
+     (Ozan Kabak 10'(og);
+      Orkun Kökçü 34' Kerem Aktürkoğlu 64')
+  Belarus                0-5 Switzerland              @ Novi Sad, Serbia
+     (Renato Steffen 4',17',29' Granit Xhaka 62' Zeki Amdouni 65')
+  Israel                 1-1 Kosovo                   @ Tel Aviv, Israel
+     (Dor Peretz 56';
+      Eli Dasa 36'(og))
+  Andorra                0-2 Romania                  @ Andorra la Vella, Andorra
+     (Dennis Man 35' Denis Alibec 49')
+Sun Mar 26
+  England                2-0 Ukraine                  @ London, England
+     (Harry Kane 37' Bukayo Saka 40')
+  Malta                  0-2 Italy                    @ Ta' Qali, Malta
+     (Mateo Retegui 15' Matteo Pessina 27')
+  Slovenia               2-0 San Marino               @ Ljubljana, Slovenia
+     (Benjamin Šeško 56' Roberto Di Maio 60'(og))
+  Kazakhstan             3-2 Denmark                  @ Astana, Kazakhstan
+     (Bakhtiyar Zaynutdinov 73'(p) Askhat Tagybergen 86' Abat Aymbetov 89';
+      Rasmus Højlund 21',35')
+  Northern Ireland       0-1 Finland                  @ Belfast, Northern Ireland
+     (Benjamin Källman 28')
+  Liechtenstein          0-7 Iceland                  @ Vaduz, Liechtenstein
+     (Davíð Kristján Ólafsson 3' Hákon Arnar Haraldsson 38' Aron Gunnarsson 48',68',73'(p) Andri Guðjohnsen 85' Mikael Egill Ellertsson 87')
+  Luxembourg             0-6 Portugal                 @ Luxembourg, Luxembourg
+     (Cristiano Ronaldo 9',31' João Félix 15' Bernardo Silva 18' Otávio 77' Rafael Leão 88')
+  Slovakia               2-0 Bosnia and Herzegovina   @ Bratislava, Slovakia
+     (Róbert Mak 13' Lukáš Haraslín 40')
+Mon Mar 27
+  Republic of Ireland    0-1 France                   @ Dublin, Republic of Ireland
+     (Benjamin Pavard 50')
+  Netherlands            3-0 Gibraltar                @ Rotterdam, Netherlands
+     (Memphis Depay 23' Nathan Aké 50',82')
+  Poland                 1-0 Albania                  @ Warsaw, Poland
+     (Karol Świderski 41')
+  Moldova                0-0 Czech Republic           @ Chișinău, Moldova
+  Austria                2-1 Estonia                  @ Pasching, Austria
+     (Florian Kainz 68' Michael Gregoritsch 88';
+      Rauno Sappinen 25')
+  Sweden                 5-0 Azerbaijan               @ Stockholm, Sweden
+     (Emil Forsberg 38' Bəhlul Mustafazadə 65'(og) Viktor Gyökeres 79' Jesper Karlsson 88' Anthony Elanga 89')
+  Hungary                3-0 Bulgaria                 @ Budapest, Hungary
+     (Bálint Vécsei 7' Dominik Szoboszlai 26' Martin Ádám 39')
+  Montenegro             0-2 Serbia                   @ Podgorica, Montenegro
+     (Dušan Vlahović 78',90')
+Tue Mar 28
+  Scotland               2-0 Spain                    @ Glasgow, Scotland
+     (Scott McTominay 7',51')
+  Georgia                1-1 Norway                   @ Batumi, Georgia
+     (Georges Mikautadze 60';
+      Alexander Sørloth 15')
+  Wales                  1-0 Latvia                   @ Cardiff, Wales
+     (Kieffer Moore 41')
+  Turkey                 0-2 Croatia                  @ Bursa, Turkey
+     (Mateo Kovačić 20',45')
+  Kosovo                 1-1 Andorra                  @ Pristina, Kosovo
+     (Edon Zhegrova 59';
+      Albert Rosas 61')
+  Switzerland            3-0 Israel                   @ Geneva, Switzerland
+     (Ruben Vargas 39' Zeki Amdouni 47' Silvan Widmer 52')
+  Romania                2-1 Belarus                  @ Bucharest, Romania
+     (Nicolae Stanciu 17' Andrei Burcă 19';
+      Vladislav Morozov 86')
+Fri Jun 16
+  Gibraltar              0-3 France                   @ Faro-Loulé, Portugal
+     (Olivier Giroud 3' Kylian Mbappé 45'(p) Aymen Mouelhi 78'(og))
+  Greece                 2-1 Republic of Ireland      @ Athens, Greece
+     (Tasos Bakasetas 15'(p) Giorgos Masouras 49';
+      Nathan Collins 27')
+  Malta                  0-4 England                  @ Ta' Qali, Malta
+     (Ferdinando Apap 8'(og) Trent Alexander-Arnold 28' Harry Kane 31'(p) Callum Wilson 83'(p))
+  North Macedonia        2-3 Ukraine                  @ Skopje, North Macedonia
+     (Enis Bardhi 31'(p) Elif Elmas 39';
+      Illya Zabarnyi 62' Yukhym Konoplya 67' Viktor Tsyhankov 83')
+  Wales                  2-4 Armenia                  @ Cardiff, Wales
+     (Daniel James 10' Harry Wilson 72';
+      Lucas Zelarayán 19',75' Grant-Leon Ranos 30',66')
+  Latvia                 2-3 Turkey                   @ Riga, Latvia
+     (Eduards Emsis 51' Kristers Tobers 90';
+      Abdülkerim Bardakcı 22' Cengiz Ünder 61' İrfan Kahveci 90')
+  Finland                2-0 Slovenia                 @ Helsinki, Finland
+     (Joel Pohjanpalo 13' Oliver Antman 64')
+  Denmark                1-0 Northern Ireland         @ Copenhagen, Denmark
+     (Jonas Wind 47')
+  San Marino             0-3 Kazakhstan               @ Parma, Italy
+     (Yan Vorogovsky 37' Askhat Tagybergen 64'(p) Bakhtiyar Zaynutdinov 90')
+  Andorra                1-2 Switzerland              @ Andorra la Vella, Andorra
+     (Márcio Vieira 67';
+      Remo Freuler 7' Zeki Amdouni 32')
+  Belarus                1-2 Israel                   @ Budapest, Hungary
+     (Max Ebong 16';
+      Shon Weissman 85'(p) Oscar Gloukh 90')
+  Kosovo                 0-0 Romania                  @ Pristina, Kosovo
+Sat Jun 17
+  Norway                 1-2 Scotland                 @ Oslo, Norway
+     (Erling Haaland 61'(p);
+      Lyndon Dykes 87' Kenny McLean 89')
+  Cyprus                 1-2 Georgia                  @ Larnaca, Cyprus
+     (Ioannis Pittas 39'(p);
+      Georges Mikautadze 31' Zuriko Davitashvili 84')
+  Faroe Islands          0-3 Czech Republic           @ Tórshavn, Faroe Islands
+     (Ladislav Krejčí 15' Václav Černý 44',75')
+  Albania                2-0 Moldova                  @ Tirana, Albania
+     (Jasir Asani 52' Nedim Bajrami 76')
+  Azerbaijan             1-1 Estonia                  @ Baku, Azerbaijan
+     (Anton Kryvotsyuk 62';
+      Rauno Sappinen 27')
+  Belgium                1-1 Austria                  @ Brussels, Belgium
+     (Romelu Lukaku 62';
+      Orel Mangala 21'(og))
+  Lithuania              1-1 Bulgaria                 @ Kaunas, Lithuania
+     (Edvinas Girdvainis 15';
+      Marin Petkov 27')
+  Montenegro             0-0 Hungary                  @ Podgorica, Montenegro
+  Luxembourg             2-0 Liechtenstein            @ Luxembourg, Luxembourg
+     (Danel Sinani 59' Gerson Rodrigues 89')
+  Iceland                1-2 Slovakia                 @ Reykjavík, Iceland
+     (Alfreð Finnbogason 41'(p);
+      Juraj Kucka 27' Tomáš Suslov 69')
+  Portugal               3-0 Bosnia and Herzegovina   @ Lisbon, Portugal
+     (Bernardo Silva 44' Bruno Fernandes 77',90')
+Mon Jun 19
+  Republic of Ireland    3-0 Gibraltar                @ Dublin, Republic of Ireland
+     (Mikey Johnston 52' Evan Ferguson 59' Adam Idah 90')
+  France                 1-0 Greece                   @ Paris, France
+     (Kylian Mbappé 55'(p))
+  Ukraine                1-0 Malta                    @ Trnava, Slovakia
+     (Viktor Tsyhankov 72'(p))
+  England                7-0 North Macedonia          @ Manchester, England
+     (Harry Kane 29',73'(p) Bukayo Saka 38',47',51' Marcus Rashford 45' Kalvin Phillips 64')
+  Armenia                2-1 Latvia                   @ Yerevan, Armenia
+     (Nair Tiknizyan 35' Tigran Barseghyan 90'(p);
+      Styopa Mkrtchyan 67'(og))
+  Turkey                 2-0 Wales                    @ Samsun, Turkey
+     (Umut Nayir 72' Arda Güler 80')
+  Finland                6-0 San Marino               @ Helsinki, Finland
+     (Glen Kamara 16' Benjamin Källman 39' Daniel Håkans 65',72',74' Teemu Pukki 76')
+  Northern Ireland       0-1 Kazakhstan               @ Belfast, Northern Ireland
+     (Abat Aymbetov 88')
+  Slovenia               1-1 Denmark                  @ Ljubljana, Slovenia
+     (Andraž Šporar 25';
+      Rasmus Højlund 42')
+  Belarus                2-1 Kosovo                   @ Budapest, Hungary
+     (Vladislav Morozov 73' Max Ebong 75';
+      Vedat Muriqi 87'(p))
+  Switzerland            2-2 Romania                  @ Lucerne, Switzerland
+     (Zeki Amdouni 28',41';
+      Valentin Mihăilă 89',90')
+  Israel                 2-1 Andorra                  @ Jerusalem, Israel
+     (Raz Shlomo 42' Manor Solomon 61';
+      Albert Rosas 52')
+Tue Jun 20
+  Scotland               2-0 Georgia                  @ Glasgow, Scotland
+     (Callum McGregor 6' Scott McTominay 47')
+  Norway                 3-1 Cyprus                   @ Oslo, Norway
+     (Ola Solbakken 12' Erling Haaland 56'(p),60';
+      Grigoris Kastanos 90')
+  Faroe Islands          1-3 Albania                  @ Tórshavn, Faroe Islands
+     (Odmar Færø 45';
+      Nedim Bajrami 20' Kristjan Asllani 51' Ernest Muçi 90')
+  Moldova                3-2 Poland                   @ Chișinău, Moldova
+     (Ion Nicolaescu 48',79' Vladislav Baboglo 85';
+      Arkadiusz Milik 12' Robert Lewandowski 34')
+  Austria                2-0 Sweden                   @ Vienna, Austria
+     (Christoph Baumgartner 81',89')
+  Estonia                0-3 Belgium                  @ Tallinn, Estonia
+     (Romelu Lukaku 37',40' Johan Bakayoko 90')
+  Hungary                2-0 Lithuania                @ Budapest, Hungary
+     (Barnabás Varga 32' Roland Sallai 83')
+  Bulgaria               1-1 Serbia                   @ Razgrad, Bulgaria
+     (Kiril Despodov 47';
+      Darko Lazović 90')
+  Iceland                0-1 Portugal                 @ Reykjavík, Iceland
+     (Cristiano Ronaldo 89')
+  Bosnia and Herzegovina 0-2 Luxembourg               @ Zenica, Bosnia and Herzegovina
+     (Yvandro Borges Sanches 4' Danel Sinani 74')
+  Liechtenstein          0-1 Slovakia                 @ Vaduz, Liechtenstein
+     (Denis Vavro 45')
+Thu Sep 7
+  France                 2-0 Republic of Ireland      @ Paris, France
+     (Aurélien Tchouaméni 19' Marcus Thuram 48')
+  Netherlands            3-0 Greece                   @ Eindhoven, Netherlands
+     (Marten de Roon 17' Cody Gakpo 31' Wout Weghorst 39')
+  Czech Republic         1-1 Albania                  @ Prague, Czech Republic
+     (Václav Černý 56';
+      Nedim Bajrami 66')
+  Poland                 2-0 Faroe Islands            @ Warsaw, Poland
+     (Robert Lewandowski 73'(p),83')
+  Serbia                 1-2 Hungary                  @ Belgrade, Serbia
+     (Attila Szalai 10'(og);
+      Barnabás Varga 34' Willi Orbán 36')
+  Lithuania              2-2 Montenegro               @ Kaunas, Lithuania
+     (Gytis Paulauskas 71' Fedor Černych 90';
+      Nikola Krstović 78' Stefan Savić 89')
+  Kazakhstan             0-1 Finland                  @ Astana, Kazakhstan
+     (Oliver Antman 78')
+  Denmark                4-0 San Marino               @ Copenhagen, Denmark
+     (Pierre-Emile Højbjerg 26' Joakim Mæhle 28' Jonas Wind 40' Christian Eriksen 90')
+  Slovenia               4-2 Northern Ireland         @ Ljubljana, Slovenia
+     (Andraž Šporar 3',56' Jonny Evans 17'(og) Benjamin Šeško 42';
+      Isaac Price 7' Jonny Evans 53')
+Fri Sep 8
+  Georgia                1-7 Spain                    @ Tbilisi, Georgia
+     (Giorgi Chakvetadze 49';
+      Álvaro Morata 22',40',66' Solomon Kvirkvelia 27'(og) Dani Olmo 38' Nico Williams 68' Lamine Yamal 74')
+  Cyprus                 0-3 Scotland                 @ Larnaca, Cyprus
+     (Scott McTominay 6' Ryan Porteous 16' John McGinn 30')
+  Croatia                5-0 Latvia                   @ Rijeka, Croatia
+     (Bruno Petković 3',44' Luka Ivanušec 13' Andrej Kramarić 68' Mario Pašalić 78')
+  Turkey                 1-1 Armenia                  @ Eskişehir, Turkey
+     (Bertuğ Yıldırım 88';
+      Artak Dashyan 49')
+  Bosnia and Herzegovina 2-1 Liechtenstein            @ Zenica, Bosnia and Herzegovina
+     (Edin Džeko 3' Simon Lüchinger 18'(og);
+      Sandro Wolfinger 21')
+  Luxembourg             3-1 Iceland                  @ Luxembourg, Luxembourg
+     (Maxime Chanot 9'(p) Yvandro Borges Sanches 70' Danel Sinani 89';
+      Hákon Arnar Haraldsson 88')
+  Slovakia               0-1 Portugal                 @ Bratislava, Slovakia
+     (Bruno Fernandes 43')
+Sat Sep 9
+  Ukraine                1-1 England                  @ Wrocław, Poland
+     (Oleksandr Zinchenko 26';
+      Kyle Walker 41')
+  North Macedonia        1-1 Italy                    @ Skopje, North Macedonia
+     (Enis Bardhi 81';
+      Ciro Immobile 47')
+  Azerbaijan             0-1 Belgium                  @ Baku, Azerbaijan
+     (Yannick Carrasco 38')
+  Estonia                0-5 Sweden                   @ Tallinn, Estonia
+     (Viktor Gyökeres 18' Dejan Kulusevski 24' Alexander Isak 39' Robin Quaison 75' Viktor Claesson 90')
+  Andorra                0-0 Belarus                  @ Andorra la Vella, Andorra
+  Kosovo                 2-2 Switzerland              @ Pristina, Kosovo
+     (Vedat Muriqi 65',90';
+      Remo Freuler 14' Amir Rrahmani 79'(og))
+  Romania                1-1 Israel                   @ Bucharest, Romania
+     (Denis Alibec 27';
+      Oscar Gloukh 53')
+Sun Sep 10
+  Republic of Ireland    1-2 Netherlands              @ Dublin, Republic of Ireland
+     (Adam Idah 5'(p);
+      Cody Gakpo 19'(p) Wout Weghorst 56')
+  Greece                 5-0 Gibraltar                @ Athens, Greece
+     (Dimitrios Pelkas 9' Konstantinos Mavropanos 23',83' Giorgos Masouras 70',90')
+  Faroe Islands          0-1 Moldova                  @ Tórshavn, Faroe Islands
+     (Vadim Rață 53')
+  Albania                2-0 Poland                   @ Tirana, Albania
+     (Jasir Asani 37' Mirlind Daku 62')
+  Montenegro             2-1 Bulgaria                 @ Podgorica, Montenegro
+     (Stefan Savić 45' Stevan Jovetić 90';
+      Preslav Borukov 79')
+  Lithuania              1-3 Serbia                   @ Kaunas, Lithuania
+     (Gytis Paulauskas 45';
+      Aleksandar Mitrović 21',32',43')
+  Finland                0-1 Denmark                  @ Helsinki, Finland
+     (Pierre-Emile Højbjerg 86')
+  Kazakhstan             1-0 Northern Ireland         @ Astana, Kazakhstan
+     (Maksim Samorodov 27')
+  San Marino             0-4 Slovenia                 @ Serravalle, San Marino
+     (Žan Vipotnik 4' Jan Mlakar 16' Sandi Lovrić 61' Žan Karničnik 67')
+Mon Sep 11
+  Armenia                0-1 Croatia                  @ Yerevan, Armenia
+     (Andrej Kramarić 13')
+  Latvia                 0-2 Wales                    @ Riga, Latvia
+     (Aaron Ramsey 29'(p) David Brooks 90')
+  Iceland                1-0 Bosnia and Herzegovina   @ Reykjavík, Iceland
+     (Alfreð Finnbogason 90')
+  Portugal               9-0 Luxembourg               @ São João da Venda, Portugal
+     (Gonçalo Inácio 12',45' Gonçalo Ramos 18',34' Diogo Jota 58',78' Ricardo Horta 67' Bruno Fernandes 83' João Félix 88')
+  Slovakia               3-0 Liechtenstein            @ Bratislava, Slovakia
+     (Dávid Hancko 1' Ondrej Duda 3' Róbert Mak 6')
+Tue Sep 12
+  Norway                 2-1 Georgia                  @ Oslo, Norway
+     (Erling Haaland 25' Martin Ødegaard 33';
+      Budu Zivzivadze 90')
+  Spain                  6-0 Cyprus                   @ Granada, Spain
+     (Gavi 18' Mikel Merino 33' Joselu 70' Ferran Torres 73',83' Álex Baena 77')
+  Italy                  2-1 Ukraine                  @ Milan, Italy
+     (Davide Frattesi 12',29';
+      Andriy Yarmolenko 41')
+  Malta                  0-2 North Macedonia          @ Ta' Qali, Malta
+     (Elif Elmas 5' Jovan Manev 41')
+  Belgium                5-0 Estonia                  @ Brussels, Belgium
+     (Jan Vertonghen 4' Leandro Trossard 18' Romelu Lukaku 56',58' Charles De Ketelaere 88')
+  Sweden                 1-3 Austria                  @ Stockholm, Sweden
+     (Emil Holm 90';
+      Michael Gregoritsch 53' Marko Arnautović 56',69'(p))
+  Switzerland            3-0 Andorra                  @ Sion, Switzerland
+     (Cedric Itten 49' Granit Xhaka 84' Xherdan Shaqiri 90'(p))
+  Israel                 1-0 Belarus                  @ Tel Aviv, Israel
+     (Gabi Kanichowsky 90')
+  Romania                2-0 Kosovo                   @ Bucharest, Romania
+     (Nicolae Stanciu 83' Valentin Mihăilă 90')
+Thu Oct 12
+  Spain                  2-0 Scotland                 @ Seville, Spain
+     (Álvaro Morata 73' Oihan Sancet 86')
+  Cyprus                 0-4 Norway                   @ Larnaca, Cyprus
+     (Alexander Sørloth 33' Erling Haaland 65',72' Fredrik Aursnes 81')
+  Latvia                 2-0 Armenia                  @ Riga, Latvia
+     (Jānis Ikaunieks 39' Daniels Balodis 68')
+  Croatia                0-1 Turkey                   @ Osijek, Croatia
+     (Barış Alper Yılmaz 30')
+  Faroe Islands          0-2 Poland                   @ Tórshavn, Faroe Islands
+     (Sebastian Szymański 4' Adam Buksa 65')
+  Albania                3-0 Czech Republic           @ Tirana, Albania
+     (Jasir Asani 9' Taulant Seferi 51',73')
+  Andorra                0-3 Kosovo                   @ Andorra la Vella, Andorra
+     (Milot Rashica 26',71' Altin Zeqiri 83')
+  Belarus                0-0 Romania                  @ Budapest, Hungary
+Fri Oct 13
+  Republic of Ireland    0-2 Greece                   @ Dublin, Republic of Ireland
+     (Giorgos Giakoumakis 20' Giorgos Masouras 45')
+  Netherlands            1-2 France                   @ Amsterdam, Netherlands
+     (Quilindschy Hartman 83';
+      Kylian Mbappé 7',53')
+  Estonia                0-2 Azerbaijan               @ Tallinn, Estonia
+     (Toral Bayramov 9' Ramil Sheydayev 45'(p))
+  Austria                2-3 Belgium                  @ Vienna, Austria
+     (Konrad Laimer 72' Marcel Sabitzer 84'(p);
+      Dodi Lukebakio 12',55' Romelu Lukaku 58')
+  Iceland                1-1 Luxembourg               @ Reykjavík, Iceland
+     (Orri Óskarsson 23';
+      Gerson Rodrigues 46')
+  Portugal               3-2 Slovakia                 @ Porto, Portugal
+     (Gonçalo Ramos 18' Cristiano Ronaldo 29'(p),72';
+      Dávid Hancko 69' Stanislav Lobotka 80')
+  Liechtenstein          0-2 Bosnia and Herzegovina   @ Vaduz, Liechtenstein
+     (Amar Rahmanović 13' Miroslav Stevanović 41')
+Sat Oct 14
+  Ukraine                2-0 North Macedonia          @ Prague, Czech Republic
+     (Heorhiy Sudakov 30' Oleksandr Karavayev 90')
+  Italy                  4-0 Malta                    @ Bari, Italy
+     (Giacomo Bonaventura 23' Domenico Berardi 45',64' Davide Frattesi 90')
+  Bulgaria               0-2 Lithuania                @ Sofia, Bulgaria
+     (Pijus Širvys 45',55')
+  Hungary                2-1 Serbia                   @ Budapest, Hungary
+     (Barnabás Varga 20' Roland Sallai 34';
+      Strahinja Pavlović 33')
+  Northern Ireland       3-0 San Marino               @ Belfast, Northern Ireland
+     (Paul Smyth 5' Josh Magennis 11' Conor McMenamin 81')
+  Slovenia               3-0 Finland                  @ Ljubljana, Slovenia
+     (Benjamin Šeško 16'(p),28' Erik Janža 90')
+  Denmark                3-1 Kazakhstan               @ Copenhagen, Denmark
+     (Jonas Wind 36' Robert Skov 45',48';
+      Yan Vorogovsky 58')
+Sun Oct 15
+  Georgia                4-0 Cyprus                   @ Tbilisi, Georgia
+     (Otar Kiteishvili 46' Khvicha Kvaratskhelia 58' Levan Shengelia 82' Georges Mikautadze 90'(p))
+  Norway                 0-1 Spain                    @ Oslo, Norway
+     (Gavi 49')
+  Wales                  2-1 Croatia                  @ Cardiff, Wales
+     (Harry Wilson 47',60';
+      Mario Pašalić 75')
+  Turkey                 4-0 Latvia                   @ Konya, Turkey
+     (Yunus Akgün 58' Cenk Tosun 84',90' Kerem Aktürkoğlu 88')
+  Czech Republic         1-0 Faroe Islands            @ Plzeň, Czech Republic
+     (Tomáš Souček 76'(p))
+  Poland                 1-1 Moldova                  @ Warsaw, Poland
+     (Karol Świderski 53';
+      Ion Nicolaescu 26')
+  Switzerland            3-3 Belarus                  @ St. Gallen, Switzerland
+     (Xherdan Shaqiri 28' Manuel Akanji 89' Zeki Amdouni 90';
+      Max Ebong 61' Denis Polyakov 69' Dmitry Antilevsky 84')
+  Romania                4-0 Andorra                  @ Bucharest, Romania
+     (Nicolae Stanciu 23' Ianis Hagi 28' Răzvan Marin 44'(p) Florinel Coman 50')
+Mon Oct 16
+  Gibraltar              0-4 Republic of Ireland      @ Faro-Loulé, Portugal
+     (Evan Ferguson 8' Mikey Johnston 28' Matt Doherty 60' Callum Robinson 80')
+  Greece                 0-1 Netherlands              @ Athens, Greece
+     (Virgil van Dijk 90'(p))
+  Azerbaijan             0-1 Austria                  @ Baku, Azerbaijan
+     (Marcel Sabitzer 48'(p))
+  Belgium                1-1 Sweden                   @ Brussels, Belgium
+     (Romelu Lukaku 31'(p);
+      Viktor Gyökeres 15')
+  Iceland                4-0 Liechtenstein            @ Reykjavík, Iceland
+     (Gylfi Sigurðsson 22'(p),49' Alfreð Finnbogason 44' Hákon Arnar Haraldsson 63')
+  Bosnia and Herzegovina 0-5 Portugal                 @ Zenica, Bosnia and Herzegovina
+     (Cristiano Ronaldo 5'(p),20' Bruno Fernandes 25' João Cancelo 32' João Félix 41')
+  Luxembourg             0-1 Slovakia                 @ Luxembourg, Luxembourg
+     (Dávid Ďuriš 77')
+Tue Oct 17
+  England                3-1 Italy                    @ London, England
+     (Harry Kane 32'(p),77' Marcus Rashford 57';
+      Gianluca Scamacca 15')
+  Malta                  1-3 Ukraine                  @ Ta' Qali, Malta
+     (Paul Mbong 12';
+      Ryan Camenzuli 38'(og) Artem Dovbyk 43'(p) Mykhailo Mudryk 85')
+  Serbia                 3-1 Montenegro               @ Belgrade, Serbia
+     (Aleksandar Mitrović 9',74' Dušan Tadić 77';
+      Stevan Jovetić 36')
+  Lithuania              2-2 Hungary                  @ Kaunas, Lithuania
+     (Fedor Černych 20' Pijus Širvys 36';
+      Dominik Szoboszlai 67'(p) Barnabás Varga 82')
+  Finland                1-2 Kazakhstan               @ Helsinki, Finland
+     (Robert Taylor 28';
+      Bakhtiyar Zaynutdinov 77'(p),89')
+  Northern Ireland       0-1 Slovenia                 @ Belfast, Northern Ireland
+     (Adam Gnezda Čerin 5')
+  San Marino             1-2 Denmark                  @ Serravalle, San Marino
+     (Alessandro Golinucci 61';
+      Rasmus Højlund 42' Yussuf Poulsen 70')
+Sun Nov 12
+  Kosovo                 1-0 Israel                   @ Pristina, Kosovo
+     (Milot Rashica 41')
+Wed Nov 15
+  Israel                 1-1 Switzerland              @ Felcsút, Hungary
+     (Shon Weissman 88';
+      Ruben Vargas 36')
+Thu Nov 16
+  Cyprus                 1-3 Spain                    @ Limassol, Cyprus
+     (Kostas Pileas 75';
+      Lamine Yamal 5' Mikel Oyarzabal 22' Joselu 28')
+  Georgia                2-2 Scotland                 @ Tbilisi, Georgia
+     (Khvicha Kvaratskhelia 15',57';
+      Scott McTominay 49' Lawrence Shankland 90')
+  Estonia                0-2 Austria                  @ Tallinn, Estonia
+     (Konrad Laimer 25' Philipp Lienhart 39')
+  Azerbaijan             3-0 Sweden                   @ Baku, Azerbaijan
+     (Emin Mahmudov 3',89' Renat Dadashov 6')
+  Bulgaria               2-2 Hungary                  @ Sofia, Bulgaria
+     (Spas Delev 24' Kiril Despodov 78'(p);
+      Martin Ádám 10' Aleks Petkov 90'(og))
+  Montenegro             2-0 Lithuania                @ Podgorica, Montenegro
+     (Edvin Kuč 3' Stevan Jovetić 48')
+  Liechtenstein          0-2 Portugal                 @ Vaduz, Liechtenstein
+     (Cristiano Ronaldo 46' João Cancelo 57')
+  Luxembourg             4-1 Bosnia and Herzegovina   @ Luxembourg, Luxembourg
+     (Mathias Olesen 6' Gerson Rodrigues 30'(p),90' Nihad Mujakić 55'(og);
+      Renato Gojković 90')
+  Slovakia               4-2 Iceland                  @ Bratislava, Slovakia
+     (Juraj Kucka 30' Ondrej Duda 36'(p) Lukáš Haraslín 47',55';
+      Orri Óskarsson 17' Andri Guðjohnsen 74')
+Fri Nov 17
+  England                2-0 Malta                    @ London, England
+     (Enrico Pepe 8'(og) Harry Kane 75')
+  Italy                  5-2 North Macedonia          @ Rome, Italy
+     (Matteo Darmian 17' Federico Chiesa 41',45' Giacomo Raspadori 81' Stephan El Shaarawy 90';
+      Jani Atanasov 52',74')
+  Moldova                1-1 Albania                  @ Chișinău, Moldova
+     (Vladislav Baboglo 87';
+      Sokol Çikalleshi 25'(p))
+  Poland                 1-1 Czech Republic           @ Warsaw, Poland
+     (Jakub Piotrowski 38';
+      Tomáš Souček 49')
+  Finland                4-0 Northern Ireland         @ Helsinki, Finland
+     (Joel Pohjanpalo 42'(p) Daniel Håkans 48' Teemu Pukki 74' Robin Lod 88')
+  Denmark                2-1 Slovenia                 @ Copenhagen, Denmark
+     (Joakim Mæhle 26' Thomas Delaney 54';
+      Erik Janža 30')
+  Kazakhstan             3-1 San Marino               @ Astana, Kazakhstan
+     (Islam Chesnokov 19',51' Abat Aymbetov 90'(p);
+      Simone Franciosi 60')
+Sat Nov 18
+  France                 14-0 Gibraltar                @ Nice, France
+     (Ethan Santos 3'(og) Marcus Thuram 4' Warren Zaïre-Emery 16' Kylian Mbappé 30'(p),74',82' Jonathan Clauss 34' Kingsley Coman 36',65' Youssouf Fofana 37' Adrien Rabiot 63' Ousmane Dembélé 73' Olivier Giroud 89',90')
+  Netherlands            1-0 Republic of Ireland      @ Amsterdam, Netherlands
+     (Wout Weghorst 12')
+  Armenia                1-1 Wales                    @ Yerevan, Armenia
+     (Lucas Zelarayán 5';
+      Nair Tiknizyan 45'(og))
+  Latvia                 0-2 Croatia                  @ Riga, Latvia
+     (Lovro Majer 7' Andrej Kramarić 16')
+  Belarus                1-0 Andorra                  @ Budapest, Hungary
+     (Denis Laptev 83')
+  Switzerland            1-1 Kosovo                   @ Basel, Switzerland
+     (Ruben Vargas 47';
+      Muhamet Hyseni 82')
+  Israel                 1-2 Romania                  @ Felcsút, Hungary
+     (Eran Zahavi 2';
+      George Pușcaș 10' Ianis Hagi 63')
+Sun Nov 19
+  Scotland               3-3 Norway                   @ Glasgow, Scotland
+     (John McGinn 13' Leo Skiri Østigård 33'(og) Stuart Armstrong 59';
+      Aron Dønnum 3' Jørgen Strand Larsen 20' Mohamed Elyounoussi 86')
+  Spain                  3-1 Georgia                  @ Valladolid, Spain
+     (Robin Le Normand 4' Ferran Torres 55' Luka Lochoshvili 72'(og);
+      Khvicha Kvaratskhelia 10')
+  Belgium                5-0 Azerbaijan               @ Brussels, Belgium
+     (Romelu Lukaku 17',26',30',37' Leandro Trossard 90')
+  Sweden                 2-0 Estonia                  @ Stockholm, Sweden
+     (Viktor Claesson 22' Emil Forsberg 55')
+  Hungary                3-1 Montenegro               @ Budapest, Hungary
+     (Dominik Szoboszlai 66',68' Ádám Nagy 90';
+      Slobodan Rubežić 36')
+  Serbia                 2-2 Bulgaria                 @ Leskovac, Serbia
+     (Miloš Veljković 16' Srđan Babić 82';
+      Georgi Rusev 59' Kiril Despodov 69')
+  Portugal               2-0 Iceland                  @ Lisbon, Portugal
+     (Bruno Fernandes 37' Ricardo Horta 66')
+  Bosnia and Herzegovina 1-2 Slovakia                 @ Zenica, Bosnia and Herzegovina
+     (Patrik Hrošovský 49'(og);
+      Róbert Boženík 52' Ľubomír Šatka 71')
+  Liechtenstein          0-1 Luxembourg               @ Vaduz, Liechtenstein
+     (Gerson Rodrigues 69')
+Mon Nov 20
+  North Macedonia        1-1 England                  @ Skopje, North Macedonia
+     (Enis Bardhi 41';
+      Jani Atanasov 59'(og))
+  Ukraine                0-0 Italy                    @ Leverkusen, Germany
+  Albania                0-0 Faroe Islands            @ Tirana, Albania
+  Czech Republic         3-0 Moldova                  @ Olomouc, Czech Republic
+     (David Douděra 14' Tomáš Chorý 72' Tomáš Souček 90')
+  Northern Ireland       2-0 Denmark                  @ Belfast, Northern Ireland
+     (Isaac Price 60' Dion Charles 81')
+  San Marino             1-2 Finland                  @ Serravalle, San Marino
+     (Filippo Berardi 90'(p);
+      Pyry Soiri 50',58')
+  Slovenia               2-1 Kazakhstan               @ Ljubljana, Slovenia
+     (Benjamin Šeško 41'(p) Benjamin Verbič 86';
+      Ramazan Orazov 48')
+Tue Nov 21
+  Gibraltar              0-6 Netherlands              @ Faro-Loulé, Portugal
+     (Calvin Stengs 10',50',62' Mats Wieffer 23' Teun Koopmeiners 38' Cody Gakpo 81')
+  Greece                 2-2 France                   @ Athens, Greece
+     (Tasos Bakasetas 56' Fotis Ioannidis 61';
+      Randal Kolo Muani 42' Youssouf Fofana 74')
+  Wales                  1-1 Turkey                   @ Cardiff, Wales
+     (Neco Williams 7';
+      Yusuf Yazıcı 70'(p))
+  Croatia                1-0 Armenia                  @ Zagreb, Croatia
+     (Ante Budimir 43')
+  Andorra                0-2 Israel                   @ Andorra la Vella, Andorra
+     (Joan Cervós 29'(og) Gadi Kinda 81')
+  Kosovo                 0-1 Belarus                  @ Pristina, Kosovo
+     (Dmitry Antilevsky 43')
+  Romania                1-0 Switzerland              @ Bucharest, Romania
+     (Denis Alibec 50')
+

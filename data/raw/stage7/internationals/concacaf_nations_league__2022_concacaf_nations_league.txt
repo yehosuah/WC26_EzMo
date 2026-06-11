@@ -1,0 +1,86 @@
+= CONCACAF Nations League 2022
+
+# Date       Thu Jun 2 - Tue Jun 14 2022 (12d)
+# Teams      41
+# Matches    67
+
+Thu Jun 2
+  Panama                 2-0 Costa Rica               @ Panama City, Panama
+  Barbados               0-1 Antigua and Barbuda      @ Gros Islet, Saint Lucia
+  Guadeloupe             2-1 Cuba                     @ Les Abymes, Guadeloupe
+  Belize                 0-2 Dominican Republic       @ Belmopan, Belize
+  French Guiana          2-0 Guatemala                @ Cayenne, French Guiana
+  Anguilla               0-0 Dominica                 @ The Valley, Anguilla
+Fri Jun 3
+  Curaçao                0-1 Honduras                 @ Willemstad, Curaçao
+  Bahamas                1-0 Saint Vincent and the Grenadines   @ Nassau, Bahamas
+  Nicaragua              2-1 Trinidad and Tobago      @ Managua, Nicaragua
+  Sint Maarten           1-1 United States Virgin Islands   @ Willemstad, Curaçao
+  Turks and Caicos Islands 1-4 Bonaire                  @ Providenciales, Turks and Caicos Islands
+  Saint Martin           0-0 Aruba                    @ The Valley, Anguilla
+  British Virgin Islands 1-1 Cayman Islands           @ Tortola, British Virgin Islands
+Sat Jun 4
+  Suriname               1-1 Jamaica                  @ Paramaribo, Suriname
+  El Salvador            3-1 Grenada                  @ San Salvador, El Salvador
+  Bermuda                0-0 Haiti                    @ Devonshire Parish, Bermuda
+  Montserrat             1-2 Guyana                   @ Santo Domingo, Dominican Republic
+Sun Jun 5
+  Costa Rica             2-0 Martinique               @ San José, Costa Rica
+  Cuba                   3-0 Barbados                 @ Santiago, Cuba
+  Antigua and Barbuda    1-0 Guadeloupe               @ Basseterre, Saint Kitts and Nevis
+  Guatemala              2-0 Belize                   @ Guatemala City, Guatemala
+  Dominican Republic     2-3 French Guiana            @ Santo Domingo, Dominican Republic
+  Dominica               1-1 Anguilla                 @ Basseterre, Saint Kitts and Nevis
+Mon Jun 6
+  Honduras               1-2 Curaçao                  @ San Pedro Sula, Honduras
+  Saint Vincent and the Grenadines 2-2 Nicaragua                @ Kingstown, Saint Vincent and the Grenadines
+  Trinidad and Tobago    1-0 Bahamas                  @ Port of Spain, Trinidad and Tobago
+  Bonaire                2-2 Sint Maarten             @ Willemstad, Curaçao
+  United States Virgin Islands 3-2 Turks and Caicos Islands   @ Saint Croix, United States Virgin Islands
+  Aruba                  3-0 Saint Martin             @ Willemstad, Curaçao
+  Cayman Islands         1-1 British Virgin Islands   @ George Town, Cayman Islands
+Tue Jun 7
+  Jamaica                3-1 Suriname                 @ Kingston, Jamaica
+  Grenada                2-2 El Salvador              @ St. George's, Grenada
+  Guyana                 2-1 Bermuda                  @ Leonora, Guyana
+  Haiti                  3-2 Montserrat               @ Santo Domingo, Dominican Republic
+Thu Jun 9
+  Panama                 5-0 Martinique               @ Panama City, Panama
+  Canada                 4-0 Curaçao                  @ Vancouver, Canada
+  Barbados               0-1 Guadeloupe               @ Gros Islet, Saint Lucia
+  Antigua and Barbuda    0-2 Cuba                     @ Basseterre, Saint Kitts and Nevis
+  Belize                 1-1 French Guiana            @ Belmopan, Belize
+  Aruba                  2-3 Saint Kitts and Nevis    @ Willemstad, Curaçao
+  Dominica               0-1 Saint Lucia              @ Roseau, Dominica
+  Cayman Islands         0-3 Puerto Rico              @ George Town, Cayman Islands
+Fri Jun 10
+  United States          5-0 Grenada                  @ Austin, United States
+  Saint Vincent and the Grenadines 0-2 Trinidad and Tobago      @ Kingstown, Saint Vincent and the Grenadines
+  Bahamas                0-2 Nicaragua                @ Nassau, Bahamas
+  Dominican Republic     1-1 Guatemala                @ Santo Domingo, Dominican Republic
+Sat Jun 11
+  Mexico                 3-0 Suriname                 @ Torreón, Mexico
+  Guyana                 2-6 Haiti                    @ Leonora, Guyana
+  Montserrat             3-2 Bermuda                  @ Santo Domingo, Dominican Republic
+  United States Virgin Islands 0-2 Bonaire                  @ Saint Croix, United States Virgin Islands
+  Sint Maarten           8-2 Turks and Caicos Islands   @ Willemstad, Curaçao
+Sun Jun 12
+  Martinique             0-0 Panama                   @ Fort-de-France, Martinique
+  Cuba                   3-1 Antigua and Barbuda      @ Santiago, Cuba
+  Guadeloupe             2-1 Barbados                 @ Les Abymes, Guadeloupe
+  Saint Kitts and Nevis  1-1 Saint Martin             @ Basseterre, Saint Kitts and Nevis
+  Saint Lucia            2-0 Anguilla                 @ Gros Islet, Saint Lucia
+  Puerto Rico            6-0 British Virgin Islands   @ Mayagüez, Puerto Rico
+Mon Jun 13
+  Honduras               2-1 Canada                   @ San Pedro Sula, Honduras
+  Nicaragua              4-0 Bahamas                  @ Managua, Nicaragua
+  Trinidad and Tobago    4-1 Saint Vincent and the Grenadines   @ Port of Spain, Trinidad and Tobago
+  Guatemala              2-0 Dominican Republic       @ Guatemala City, Guatemala
+Tue Jun 14
+  Jamaica                1-1 Mexico                   @ Kingston, Jamaica
+  El Salvador            1-1 United States            @ San Salvador, El Salvador
+  Haiti                  6-0 Guyana                   @ Santo Domingo, Dominican Republic
+  French Guiana          1-0 Belize                   @ Cayenne, French Guiana
+  Bonaire                2-0 United States Virgin Islands   @ Willemstad, Curaçao
+  Turks and Caicos Islands 2-0 Sint Maarten             @ Providenciales, Turks and Caicos Islands
+

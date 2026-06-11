@@ -1,0 +1,13 @@
+= Merdeka Tournament 2024
+
+# Date       Wed Sep 4 - Sun Sep 8 2024 (4d)
+# Teams      4
+# Matches    4
+
+Wed Sep 4
+  Lebanon                1-0 Tajikistan               @ Kuala Lumpur, Malaysia
+  Malaysia               2-1 Philippines              @ Kuala Lumpur, Malaysia
+Sun Sep 8
+  Tajikistan             0-0 Philippines              @ Kuala Lumpur, Malaysia   [Tajikistan wins on penalties]
+  Malaysia               1-0 Lebanon                  @ Kuala Lumpur, Malaysia
+

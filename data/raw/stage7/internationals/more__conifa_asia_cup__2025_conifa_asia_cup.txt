@@ -1,0 +1,15 @@
+= CONIFA Asia Cup 2025
+
+# Date       Tue Jul 1 - Fri Jul 4 2025 (3d)
+# Teams      3
+# Matches    4
+
+Tue Jul 1
+  Tamil Eelam            4-0 Tibet                    @ London, England
+Wed Jul 2
+  Tamil Eelam            2-1 East Turkestan           @ London, England
+Thu Jul 3
+  Tibet                  4-6 East Turkestan           @ London, England
+Fri Jul 4
+  Tamil Eelam            5-0 East Turkestan           @ London, England
+

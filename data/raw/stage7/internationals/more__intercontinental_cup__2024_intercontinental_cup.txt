@@ -1,0 +1,13 @@
+= Intercontinental Cup 2024
+
+# Date       Tue Sep 3 - Mon Sep 9 2024 (6d)
+# Teams      3
+# Matches    3
+
+Tue Sep 3
+  India                  0-0 Mauritius                @ Hyderabad, India
+Fri Sep 6
+  Syria                  2-0 Mauritius                @ Hyderabad, India
+Mon Sep 9
+  India                  0-3 Syria                    @ Hyderabad, India
+

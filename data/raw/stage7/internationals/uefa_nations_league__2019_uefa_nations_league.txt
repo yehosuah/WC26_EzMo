@@ -1,0 +1,19 @@
+= UEFA Nations League 2019
+
+# Date       Wed Jun 5 - Sun Jun 9 2019 (4d)
+# Teams      4
+# Matches    4
+
+Wed Jun 5
+  Portugal               3-1 Switzerland              @ Porto, Portugal
+     (Cristiano Ronaldo 25',88',90';
+      Ricardo Rodríguez 57'(p))
+Thu Jun 6
+  England                1-3 Netherlands              @ Guimarães, Portugal
+     (Marcus Rashford 32'(p);
+      Matthijs de Ligt 73' Kyle Walker 97'(og) Quincy Promes 114')
+Sun Jun 9
+  Switzerland            0-0 England                  @ Guimarães, Portugal   [England wins on penalties]
+  Portugal               1-0 Netherlands              @ Porto, Portugal
+     (Gonçalo Guedes 60')
+

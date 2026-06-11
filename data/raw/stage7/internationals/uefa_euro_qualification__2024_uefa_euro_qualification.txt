@@ -1,0 +1,30 @@
+= UEFA Euro qualification 2024
+
+# Date       Thu Mar 21 - Tue Mar 26 2024 (5d)
+# Teams      12
+# Matches    9
+
+Thu Mar 21
+  Poland                 5-1 Estonia                  @ Warsaw, Poland
+     (Przemysław Frankowski 22' Piotr Zieliński 50' Jakub Piotrowski 70' Karol Mets 74'(og) Sebastian Szymański 76';
+      Martin Vetkal 78')
+  Wales                  4-1 Finland                  @ Cardiff, Wales
+     (David Brooks 3' Neco Williams 38' Brennan Johnson 47' Daniel James 86';
+      Teemu Pukki 45')
+  Israel                 1-4 Iceland                  @ Budapest, Hungary
+     (Eran Zahavi 31'(p);
+      Albert Guðmundsson 39',83',87' Arnór Ingvi Traustason 42')
+  Bosnia and Herzegovina 1-2 Ukraine                  @ Zenica, Bosnia and Herzegovina
+     (Mykola Matviyenko 56'(og);
+      Roman Yaremchuk 85' Artem Dovbyk 88')
+  Georgia                2-0 Luxembourg               @ Tbilisi, Georgia
+     (Budu Zivzivadze 40',63')
+  Greece                 5-0 Kazakhstan               @ Athens, Greece
+     (Anastasios Bakasetas 9'(p) Dimitrios Pelkas 15' Fotis Ioannidis 37' Dimitrios Kourbelis 40' Yerkin Tapalov 85'(og))
+Tue Mar 26
+  Wales                  0-0 Poland                   @ Cardiff, Wales   [Poland wins on penalties]
+  Ukraine                2-1 Iceland                  @ Wrocław, Poland
+     (Viktor Tsyhankov 54' Mykhailo Mudryk 84';
+      Albert Guðmundsson 30')
+  Georgia                0-0 Greece                   @ Tbilisi, Georgia   [Georgia wins on penalties]
+

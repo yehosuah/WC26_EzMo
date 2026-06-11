@@ -1,0 +1,27 @@
+= Island Games 2025
+
+# Date       Sun Jul 13 - Fri Jul 18 2025 (5d)
+# Teams      9
+# Matches    15
+
+Sun Jul 13
+  Hitra                  2-7 Isle of Man              @ Finstown, Scotland
+  Orkney                 3-0 Frøya                    @ Kirkwall, Scotland
+  Gozo                   0-0 Shetland                 @ Kirkwall, Scotland   [Gozo wins on penalties]
+Mon Jul 14
+  Orkney                 3-2 Hitra                    @ Kirkwall, Scotland
+  Isle of Man            10-1 Frøya                    @ Dounby, Scotland
+  Jersey                 2-0 Gozo                     @ Holm, Scotland
+  Ynys Môn               1-0 Western Isles            @ Rendall, Scotland
+Tue Jul 15
+  Orkney                 1-3 Isle of Man              @ Kirkwall, Scotland
+  Frøya                  0-6 Hitra                    @ Finstown, Scotland
+  Jersey                 2-2 Shetland                 @ Kirkwall, Scotland
+Thu Jul 17
+  Hitra                  3-0 Frøya                    @ Holm, Scotland
+  Gozo                   3-3 Western Isles            @ Dounby, Scotland   [Gozo wins on penalties]
+  Orkney                 3-2 Shetland                 @ Stromness, Scotland
+  Isle of Man            0-1 Ynys Môn                 @ Kirkwall, Scotland
+Fri Jul 18
+  Isle of Man            3-2 Jersey                   @ Kirkwall, Scotland
+

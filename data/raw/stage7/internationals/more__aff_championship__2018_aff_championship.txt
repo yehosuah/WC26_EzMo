@@ -1,0 +1,49 @@
+= AFF Championship 2018
+
+# Date       Thu Nov 8 - Sat Dec 15 2018 (37d)
+# Teams      10
+# Matches    26
+
+Thu Nov 8
+  Cambodia               0-1 Malaysia                 @ Phnom Penh, Cambodia
+  Laos                   0-3 Vietnam                  @ Vientiane, Laos
+Fri Nov 9
+  Singapore              1-0 Indonesia                @ Kallang, Singapore
+  Thailand               7-0 Timor-Leste              @ Bangkok, Thailand
+Mon Nov 12
+  Myanmar                4-1 Cambodia                 @ Mandalay, Myanmar
+  Malaysia               3-1 Laos                     @ Kuala Lumpur, Malaysia
+Tue Nov 13
+  Indonesia              3-1 Timor-Leste              @ Jakarta, Indonesia
+  Philippines            1-0 Singapore                @ Bacolod, Philippines
+Fri Nov 16
+  Laos                   1-3 Myanmar                  @ Vientiane, Laos
+  Vietnam                2-0 Malaysia                 @ Hanoi, Vietnam
+Sat Nov 17
+  Thailand               4-2 Indonesia                @ Bangkok, Thailand
+  Timor-Leste            2-3 Philippines              @ Kuala Lumpur, Malaysia
+Tue Nov 20
+  Myanmar                0-0 Vietnam                  @ Yangon, Myanmar
+  Cambodia               3-1 Laos                     @ Phnom Penh, Cambodia
+Wed Nov 21
+  Philippines            1-1 Thailand                 @ Bacolod, Philippines
+  Singapore              6-1 Timor-Leste              @ Kallang, Singapore
+Sat Nov 24
+  Vietnam                3-0 Cambodia                 @ Hanoi, Vietnam
+  Malaysia               3-0 Myanmar                  @ Kuala Lumpur, Malaysia
+Sun Nov 25
+  Indonesia              0-0 Philippines              @ Jakarta, Indonesia
+  Thailand               3-0 Singapore                @ Bangkok, Thailand
+Sat Dec 1
+  Malaysia               0-0 Thailand                 @ Kuala Lumpur, Malaysia
+Sun Dec 2
+  Philippines            1-2 Vietnam                  @ Bacolod, Philippines
+Wed Dec 5
+  Thailand               2-2 Malaysia                 @ Bangkok, Thailand
+Thu Dec 6
+  Vietnam                2-1 Philippines              @ Hanoi, Vietnam
+Tue Dec 11
+  Malaysia               2-2 Vietnam                  @ Kuala Lumpur, Malaysia
+Sat Dec 15
+  Vietnam                1-0 Malaysia                 @ Hanoi, Vietnam
+

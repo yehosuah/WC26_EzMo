@@ -1,0 +1,19 @@
+= Baltic Cup 2024
+
+# Date       Sat Jun 8 - Tue Jun 11 2024 (3d)
+# Teams      4
+# Matches    4
+
+Sat Jun 8
+  Latvia                 0-2 Lithuania                @ Liepāja, Latvia
+     (Armandas Kučys 49',72')
+  Estonia                4-1 Faroe Islands            @ Tallinn, Estonia
+     (Alex Matthias Tamm 43' Henri Anier 50' Edgar Tur 83' Danil Kuraksin 89';
+      Petur Knudsen 24')
+Tue Jun 11
+  Latvia                 1-0 Faroe Islands            @ Liepāja, Latvia
+     (Andrejs Cigaņiks 49')
+  Lithuania              1-1 Estonia                  @ Kaunas, Lithuania   [Estonia wins on penalties]
+     (Giedrius Matulevicius 84';
+      Mark Anders Lepik 82')
+

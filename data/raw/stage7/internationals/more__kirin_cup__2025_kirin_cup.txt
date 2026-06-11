@@ -1,0 +1,15 @@
+= Kirin Cup 2025
+
+# Date       Fri Oct 10 - Tue Nov 18 2025 (39d)
+# Teams      5
+# Matches    4
+
+Fri Oct 10
+  Japan                  2-2 Paraguay                 @ Osaka, Japan
+Tue Oct 14
+  Japan                  3-2 Brazil                   @ Tokyo, Japan
+Fri Nov 14
+  Japan                  2-0 Ghana                    @ Toyota, Japan
+Tue Nov 18
+  Japan                  3-0 Bolivia                  @ Tokyo, Japan
+

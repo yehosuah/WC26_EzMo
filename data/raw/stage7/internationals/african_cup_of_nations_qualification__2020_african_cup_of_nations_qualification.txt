@@ -1,0 +1,62 @@
+= African Cup of Nations qualification 2020
+
+# Date       Wed Nov 11 - Tue Nov 17 2020 (6d)
+# Teams      48
+# Matches    48
+
+Wed Nov 11
+  Guinea                 1-0 Chad                     @ Conakry, Guinea
+  Mauritania             1-1 Burundi                  @ Nouakchott, Mauritania
+  Kenya                  1-1 Comoros                  @ Nairobi, Kenya
+  Senegal                2-0 Guinea-Bissau            @ Thiès, Senegal
+  Libya                  2-3 Equatorial Guinea        @ Radès, Tunisia
+Thu Nov 12
+  Burkina Faso           3-1 Malawi                   @ Ouagadougou, Burkina Faso
+  Uganda                 1-0 South Sudan              @ Kampala, Uganda
+  Ghana                  2-0 Sudan                    @ Cape Coast, Ghana
+  Gabon                  2-1 Gambia                   @ Franceville, Gabon
+  Cape Verde             0-0 Rwanda                   @ Praia, Cape Verde
+  Cameroon               4-1 Mozambique               @ Douala, Cameroon
+  Zambia                 2-1 Botswana                 @ Lusaka, Zambia
+  Algeria                3-1 Zimbabwe                 @ Algiers, Algeria
+  Congo                  2-0 Eswatini                 @ Brazzaville, Congo
+  Ivory Coast            2-1 Madagascar               @ Ebimpé, Ivory Coast
+Fri Nov 13
+  Mali                   1-0 Namibia                  @ Bamako, Mali
+  South Africa           2-0 São Tomé and Príncipe    @ Durban, South Africa
+  Morocco                4-1 Central African Republic   @ Casablanca, Morocco
+  Tunisia                1-0 Tanzania                 @ Radès, Tunisia
+  Niger                  1-0 Ethiopia                 @ Niamey, Niger
+  Nigeria                4-4 Sierra Leone             @ Benin City, Nigeria
+Sat Nov 14
+  DR Congo               0-0 Angola                   @ Kinshasa, DR Congo
+  Egypt                  1-0 Togo                     @ Cairo, Egypt
+  Benin                  1-0 Lesotho                  @ Porto-Novo, Benin
+Sun Nov 15
+  Chad                   1-1 Guinea                   @ N'Djamena, Chad
+  Burundi                3-1 Mauritania               @ Bujumbura, Burundi
+  Comoros                2-1 Kenya                    @ Moroni, Comoros
+  Guinea-Bissau          0-1 Senegal                  @ Bissau, Guinea-Bissau
+  Equatorial Guinea      1-0 Libya                    @ Malabo, Equatorial Guinea
+Mon Nov 16
+  Malawi                 0-0 Burkina Faso             @ Blantyre, Malawi
+  South Sudan            1-0 Uganda                   @ Nairobi, Kenya
+  South Africa           4-2 São Tomé and Príncipe    @ Port Elizabeth, South Africa
+  Gambia                 2-1 Gabon                    @ Bakau, Gambia
+  Mozambique             0-2 Cameroon                 @ Maputo, Mozambique
+  Zimbabwe               2-2 Algeria                  @ Harare, Zimbabwe
+  Botswana               1-0 Zambia                   @ Francistown, Botswana
+  Eswatini               0-0 Congo                    @ Manzini, Eswatini
+Tue Nov 17
+  Namibia                1-2 Mali                     @ Windhoek, Namibia
+  Sudan                  1-0 Ghana                    @ Omdurman, Sudan
+  Angola                 0-1 DR Congo                 @ Luanda, Angola
+  Central African Republic 0-2 Morocco                  @ Douala, Cameroon
+  Rwanda                 0-0 Cape Verde               @ Kigali, Rwanda
+  Togo                   1-3 Egypt                    @ Lomé, Togo
+  Tanzania               1-1 Tunisia                  @ Dar es Salaam, Tanzania
+  Ethiopia               3-0 Niger                    @ Addis Ababa, Ethiopia
+  Madagascar             1-1 Ivory Coast              @ Toamasina, Madagascar
+  Sierra Leone           0-0 Nigeria                  @ Freetown, Sierra Leone
+  Lesotho                0-0 Benin                    @ Maseru, Lesotho
+

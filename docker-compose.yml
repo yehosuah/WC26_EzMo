@@ -1,0 +1,95 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: wc26
+      POSTGRES_USER: wc26
+      POSTGRES_PASSWORD: wc26
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_worldcup_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wc26 -d wc26"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg://wc26:wc26@db:5432/wc26
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/0
+      WC26_ENABLE_LOCAL_JOB_RERUNS: "true"
+      WC26_WORLDCUP_RAW_PATH: /app/data/raw/stage7/worldcup/worldcup_2026.json
+      WC26_STAGE7_RAW_ROOT: /app/data/raw/stage7
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  celery-worker:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    command: celery -A app.celery_app.celery_app worker --loglevel=info
+    environment:
+      DATABASE_URL: postgresql+psycopg://wc26:wc26@db:5432/wc26
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/0
+      WC26_WORLDCUP_RAW_PATH: /app/data/raw/stage7/worldcup/worldcup_2026.json
+      WC26_STAGE7_RAW_ROOT: /app/data/raw/stage7
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  celery-beat:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    command: celery -A app.celery_app.celery_app beat --loglevel=info
+    environment:
+      DATABASE_URL: postgresql+psycopg://wc26:wc26@db:5432/wc26
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/0
+      WC26_WORLDCUP_RAW_PATH: /app/data/raw/stage7/worldcup/worldcup_2026.json
+      WC26_STAGE7_RAW_ROOT: /app/data/raw/stage7
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./apps/web
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  postgres_worldcup_data:

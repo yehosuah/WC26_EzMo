@@ -1,0 +1,45 @@
+= ASEAN Championship 2024
+
+# Date       Sun Dec 8 - Mon Dec 30 2024 (22d)
+# Teams      10
+# Matches    24
+
+Sun Dec 8
+  Cambodia               2-2 Malaysia                 @ Phnom Penh, Cambodia
+  Timor-Leste            0-10 Thailand                 @ Hanoi, Vietnam
+Mon Dec 9
+  Myanmar                0-1 Indonesia                @ Yangon, Myanmar
+  Laos                   1-4 Vietnam                  @ Vientiane, Laos
+Wed Dec 11
+  Singapore              2-1 Cambodia                 @ Singapore, Singapore
+  Malaysia               3-2 Timor-Leste              @ Kuala Lumpur, Malaysia
+Thu Dec 12
+  Philippines            1-1 Myanmar                  @ Manila, Philippines
+  Indonesia              3-3 Laos                     @ Surakarta, Indonesia
+Sat Dec 14
+  Timor-Leste            0-3 Singapore                @ Hanoi, Vietnam
+  Thailand               1-0 Malaysia                 @ Bangkok, Thailand
+Sun Dec 15
+  Laos                   1-1 Philippines              @ Vientiane, Laos
+  Vietnam                1-0 Indonesia                @ Việt Trì, Vietnam
+Tue Dec 17
+  Cambodia               2-1 Timor-Leste              @ Phnom Penh, Cambodia
+  Singapore              2-4 Thailand                 @ Singapore, Singapore
+Wed Dec 18
+  Myanmar                3-2 Laos                     @ Yangon, Myanmar
+  Philippines            1-1 Vietnam                  @ Manila, Philippines
+Fri Dec 20
+  Thailand               3-2 Cambodia                 @ Bangkok, Thailand
+  Malaysia               0-0 Singapore                @ Kuala Lumpur, Malaysia
+Sat Dec 21
+  Vietnam                5-0 Myanmar                  @ Việt Trì, Vietnam
+  Indonesia              0-1 Philippines              @ Surakarta, Indonesia
+Thu Dec 26
+  Singapore              0-2 Vietnam                  @ Singapore, Singapore
+Fri Dec 27
+  Philippines            2-1 Thailand                 @ Manila, Philippines
+Sun Dec 29
+  Vietnam                3-1 Singapore                @ Việt Trì, Vietnam
+Mon Dec 30
+  Thailand               3-1 Philippines              @ Bangkok, Thailand
+

@@ -1,0 +1,15 @@
+= Al Ain International Cup 2025
+
+# Date       Thu Nov 13 - Tue Nov 18 2025 (5d)
+# Teams      4
+# Matches    4
+
+Thu Nov 13
+  Iran                   0-0 Cape Verde               @ Al Ain, United Arab Emirates   [Iran wins on penalties]
+Fri Nov 14
+  Uzbekistan             2-0 Egypt                    @ Al Ain, United Arab Emirates
+Mon Nov 17
+  Cape Verde             1-1 Egypt                    @ Al Ain, United Arab Emirates   [Egypt wins on penalties]
+Tue Nov 18
+  Iran                   0-0 Uzbekistan               @ Al Ain, United Arab Emirates   [Uzbekistan wins on penalties]
+

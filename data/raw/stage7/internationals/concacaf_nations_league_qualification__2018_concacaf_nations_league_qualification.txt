@@ -1,0 +1,73 @@
+= CONCACAF Nations League qualification 2018
+
+# Date       Thu Sep 6 - Tue Nov 20 2018 (75d)
+# Teams      34
+# Matches    50
+
+Thu Sep 6
+  Dominica               0-0 Suriname                 @ Les Abymes, Guadeloupe
+  Guyana                 3-0 Barbados                 @ Leonora, Guyana
+Fri Sep 7
+  Anguilla               0-5 French Guiana            @ The Valley, Anguilla
+  Antigua and Barbuda    0-3 Saint Lucia              @ North Sound, Antigua and Barbuda
+  Belize                 4-0 Bahamas                  @ Belmopan, Belize
+Sat Sep 8
+  Saint Vincent and the Grenadines 0-2 Nicaragua                @ Kingstown, Saint Vincent and the Grenadines
+  Cuba                   11-0 Turks and Caicos Islands   @ Havana, Cuba
+  Montserrat             1-2 El Salvador              @ Lookout, Montserrat
+Sun Sep 9
+  Bonaire                0-5 Dominican Republic       @ Willemstad, Curaçao
+  United States Virgin Islands 0-8 Canada                   @ Bradenton, United States
+  Aruba                  3-1 Bermuda                  @ Willemstad, Curaçao
+  Jamaica                4-0 Cayman Islands           @ Kingston, Jamaica
+  Saint Kitts and Nevis  1-0 Puerto Rico              @ Basseterre, Saint Kitts and Nevis
+Mon Sep 10
+  Haiti                  13-0 Sint Maarten             @ Port-au-Prince, Haiti
+  Curaçao                10-0 Grenada                  @ Willemstad, Curaçao
+Tue Sep 11
+  Saint Martin           0-3 Guadeloupe               @ The Valley, Anguilla
+Thu Oct 11
+  French Guiana          0-1 Saint Vincent and the Grenadines   @ Cayenne, French Guiana
+Fri Oct 12
+  United States Virgin Islands 0-5 Curaçao                  @ Bradenton, United States
+  Bahamas                0-6 Antigua and Barbuda      @ Nassau, Bahamas
+  Dominican Republic     3-0 Cayman Islands           @ Santiago de los Caballeros, Dominican Republic
+  Bermuda                12-0 Sint Maarten             @ Hamilton, Bermuda
+  Grenada                0-2 Cuba                     @ St. George's, Grenada
+Sat Oct 13
+  Puerto Rico            0-1 Martinique               @ Bayamón, Puerto Rico
+  Turks and Caicos Islands 0-8 Guyana                   @ Providenciales, Turks and Caicos Islands
+  Suriname               5-0 British Virgin Islands   @ Paramaribo, Suriname
+  El Salvador            3-0 Barbados                 @ San Salvador, El Salvador
+Sun Oct 14
+  Saint Martin           0-10 Saint Kitts and Nevis    @ The Valley, Anguilla
+  Bonaire                0-6 Jamaica                  @ Willemstad, Curaçao
+  Montserrat             1-0 Belize                   @ Lookout, Montserrat
+  Nicaragua              6-0 Anguilla                 @ Heredia, Costa Rica
+Tue Oct 16
+  Martinique             4-0 British Virgin Islands   @ Fort-de-France, Martinique
+  Canada                 5-0 Dominica                 @ Toronto, Canada
+  Guadeloupe             0-0 Aruba                    @ Les Abymes, Guadeloupe
+  Saint Lucia            1-2 Haiti                    @ Fort-de-France, Martinique
+Fri Nov 16
+  Grenada                5-2 Saint Martin             @ St. George's, Grenada
+  Bermuda                1-0 El Salvador              @ Hamilton, Bermuda
+  Aruba                  0-2 Montserrat               @ Willemstad, Curaçao
+  Belize                 1-0 Puerto Rico              @ Belmopan, Belize
+Sat Nov 17
+  Cuba                   1-0 Dominican Republic       @ Havana, Cuba
+  Jamaica                2-1 Suriname                 @ Kingston, Jamaica
+  Cayman Islands         0-0 Saint Lucia              @ George Town, Cayman Islands
+  Nicaragua              0-2 Haiti                    @ Managua, Nicaragua
+Sun Nov 18
+  Turks and Caicos Islands 3-2 Saint Vincent and the Grenadines   @ Providenciales, Turks and Caicos Islands
+  Bahamas                1-1 Anguilla                 @ Nassau, Bahamas
+  Barbados               3-0 United States Virgin Islands   @ Bridgetown, Barbados
+  Saint Kitts and Nevis  0-1 Canada                   @ Basseterre, Saint Kitts and Nevis
+Mon Nov 19
+  Curaçao                6-0 Guadeloupe               @ Willemstad, Curaçao
+  Martinique             4-2 Antigua and Barbuda      @ Fort-de-France, Martinique
+Tue Nov 20
+  Sint Maarten           0-2 Dominica                 @ The Valley, Anguilla
+  French Guiana          2-1 Guyana                   @ Cayenne, French Guiana
+

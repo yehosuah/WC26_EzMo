@@ -1,0 +1,25 @@
+= EAFF Championship 2018
+
+# Date       Sun Sep 2 - Fri Nov 16 2018 (75d)
+# Teams      7
+# Matches    12
+
+Sun Sep 2
+  Guam                   4-0 Northern Mariana Islands   @ Ulaanbaatar, Mongolia
+  Mongolia               4-1 Macau                    @ Ulaanbaatar, Mongolia
+Tue Sep 4
+  Macau                  2-0 Guam                     @ Ulaanbaatar, Mongolia
+  Mongolia               9-0 Northern Mariana Islands   @ Ulaanbaatar, Mongolia
+Thu Sep 6
+  Northern Mariana Islands 1-1 Macau                    @ Ulaanbaatar, Mongolia
+  Mongolia               1-1 Guam                     @ Ulaanbaatar, Mongolia
+Sun Nov 11
+  North Korea            4-1 Mongolia                 @ Taipei, Taiwan
+  Taiwan                 1-2 Hong Kong                @ Taipei, Taiwan
+Tue Nov 13
+  Taiwan                 2-1 Mongolia                 @ Taipei, Taiwan
+  Hong Kong              0-0 North Korea              @ Taipei, Taiwan
+Fri Nov 16
+  Taiwan                 0-2 North Korea              @ Taipei, Taiwan
+  Mongolia               1-5 Hong Kong                @ Taipei, Taiwan
+

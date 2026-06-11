@@ -1,0 +1,319 @@
+from __future__ import annotations
+
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from typing import Any
+
+from celery import signals
+from fastapi.encoders import jsonable_encoder
+from sqlalchemy.orm import Session
+
+from app.db import SessionLocal
+from app.models import JobRun
+
+
+@dataclass(frozen=True)
+class JobDefinition:
+    task_name: str
+    label: str
+    action_key: str | None = None
+    description: str = ""
+    args: list[Any] = field(default_factory=list)
+    kwargs: dict[str, Any] = field(default_factory=dict)
+    rerunnable: bool = False
+
+
+JOB_DEFINITIONS: dict[str, JobDefinition] = {
+    "wc26.seed_worldcup": JobDefinition(
+        task_name="wc26.seed_worldcup",
+        action_key="seed-worldcup",
+        label="Seed World Cup",
+        description="Reload World Cup fixture and model bootstrap data.",
+    ),
+    "wc26.sync_source": JobDefinition(
+        task_name="wc26.sync_source",
+        action_key="sync-source",
+        label="Sync source",
+        description="Run a named source sync adapter.",
+    ),
+    "wc26.sync_fixtures": JobDefinition(
+        task_name="wc26.sync_fixtures",
+        action_key="sync-fixtures",
+        label="Sync fixtures",
+        description="Refresh fixture schedules from configured sources.",
+    ),
+    "wc26.sync_results": JobDefinition(
+        task_name="wc26.sync_results",
+        action_key="sync-results",
+        label="Sync results",
+        description="Refresh completed match results from configured sources.",
+        rerunnable=True,
+    ),
+    "wc26.sync_lineups": JobDefinition(
+        task_name="wc26.sync_lineups",
+        action_key="sync-lineups",
+        label="Sync lineups",
+        description="Refresh lineup and player availability inputs.",
+    ),
+    "wc26.sync_player_values": JobDefinition(
+        task_name="wc26.sync_player_values",
+        action_key="sync-player-values",
+        label="Sync player values",
+        description="Refresh player market value inputs.",
+    ),
+    "wc26.sync_ratings": JobDefinition(
+        task_name="wc26.sync_ratings",
+        action_key="sync-ratings",
+        label="Sync ratings",
+        description="Refresh team rating inputs.",
+    ),
+    "wc26.run_predictions": JobDefinition(
+        task_name="wc26.run_predictions",
+        action_key="run-predictions",
+        label="Run predictions",
+        description="Rebuild prediction snapshots for the current slate.",
+        rerunnable=True,
+    ),
+    "wc26.score_predictions": JobDefinition(
+        task_name="wc26.score_predictions",
+        action_key="score-predictions",
+        label="Score predictions",
+        description="Score completed predictions against known results.",
+    ),
+    "wc26.recalibrate": JobDefinition(
+        task_name="wc26.recalibrate",
+        action_key="recalibrate",
+        label="Recalibrate",
+        description="Fit the latest rolling calibrator from scored predictions.",
+        rerunnable=True,
+    ),
+}
+
+RERUN_ACTIONS = {
+    definition.action_key: definition
+    for definition in JOB_DEFINITIONS.values()
+    if definition.rerunnable and definition.action_key is not None
+}
+
+
+def now_utc() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def definition_for_task(task_name: str) -> JobDefinition | None:
+    return JOB_DEFINITIONS.get(task_name)
+
+
+def _json_value(value: Any) -> Any:
+    return jsonable_encoder(value)
+
+
+def _json_dict(value: Any) -> dict[str, Any]:
+    encoded = _json_value(value)
+    return encoded if isinstance(encoded, dict) else {"value": encoded}
+
+
+def _with_session(db: Session | None, write: Callable[[Session], JobRun]) -> JobRun:
+    if db is not None:
+        run = write(db)
+        db.flush()
+        return run
+    with SessionLocal() as session:
+        run = write(session)
+        session.commit()
+        session.refresh(run)
+        return run
+
+
+def _duration_ms(started_at: datetime | None, completed_at: datetime) -> int | None:
+    if started_at is None:
+        return None
+    if started_at.tzinfo is None and completed_at.tzinfo is not None:
+        started_at = started_at.replace(tzinfo=timezone.utc)
+    if completed_at.tzinfo is None and started_at.tzinfo is not None:
+        completed_at = completed_at.replace(tzinfo=timezone.utc)
+    return max(0, int((completed_at - started_at).total_seconds() * 1000))
+
+
+def _ensure_job_run(
+    db: Session,
+    task_id: str,
+    task_name: str,
+    *,
+    action_key: str | None = None,
+    label: str | None = None,
+    now: datetime | None = None,
+) -> JobRun:
+    run = db.get(JobRun, task_id)
+    definition = definition_for_task(task_name)
+    if run is not None:
+        return run
+    run = JobRun(
+        task_id=task_id,
+        task_name=task_name,
+        action_key=action_key if action_key is not None else definition.action_key if definition else None,
+        label=label if label is not None else definition.label if definition else task_name,
+        status="queued",
+        enqueued_at=now or now_utc(),
+        args_json=[],
+        kwargs_json={},
+        result_json={},
+        triggered_by="celery",
+    )
+    db.add(run)
+    return run
+
+
+def record_task_enqueued(
+    task_id: str,
+    task_name: str,
+    *,
+    args: list[Any] | tuple[Any, ...] | None = None,
+    kwargs: dict[str, Any] | None = None,
+    action_key: str | None = None,
+    label: str | None = None,
+    triggered_by: str = "celery",
+    db: Session | None = None,
+    now: datetime | None = None,
+) -> JobRun:
+    task_now = now or now_utc()
+
+    def write(session: Session) -> JobRun:
+        run = _ensure_job_run(
+            session,
+            task_id,
+            task_name,
+            action_key=action_key,
+            label=label,
+            now=task_now,
+        )
+        run.status = "queued"
+        run.enqueued_at = task_now
+        run.args_json = _json_value(list(args or []))
+        run.kwargs_json = _json_dict(kwargs or {})
+        run.triggered_by = triggered_by
+        return run
+
+    return _with_session(db, write)
+
+
+def record_task_started(
+    task_id: str,
+    task_name: str,
+    *,
+    args: list[Any] | tuple[Any, ...] | None = None,
+    kwargs: dict[str, Any] | None = None,
+    db: Session | None = None,
+    now: datetime | None = None,
+) -> JobRun:
+    task_now = now or now_utc()
+
+    def write(session: Session) -> JobRun:
+        run = _ensure_job_run(session, task_id, task_name, now=task_now)
+        run.status = "started"
+        run.started_at = task_now
+        run.args_json = _json_value(list(args or []))
+        run.kwargs_json = _json_dict(kwargs or {})
+        return run
+
+    return _with_session(db, write)
+
+
+def record_task_success(
+    task_id: str,
+    task_name: str,
+    result: Any,
+    *,
+    db: Session | None = None,
+    now: datetime | None = None,
+) -> JobRun:
+    task_now = now or now_utc()
+
+    def write(session: Session) -> JobRun:
+        run = _ensure_job_run(session, task_id, task_name, now=task_now)
+        run.status = "success"
+        run.completed_at = task_now
+        run.duration_ms = _duration_ms(run.started_at, task_now)
+        run.result_json = _json_dict(result)
+        run.error_message = None
+        return run
+
+    return _with_session(db, write)
+
+
+def record_task_failure(
+    task_id: str,
+    task_name: str,
+    exception: BaseException,
+    *,
+    traceback: str | None = None,
+    db: Session | None = None,
+    now: datetime | None = None,
+) -> JobRun:
+    task_now = now or now_utc()
+
+    def write(session: Session) -> JobRun:
+        run = _ensure_job_run(session, task_id, task_name, now=task_now)
+        run.status = "failed"
+        run.completed_at = task_now
+        run.duration_ms = _duration_ms(run.started_at, task_now)
+        run.error_message = str(exception)
+        run.result_json = {"traceback": traceback} if traceback else {}
+        return run
+
+    return _with_session(db, write)
+
+
+def _task_name(sender: Any = None, task: Any = None) -> str | None:
+    for candidate in (sender, task):
+        name = getattr(candidate, "name", None)
+        if isinstance(name, str):
+            return name
+    return None
+
+
+@signals.task_prerun.connect
+def _on_task_prerun(
+    sender: Any = None,
+    task_id: str | None = None,
+    task: Any = None,
+    args: tuple[Any, ...] | None = None,
+    kwargs: dict[str, Any] | None = None,
+    **_: Any,
+) -> None:
+    task_name = _task_name(sender, task)
+    if task_id is None or task_name not in JOB_DEFINITIONS:
+        return
+    record_task_started(task_id, task_name, args=args or [], kwargs=kwargs or {})
+
+
+@signals.task_postrun.connect
+def _on_task_postrun(
+    sender: Any = None,
+    task_id: str | None = None,
+    task: Any = None,
+    retval: Any = None,
+    state: str | None = None,
+    **_: Any,
+) -> None:
+    task_name = _task_name(sender, task)
+    if task_id is None or task_name not in JOB_DEFINITIONS or state != "SUCCESS":
+        return
+    record_task_success(task_id, task_name, retval)
+
+
+@signals.task_failure.connect
+def _on_task_failure(
+    sender: Any = None,
+    task_id: str | None = None,
+    exception: BaseException | None = None,
+    traceback: Any = None,
+    einfo: Any = None,
+    **_: Any,
+) -> None:
+    task_name = _task_name(sender)
+    if task_id is None or task_name not in JOB_DEFINITIONS or exception is None:
+        return
+    traceback_text = str(einfo or traceback) if einfo or traceback else None
+    record_task_failure(task_id, task_name, exception, traceback=traceback_text)

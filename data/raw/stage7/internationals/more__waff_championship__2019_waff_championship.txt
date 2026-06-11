@@ -1,0 +1,33 @@
+= WAFF Championship 2019
+
+# Date       Tue Jul 30 - Wed Aug 14 2019 (15d)
+# Teams      9
+# Matches    17
+
+Tue Jul 30
+  Iraq                   1-0 Lebanon                  @ Karbala, Iraq
+  Yemen                  0-1 Palestine                @ Karbala, Iraq
+Fri Aug 2
+  Iraq                   2-1 Palestine                @ Karbala, Iraq
+  Lebanon                2-1 Syria                    @ Karbala, Iraq
+Sun Aug 4
+  Jordan                 0-1 Bahrain                  @ Erbil, Iraq
+  Saudi Arabia           1-2 Kuwait                   @ Erbil, Iraq
+Mon Aug 5
+  Syria                  1-1 Yemen                    @ Karbala, Iraq
+  Lebanon                0-0 Palestine                @ Karbala, Iraq
+Wed Aug 7
+  Bahrain                0-0 Saudi Arabia             @ Erbil, Iraq
+  Kuwait                 1-1 Jordan                   @ Erbil, Iraq
+Thu Aug 8
+  Yemen                  2-1 Lebanon                  @ Karbala, Iraq
+  Iraq                   0-0 Syria                    @ Karbala, Iraq
+Sat Aug 10
+  Jordan                 3-0 Saudi Arabia             @ Erbil, Iraq
+  Kuwait                 0-1 Bahrain                  @ Erbil, Iraq
+Sun Aug 11
+  Palestine              4-3 Syria                    @ Karbala, Iraq
+  Iraq                   2-1 Yemen                    @ Karbala, Iraq
+Wed Aug 14
+  Iraq                   0-1 Bahrain                  @ Karbala, Iraq
+

@@ -1,0 +1,18 @@
+= Baltic Cup 2021
+
+# Date       Tue Jun 1 - Thu Jun 10 2021 (9d)
+# Teams      3
+# Matches    3
+
+Tue Jun 1
+  Lithuania              0-1 Estonia                  @ Vilnius, Lithuania
+     (Henri Anier 59')
+Fri Jun 4
+  Latvia                 3-1 Lithuania                @ Riga, Latvia
+     (Markas Beneta 37'(og) Eduards Emsis 69' Roberts Uldriķis 85';
+      Paulius Golubickas 67')
+Thu Jun 10
+  Estonia                2-1 Latvia                   @ Tallinn, Estonia
+     (Mattias Käit 5',40';
+      Dāvis Ikaunieks 84'(p))
+

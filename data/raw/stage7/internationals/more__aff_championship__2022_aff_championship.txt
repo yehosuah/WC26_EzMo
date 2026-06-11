@@ -1,0 +1,33 @@
+= AFF Championship 2022
+
+# Date       Sat Jan 1 - Fri Dec 30 2022 (363d)
+# Teams      10
+# Matches    17
+
+Sat Jan 1
+  Thailand               2-2 Indonesia                @ Kallang, Singapore
+Tue Dec 20
+  Cambodia               3-2 Philippines              @ Phnom Penh, Cambodia
+  Brunei                 0-5 Thailand                 @ Kuala Lumpur, Malaysia
+Wed Dec 21
+  Myanmar                0-1 Malaysia                 @ Yangon, Myanmar
+  Laos                   0-6 Vietnam                  @ Vientiane, Laos
+Fri Dec 23
+  Philippines            5-1 Brunei                   @ Manila, Philippines
+  Indonesia              2-1 Cambodia                 @ Jakarta, Indonesia
+Sat Dec 24
+  Singapore              3-2 Myanmar                  @ Singapore, Singapore
+  Malaysia               5-0 Laos                     @ Kuala Lumpur, Malaysia
+Mon Dec 26
+  Brunei                 0-7 Indonesia                @ Kuala Lumpur, Malaysia
+  Thailand               4-0 Philippines              @ Pathum Thani, Thailand
+Tue Dec 27
+  Laos                   0-2 Singapore                @ Vientiane, Laos
+  Vietnam                3-0 Malaysia                 @ Hanoi, Vietnam
+Thu Dec 29
+  Cambodia               5-1 Brunei                   @ Phnom Penh, Cambodia
+  Indonesia              1-1 Thailand                 @ Jakarta, Indonesia
+Fri Dec 30
+  Myanmar                2-2 Laos                     @ Yangon, Myanmar
+  Singapore              0-0 Vietnam                  @ Singapore, Singapore
+

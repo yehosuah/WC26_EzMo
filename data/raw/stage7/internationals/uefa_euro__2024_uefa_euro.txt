@@ -1,0 +1,183 @@
+= UEFA Euro 2024
+
+# Date       Fri Jun 14 - Sun Jul 14 2024 (30d)
+# Teams      24
+# Matches    51
+
+
+▪ Group A
+Fri Jun 14
+  Germany                5-1 Scotland                 @ Munich, Germany
+     (Florian Wirtz 10' Jamal Musiala 19' Kai Havertz 45'(p) Niclas Füllkrug 68' Emre Can 90';
+      Antonio Rüdiger 87'(og))
+Sat Jun 15
+  Hungary                1-3 Switzerland              @ Cologne, Germany
+     (Barnabás Varga 66';
+      Kwadwo Duah 12' Michel Aebischer 45' Breel Embolo 90')
+Wed Jun 19
+  Scotland               1-1 Switzerland              @ Cologne, Germany
+     (Scott McTominay 13';
+      Xherdan Shaqiri 26')
+  Germany                2-0 Hungary                  @ Stuttgart, Germany
+     (Jamal Musiala 22' İlkay Gündoğan 67')
+Sun Jun 23
+  Germany                1-1 Switzerland              @ Frankfurt, Germany
+     (Niclas Füllkrug 90';
+      Dan Ndoye 28')
+  Scotland               0-1 Hungary                  @ Stuttgart, Germany
+     (Kevin Csoboth 90')
+
+▪ Group B
+Sat Jun 15
+  Spain                  3-0 Croatia                  @ Berlin, Germany
+     (Álvaro Morata 29' Fabián Ruiz 32' Dani Carvajal 45')
+  Italy                  2-1 Albania                  @ Dortmund, Germany
+     (Alessandro Bastoni 11' Nicolò Barella 16';
+      Nedim Bajrami 1')
+Wed Jun 19
+  Croatia                2-2 Albania                  @ Hamburg, Germany
+     (Andrej Kramarić 74' Klaus Gjasula 76'(og);
+      Qazim Laçi 11' Klaus Gjasula 90')
+Thu Jun 20
+  Spain                  1-0 Italy                    @ Gelsenkirchen, Germany
+     (Riccardo Calafiori 55'(og))
+Mon Jun 24
+  Albania                0-1 Spain                    @ Düsseldorf, Germany
+     (Ferran Torres 13')
+  Croatia                1-1 Italy                    @ Leipzig, Germany
+     (Luka Modrić 55';
+      Mattia Zaccagni 90')
+
+▪ Group C
+Sun Jun 16
+  Serbia                 0-1 England                  @ Gelsenkirchen, Germany
+     (Jude Bellingham 13')
+  Slovenia               1-1 Denmark                  @ Stuttgart, Germany
+     (Erik Janža 77';
+      Christian Eriksen 17')
+Thu Jun 20
+  Slovenia               1-1 Serbia                   @ Munich, Germany
+     (Žan Karničnik 69';
+      Luka Jović 90')
+  Denmark                1-1 England                  @ Frankfurt, Germany
+     (Morten Hjulmand 34';
+      Harry Kane 18')
+Tue Jun 25
+  Denmark                0-0 Serbia                   @ Munich, Germany
+  England                0-0 Slovenia                 @ Cologne, Germany
+
+▪ Group D
+Sun Jun 16
+  Poland                 1-2 Netherlands              @ Hamburg, Germany
+     (Adam Buksa 16';
+      Cody Gakpo 29' Wout Weghorst 83')
+Mon Jun 17
+  Austria                0-1 France                   @ Düsseldorf, Germany
+     (Maximilian Wöber 38'(og))
+Fri Jun 21
+  Poland                 1-3 Austria                  @ Berlin, Germany
+     (Krzysztof Piątek 30';
+      Gernot Trauner 9' Christoph Baumgartner 66' Marko Arnautović 78'(p))
+  Netherlands            0-0 France                   @ Leipzig, Germany
+Tue Jun 25
+  Netherlands            2-3 Austria                  @ Berlin, Germany
+     (Cody Gakpo 47' Memphis Depay 75';
+      Donyell Malen 6'(og) Romano Schmid 59' Marcel Sabitzer 80')
+  France                 1-1 Poland                   @ Dortmund, Germany
+     (Kylian Mbappé 56'(p);
+      Robert Lewandowski 79'(p))
+
+▪ Group E
+Mon Jun 17
+  Belgium                0-1 Slovakia                 @ Frankfurt, Germany
+     (Ivan Schranz 7')
+  Romania                3-0 Ukraine                  @ Munich, Germany
+     (Nicolae Stanciu 29' Răzvan Marin 53' Denis Drăguș 57')
+Fri Jun 21
+  Slovakia               1-2 Ukraine                  @ Düsseldorf, Germany
+     (Ivan Schranz 17';
+      Mykola Shaparenko 54' Roman Yaremchuk 80')
+Sat Jun 22
+  Belgium                2-0 Romania                  @ Cologne, Germany
+     (Youri Tielemans 2' Kevin De Bruyne 80')
+Wed Jun 26
+  Ukraine                0-0 Belgium                  @ Stuttgart, Germany
+  Slovakia               1-1 Romania                  @ Frankfurt, Germany
+     (Ondrej Duda 24';
+      Răzvan Marin 37'(p))
+
+▪ Group F
+Tue Jun 18
+  Turkey                 3-1 Georgia                  @ Dortmund, Germany
+     (Mert Müldür 25' Arda Güler 65' Kerem Aktürkoğlu 90';
+      Georges Mikautadze 32')
+  Portugal               2-1 Czech Republic           @ Leipzig, Germany
+     (Robin Hranáč 69'(og) Francisco Conceição 90';
+      Lukáš Provod 62')
+Sat Jun 22
+  Georgia                1-1 Czech Republic           @ Hamburg, Germany
+     (Georges Mikautadze 45'(p);
+      Patrik Schick 59')
+  Turkey                 0-3 Portugal                 @ Dortmund, Germany
+     (Bernardo Silva 21' Samet Akaydin 28'(og) Bruno Fernandes 56')
+Wed Jun 26
+  Georgia                2-0 Portugal                 @ Gelsenkirchen, Germany
+     (Khvicha Kvaratskhelia 2' Georges Mikautadze 57'(p))
+  Czech Republic         1-2 Turkey                   @ Hamburg, Germany
+     (Tomáš Souček 66';
+      Hakan Çalhanoğlu 51' Cenk Tosun 90')
+
+▪ Round of 16
+Sat Jun 29
+  Switzerland            2-0 Italy                    @ Berlin, Germany
+     (Remo Freuler 37' Ruben Vargas 46')
+  Germany                2-0 Denmark                  @ Dortmund, Germany
+     (Kai Havertz 53'(p) Jamal Musiala 68')
+Sun Jun 30
+  England                2-1 Slovakia                 @ Gelsenkirchen, Germany
+     (Jude Bellingham 90' Harry Kane 91';
+      Ivan Schranz 25')
+  Spain                  4-1 Georgia                  @ Cologne, Germany
+     (Rodri 39' Fabián Ruiz 51' Nico Williams 75' Dani Olmo 83';
+      Robin Le Normand 18'(og))
+Mon Jul 1
+  France                 1-0 Belgium                  @ Düsseldorf, Germany
+     (Jan Vertonghen 85'(og))
+  Portugal               0-0 Slovenia                 @ Frankfurt, Germany   [Portugal wins on penalties]
+Tue Jul 2
+  Romania                0-3 Netherlands              @ Munich, Germany
+     (Cody Gakpo 20' Donyell Malen 83',90')
+  Austria                1-2 Turkey                   @ Leipzig, Germany
+     (Michael Gregoritsch 66';
+      Merih Demiral 1',59')
+
+▪ Quarter-final
+Fri Jul 5
+  Germany                1-2 Spain                    @ Stuttgart, Germany
+     (Florian Wirtz 89';
+      Dani Olmo 51' Mikel Merino 119')
+  Portugal               0-0 France                   @ Hamburg, Germany   [France wins on penalties]
+Sat Jul 6
+  England                1-1 Switzerland              @ Düsseldorf, Germany   [England wins on penalties]
+     (Bukayo Saka 80';
+      Breel Embolo 75')
+  Netherlands            2-1 Turkey                   @ Berlin, Germany
+     (Stefan de Vrij 70' Mert Müldür 76'(og);
+      Samet Akaydin 35')
+
+▪ Semi-final
+Tue Jul 9
+  Spain                  2-1 France                   @ Munich, Germany
+     (Lamine Yamal 21' Dani Olmo 25';
+      Randal Kolo Muani 9')
+Wed Jul 10
+  Netherlands            1-2 England                  @ Dortmund, Germany
+     (Xavi Simons 7';
+      Harry Kane 18'(p) Ollie Watkins 90')
+
+▪ Final
+Sun Jul 14
+  Spain                  2-1 England                  @ Berlin, Germany
+     (Nico Williams 47' Mikel Oyarzabal 86';
+      Cole Palmer 73')
+

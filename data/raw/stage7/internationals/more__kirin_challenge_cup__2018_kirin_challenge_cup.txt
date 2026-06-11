@@ -1,0 +1,17 @@
+= Kirin Challenge Cup 2018
+
+# Date       Tue Sep 11 - Tue Nov 20 2018 (70d)
+# Teams      6
+# Matches    5
+
+Tue Sep 11
+  Japan                  3-0 Costa Rica               @ Suita, Japan
+Fri Oct 12
+  Japan                  3-0 Panama                   @ Niigata, Japan
+Tue Oct 16
+  Japan                  4-3 Uruguay                  @ Saitama, Japan
+Fri Nov 16
+  Japan                  1-1 Venezuela                @ Ōita, Japan
+Tue Nov 20
+  Japan                  4-0 Kyrgyzstan               @ Toyota, Japan
+

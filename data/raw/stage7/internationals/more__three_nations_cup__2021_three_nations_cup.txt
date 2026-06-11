@@ -1,0 +1,13 @@
+= Three Nations Cup 2021
+
+# Date       Thu Sep 2 - Tue Sep 7 2021 (5d)
+# Teams      3
+# Matches    3
+
+Thu Sep 2
+  Kyrgyzstan             1-0 Palestine                @ Bishkek, Kyrgyzstan
+Sun Sep 5
+  Bangladesh             0-2 Palestine                @ Bishkek, Kyrgyzstan
+Tue Sep 7
+  Kyrgyzstan             4-1 Bangladesh               @ Bishkek, Kyrgyzstan
+

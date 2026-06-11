@@ -1,0 +1,39 @@
+= COSAFA Cup 2019
+
+# Date       Sat May 25 - Sat Jun 8 2019 (14d)
+# Teams      13
+# Matches    20
+
+Sat May 25
+  Eswatini               2-2 Mauritius                @ Durban, South Africa
+Sun May 26
+  Mozambique             1-2 Namibia                  @ Durban, South Africa
+  Malawi                 3-0 Seychelles               @ Durban, South Africa
+Mon May 27
+  Eswatini               2-2 Comoros                  @ Durban, South Africa
+Tue May 28
+  Seychelles             0-0 Mozambique               @ Durban, South Africa
+  Namibia                1-2 Malawi                   @ Durban, South Africa
+Wed May 29
+  Comoros                2-1 Mauritius                @ Durban, South Africa
+Thu May 30
+  Mozambique             1-1 Malawi                   @ Durban, South Africa
+  Namibia                3-0 Seychelles               @ Durban, South Africa
+Sat Jun 1
+  Lesotho                0-0 Uganda                   @ Durban, South Africa   [Lesotho wins on penalties]
+  Zimbabwe               2-0 Comoros                  @ Durban, South Africa
+Sun Jun 2
+  South Africa           2-2 Botswana                 @ Durban, South Africa   [Botswana wins on penalties]
+  Zambia                 2-2 Malawi                   @ Durban, South Africa   [Zambia wins on penalties]
+Tue Jun 4
+  Comoros                1-2 Malawi                   @ Durban, South Africa
+  South Africa           1-1 Uganda                   @ Durban, South Africa   [South Africa wins on penalties]
+Wed Jun 5
+  Lesotho                1-2 Botswana                 @ Durban, South Africa
+  Zimbabwe               0-0 Zambia                   @ Durban, South Africa   [Zambia wins on penalties]
+Fri Jun 7
+  Lesotho                2-2 Zimbabwe                 @ Durban, South Africa   [Zimbabwe wins on penalties]
+  South Africa           0-0 Malawi                   @ Durban, South Africa   [South Africa wins on penalties]
+Sat Jun 8
+  Botswana               0-1 Zambia                   @ Durban, South Africa
+

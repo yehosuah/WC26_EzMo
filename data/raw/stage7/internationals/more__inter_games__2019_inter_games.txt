@@ -1,0 +1,31 @@
+= Inter Games 2019
+
+# Date       Sun Jun 16 - Fri Jun 21 2019 (5d)
+# Teams      10
+# Matches    19
+
+Sun Jun 16
+  Jersey                 5-0 Orkney                   @ Anglesey, Wales
+  Ynys Môn               2-1 Western Isles            @ Anglesey, Wales
+  Alderney               2-4 Hitra                    @ Anglesey, Wales
+  Saint Helena           1-6 Shetland                 @ Anglesey, Wales
+Mon Jun 17
+  Ynys Môn               3-1 Orkney                   @ Anglesey, Wales
+  Jersey                 7-0 Western Isles            @ Anglesey, Wales
+  Isle of Man            7-1 Hitra                    @ Anglesey, Wales
+  Guernsey               2-1 Shetland                 @ Anglesey, Wales
+Tue Jun 18
+  Ynys Môn               1-0 Jersey                   @ Anglesey, Wales
+  Western Isles          1-2 Orkney                   @ Anglesey, Wales
+  Isle of Man            6-1 Alderney                 @ Anglesey, Wales
+  Guernsey               9-0 Saint Helena             @ Anglesey, Wales
+Thu Jun 20
+  Western Isles          2-1 Saint Helena             @ Anglesey, Wales
+  Orkney                 1-2 Alderney                 @ Anglesey, Wales
+  Jersey                 3-1 Hitra                    @ Anglesey, Wales
+  Ynys Môn               2-1 Shetland                 @ Anglesey, Wales
+  Isle of Man            2-3 Guernsey                 @ Anglesey, Wales
+Fri Jun 21
+  Shetland               0-5 Isle of Man              @ Anglesey, Wales
+  Ynys Môn               2-1 Guernsey                 @ Anglesey, Wales
+

@@ -1,0 +1,13 @@
+= Oceania Nations Cup qualification 2024
+
+# Date       Wed Mar 20 - Tue Mar 26 2024 (6d)
+# Teams      3
+# Matches    3
+
+Wed Mar 20
+  Tonga                  1-4 Samoa                    @ Nuku'alofa, Tonga
+Sat Mar 23
+  Samoa                  1-0 Cook Islands             @ Nuku'alofa, Tonga
+Tue Mar 26
+  Tonga                  0-1 Cook Islands             @ Nuku'alofa, Tonga
+

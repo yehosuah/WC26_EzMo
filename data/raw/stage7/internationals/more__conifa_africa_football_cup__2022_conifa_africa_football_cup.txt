@@ -1,0 +1,15 @@
+= CONIFA Africa Football Cup 2022
+
+# Date       Sat May 21 - Wed May 25 2022 (4d)
+# Teams      3
+# Matches    4
+
+Sat May 21
+  Yoruba Nation          1-1 Matabeleland             @ Johannesburg, South Africa
+Sun May 22
+  Biafra                 0-1 Matabeleland             @ Johannesburg, South Africa
+Mon May 23
+  Yoruba Nation          0-1 Biafra                   @ Johannesburg, South Africa
+Wed May 25
+  Biafra                 1-0 Matabeleland             @ Johannesburg, South Africa
+

@@ -1,0 +1,21 @@
+= Mapinduzi Cup 2025
+
+# Date       Fri Jan 3 - Mon Jan 13 2025 (10d)
+# Teams      4
+# Matches    7
+
+Fri Jan 3
+  Zanzibar               1-0 Tanzania                 @ Gombani, Zanzibar
+Sat Jan 4
+  Burkina Faso           1-1 Kenya                    @ Gombani, Zanzibar
+Mon Jan 6
+  Zanzibar               0-1 Burkina Faso             @ Gombani, Zanzibar
+Tue Jan 7
+  Tanzania               0-2 Kenya                    @ Gombani, Zanzibar
+Thu Jan 9
+  Tanzania               0-2 Burkina Faso             @ Gombani, Zanzibar
+Fri Jan 10
+  Zanzibar               1-0 Kenya                    @ Gombani, Zanzibar
+Mon Jan 13
+  Zanzibar               2-1 Burkina Faso             @ Gombani, Zanzibar
+

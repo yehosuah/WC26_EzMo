@@ -1,0 +1,17 @@
+= Baltic Cup 2018
+
+# Date       Wed May 30 - Tue Jun 5 2018 (6d)
+# Teams      3
+# Matches    3
+
+Wed May 30
+  Estonia                2-0 Lithuania                @ Rakvere, Estonia
+     (Henrik Ojamaa 23' Mattias Käit 42')
+Sat Jun 2
+  Latvia                 1-0 Estonia                  @ Riga, Latvia
+     (Jānis Ikaunieks 70')
+Tue Jun 5
+  Lithuania              1-1 Latvia                   @ Vilnius, Lithuania
+     (Karolis Laukžemis 86';
+      Kaspars Dubra 46')
+

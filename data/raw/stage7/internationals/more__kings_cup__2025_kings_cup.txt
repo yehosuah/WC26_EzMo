@@ -1,0 +1,13 @@
+= King's Cup 2025
+
+# Date       Thu Sep 4 - Sun Sep 7 2025 (3d)
+# Teams      4
+# Matches    4
+
+Thu Sep 4
+  Iraq                   2-1 Hong Kong                @ Kanchanaburi, Thailand
+  Thailand               3-0 Fiji                     @ Kanchanaburi, Thailand
+Sun Sep 7
+  Fiji                   0-8 Hong Kong                @ Kanchanaburi, Thailand
+  Thailand               0-1 Iraq                     @ Kanchanaburi, Thailand
+

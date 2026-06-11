@@ -1,0 +1,13 @@
+= King's Cup 2022
+
+# Date       Thu Sep 22 - Sun Sep 25 2022 (3d)
+# Teams      4
+# Matches    4
+
+Thu Sep 22
+  Thailand               1-1 Malaysia                 @ Chiang Mai, Thailand   [Malaysia wins on penalties]
+  Trinidad and Tobago    1-2 Tajikistan               @ Chiang Mai, Thailand
+Sun Sep 25
+  Thailand               2-1 Trinidad and Tobago      @ Chiang Mai, Thailand
+  Malaysia               0-0 Tajikistan               @ Chiang Mai, Thailand   [Tajikistan wins on penalties]
+

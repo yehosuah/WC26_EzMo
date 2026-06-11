@@ -1,0 +1,42 @@
+= Pacific Games 2023
+
+# Date       Fri Nov 17 - Sat Dec 2 2023 (15d)
+# Teams      12
+# Matches    24
+
+Fri Nov 17
+  Papua New Guinea       3-0 Tuvalu                   @ Honiara, Solomon Islands
+  Solomon Islands        1-0 Samoa                    @ Honiara, Solomon Islands
+Sat Nov 18
+  New Caledonia          7-0 Tonga                    @ Honiara, Solomon Islands
+  Fiji                   10-0 Northern Mariana Islands   @ Honiara, Solomon Islands
+Mon Nov 20
+  Tuvalu                 0-6 Vanuatu                  @ Honiara, Solomon Islands
+  Samoa                  10-0 American Samoa           @ Honiara, Solomon Islands
+Tue Nov 21
+  Tonga                  1-2 Cook Islands             @ Honiara, Solomon Islands
+  Fiji                   0-0 Tahiti                   @ Honiara, Solomon Islands
+Thu Nov 23
+  Vanuatu                1-1 Papua New Guinea         @ Honiara, Solomon Islands
+  Solomon Islands        11-0 American Samoa           @ Honiara, Solomon Islands
+Fri Nov 24
+  Cook Islands           0-8 New Caledonia            @ Honiara, Solomon Islands
+  Northern Mariana Islands 0-5 Tahiti                   @ Honiara, Solomon Islands
+Mon Nov 27
+  Northern Mariana Islands 4-0 American Samoa           @ Honiara, Solomon Islands
+  Tonga                  0-4 Tuvalu                   @ Honiara, Solomon Islands
+  Tahiti                 2-1 Samoa                    @ Honiara, Solomon Islands
+  Cook Islands           0-3 Papua New Guinea         @ Solomon Islands, Solomon Islands
+Tue Nov 28
+  New Caledonia          1-0 Vanuatu                  @ Solomon Islands, Solomon Islands
+  Solomon Islands        2-0 Fiji                     @ Solomon Islands, Solomon Islands
+Thu Nov 30
+  American Samoa         2-6 Tonga                    @ Solomon Islands, Solomon Islands
+  Northern Mariana Islands 1-4 Tuvalu                   @ Solomon Islands, Solomon Islands
+  Samoa                  3-0 Cook Islands             @ Solomon Islands, Solomon Islands
+  Tahiti                 2-0 Papua New Guinea         @ Solomon Islands, Solomon Islands
+Fri Dec 1
+  Vanuatu                2-4 Fiji                     @ Solomon Islands, Solomon Islands
+Sat Dec 2
+  Solomon Islands        2-2 New Caledonia            @ Solomon Islands, Solomon Islands   [New Caledonia wins on penalties]
+

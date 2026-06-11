@@ -1,0 +1,13 @@
+= King's Cup 2023
+
+# Date       Thu Sep 7 - Sun Sep 10 2023 (3d)
+# Teams      4
+# Matches    4
+
+Thu Sep 7
+  Iraq                   2-2 India                    @ Chiang Mai, Thailand   [Iraq wins on penalties]
+  Thailand               2-1 Lebanon                  @ Chiang Mai, Thailand
+Sun Sep 10
+  Lebanon                1-0 India                    @ Chiang Mai, Thailand
+  Thailand               2-2 Iraq                     @ Chiang Mai, Thailand   [Iraq wins on penalties]
+
