@@ -2,10 +2,11 @@ from __future__ import annotations
 
 from collections import defaultdict
 from datetime import datetime, timezone
+from random import Random
 from statistics import mean
 from typing import Literal, Optional
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import or_, select
 from sqlalchemy.orm import Session, aliased
 
@@ -29,10 +30,19 @@ from app.schemas import (
     TournamentMatchesResponse,
     TournamentModelSummaryResponse,
     TournamentPredictionScoreRow,
+    TournamentSimulationResponse,
     TournamentStageResponse,
     TournamentStageRound,
     TournamentStandingsResponse,
     TournamentSummaryRow,
+    TournamentTeamPathRow,
+)
+from app.tournaments.rules import (
+    KnockoutAssumptions,
+    TeamStandingState,
+    expected_group_state,
+    knockout_advancement_probabilities,
+    rank_group_standings,
 )
 from wc26.evaluation.metrics import (
     ProbabilityTriplet,
@@ -53,6 +63,24 @@ KNOCKOUT_MARKERS = (
     "final",
     "third place",
 )
+
+HOME_WIN_SCORELINES = (
+    (1, 0, 0.24),
+    (2, 0, 0.20),
+    (2, 1, 0.24),
+    (3, 0, 0.10),
+    (3, 1, 0.12),
+    (3, 2, 0.05),
+    (4, 1, 0.03),
+    (4, 2, 0.02),
+)
+DRAW_SCORELINES = (
+    (0, 0, 0.18),
+    (1, 1, 0.50),
+    (2, 2, 0.26),
+    (3, 3, 0.06),
+)
+AWAY_WIN_SCORELINES = tuple((away, home, weight) for home, away, weight in HOME_WIN_SCORELINES)
 
 
 @router.get("/tournaments", response_model=TournamentListResponse)
@@ -222,8 +250,440 @@ def get_tournament_data_quality(
     return data_quality_response(competition, matches, latest_predictions)
 
 
+@router.get("/tournaments/{competition_id}/simulation", response_model=TournamentSimulationResponse)
+def get_tournament_simulation(
+    competition_id: str,
+    simulations: int = Query(default=1000, ge=100, le=20000),
+    seed: Optional[int] = Query(default=17),
+    db: Session = Depends(get_db),
+) -> TournamentSimulationResponse:
+    competition = load_competition_or_404(db, competition_id)
+    matches = load_matches(db, competition_id=competition.id)
+    latest_predictions = latest_predictions_by_match(db, matches)
+    assumptions = KnockoutAssumptions()
+    team_ids = sorted(
+        {match.home_team_id for match in matches} | {match.away_team_id for match in matches}
+    )
+    teams = {
+        team.id: team
+        for team in db.scalars(select(Team).where(Team.id.in_(team_ids))).all()
+    }
+    simulation = run_tournament_monte_carlo(
+        matches,
+        latest_predictions,
+        simulations=simulations,
+        seed=seed,
+        assumptions=assumptions,
+    )
+    warnings: list[DataQualityWarning] = []
+    if not latest_predictions:
+        warnings.append(
+            DataQualityWarning(
+                severity="warning",
+                code="simulation_predictions_missing",
+                message="Tournament simulation is using completed standings only because predictions are unavailable.",
+            )
+        )
+    return TournamentSimulationResponse(
+        generated_at=now_utc(),
+        competition=competition_ref(competition),
+        simulations=simulations,
+        assumptions=assumptions.to_json(),
+        team_paths=[
+            TournamentTeamPathRow(
+                team=team_ref(teams[team_id]),
+                expected_points=simulation["expected_points"].get(team_id, 0.0),
+                expected_goal_difference=simulation["expected_goal_difference"].get(team_id, 0.0),
+                group_rank=simulation["expected_rank"].get(team_id, len(team_ids)),
+                advance_group=simulation["advance_group"].get(team_id, 0.0),
+                finish_rank_distribution=simulation["rank_distribution"].get(team_id, {}),
+                stage_advancement=simulation["stage_advancement"].get(team_id, {}),
+                knockout_path=knockout_path_for_team(team_id, matches, latest_predictions, assumptions),
+            )
+            for team_id in team_ids
+            if team_id in teams
+        ],
+        warnings=warnings,
+    )
+
+
+def run_tournament_monte_carlo(
+    matches: list[Match],
+    latest_predictions: dict[str, MatchPrediction],
+    *,
+    simulations: int,
+    seed: int | None,
+    assumptions: KnockoutAssumptions,
+) -> dict[str, dict[str, object]]:
+    rng = Random(seed)
+    group_matches = [match for match in matches if not is_knockout_label(match.stage, match.round)]
+    team_ids = sorted(
+        {match.home_team_id for match in group_matches}
+        | {match.away_team_id for match in group_matches}
+    )
+    if not team_ids:
+        team_ids = sorted({match.home_team_id for match in matches} | {match.away_team_id for match in matches})
+    point_totals = {team_id: 0.0 for team_id in team_ids}
+    gd_totals = {team_id: 0.0 for team_id in team_ids}
+    rank_counts: dict[str, dict[int, int]] = {team_id: defaultdict(int) for team_id in team_ids}
+    group_advancement = {team_id: 0 for team_id in team_ids}
+    knockout_counts: dict[str, dict[str, int]] = {team_id: defaultdict(int) for team_id in team_ids}
+
+    for _ in range(simulations):
+        states_by_group = initial_group_states(group_matches)
+        for match in group_matches:
+            group_label = group_label_for(match)
+            states = states_by_group[group_label]
+            home_goals, away_goals = simulated_scoreline(match, latest_predictions, rng)
+            apply_simulated_result(states, match.home_team_id, match.away_team_id, home_goals, away_goals)
+        ranked_by_group: dict[str, list[TeamStandingState]] = {}
+        top_two_advancers: set[str] = set()
+        for group_label, states in states_by_group.items():
+            ranked = rank_group_standings(
+                [
+                    TeamStandingState(
+                        team_id=team_id,
+                        points=state["points"],
+                        goal_difference=state["goal_difference"],
+                        goals_for=state["goals_for"],
+                    )
+                    for team_id, state in states.items()
+                ]
+            )
+            ranked_by_group[group_label] = ranked
+            for rank, state in enumerate(ranked, start=1):
+                point_totals[state.team_id] += state.points
+                gd_totals[state.team_id] += state.goal_difference
+                rank_counts[state.team_id][rank] += 1
+                if rank <= 2:
+                    top_two_advancers.add(state.team_id)
+                    group_advancement[state.team_id] += 1
+        group_slots = team_slots_for_ranked_groups(ranked_by_group)
+        bracket_participants = simulate_knockout_paths(
+            matches,
+            latest_predictions,
+            assumptions,
+            rng,
+            knockout_counts,
+            group_slots=group_slots,
+        )
+        for team_id in bracket_participants - top_two_advancers:
+            if team_id in group_advancement:
+                group_advancement[team_id] += 1
+
+    denominator = float(max(1, simulations))
+    expected_rank = {
+        team_id: min(rank_counts[team_id], key=lambda rank: (-rank_counts[team_id][rank], rank))
+        if rank_counts[team_id]
+        else len(team_ids)
+        for team_id in team_ids
+    }
+    rank_distribution = {
+        team_id: {
+            str(rank): round(count / denominator, 6)
+            for rank, count in sorted(rank_counts[team_id].items())
+        }
+        for team_id in team_ids
+    }
+    stage_advancement = {
+        team_id: {
+            "group": round(group_advancement[team_id] / denominator, 6),
+            **{
+                round_name: round(count / denominator, 6)
+                for round_name, count in sorted(knockout_counts[team_id].items())
+            },
+        }
+        for team_id in team_ids
+    }
+    return {
+        "expected_points": {team_id: round(point_totals[team_id] / denominator, 6) for team_id in team_ids},
+        "expected_goal_difference": {team_id: round(gd_totals[team_id] / denominator, 6) for team_id in team_ids},
+        "expected_rank": expected_rank,
+        "advance_group": {team_id: round(group_advancement[team_id] / denominator, 6) for team_id in team_ids},
+        "rank_distribution": rank_distribution,
+        "stage_advancement": stage_advancement,
+    }
+
+
+def simulated_scoreline(
+    match: Match,
+    latest_predictions: dict[str, MatchPrediction],
+    rng: Random,
+) -> tuple[int, int]:
+    if match.status == "final" and match.home_score_ft is not None and match.away_score_ft is not None:
+        return match.home_score_ft, match.away_score_ft
+    prediction = latest_predictions.get(match.id)
+    p_home = prediction.p_home if prediction is not None else 1.0 / 3.0
+    p_draw = prediction.p_draw if prediction is not None else 1.0 / 3.0
+    draw = rng.random()
+    if draw < p_home:
+        return weighted_scoreline(HOME_WIN_SCORELINES, rng)
+    if draw < p_home + p_draw:
+        return weighted_scoreline(DRAW_SCORELINES, rng)
+    return weighted_scoreline(AWAY_WIN_SCORELINES, rng)
+
+
+def weighted_scoreline(
+    scorelines: tuple[tuple[int, int, float], ...],
+    rng: Random,
+) -> tuple[int, int]:
+    draw = rng.random()
+    cumulative = 0.0
+    for home_goals, away_goals, weight in scorelines:
+        cumulative += weight
+        if draw <= cumulative:
+            return home_goals, away_goals
+    home_goals, away_goals, _ = scorelines[-1]
+    return home_goals, away_goals
+
+
+def apply_simulated_result(
+    states: dict[str, dict[str, float]],
+    home_team_id: str,
+    away_team_id: str,
+    home_goals: int,
+    away_goals: int,
+) -> None:
+    states[home_team_id]["goal_difference"] += home_goals - away_goals
+    states[home_team_id]["goals_for"] += home_goals
+    states[away_team_id]["goal_difference"] += away_goals - home_goals
+    states[away_team_id]["goals_for"] += away_goals
+    if home_goals > away_goals:
+        states[home_team_id]["points"] += 3
+    elif home_goals == away_goals:
+        states[home_team_id]["points"] += 1
+        states[away_team_id]["points"] += 1
+    else:
+        states[away_team_id]["points"] += 3
+
+
+def simulate_knockout_paths(
+    matches: list[Match],
+    latest_predictions: dict[str, MatchPrediction],
+    assumptions: KnockoutAssumptions,
+    rng: Random,
+    knockout_counts: dict[str, dict[str, int]],
+    *,
+    group_slots: dict[str, str],
+) -> set[str]:
+    winners_by_number: dict[int, str] = {}
+    losers_by_number: dict[int, str] = {}
+    consumed_third_place_groups: set[str] = set()
+    participants: set[str] = set()
+    match_numbers = ordered_match_numbers(matches)
+    for match in sorted(matches, key=lambda row: (row.kickoff_at, row.id)):
+        if not is_knockout_label(match.stage, match.round):
+            continue
+        home_id = resolve_knockout_participant(
+            match,
+            side="home",
+            group_slots=group_slots,
+            winners_by_number=winners_by_number,
+            losers_by_number=losers_by_number,
+            consumed_third_place_groups=consumed_third_place_groups,
+        )
+        away_id = resolve_knockout_participant(
+            match,
+            side="away",
+            group_slots=group_slots,
+            winners_by_number=winners_by_number,
+            losers_by_number=losers_by_number,
+            consumed_third_place_groups=consumed_third_place_groups,
+        )
+        if home_id is None or away_id is None or home_id == away_id:
+            continue
+        participants.update({home_id, away_id})
+        prediction = latest_predictions.get(match.id)
+        round_name = str(match.round or match.stage or "knockout")
+        winner_id = simulated_knockout_winner(
+            home_id=home_id,
+            away_id=away_id,
+            prediction=prediction,
+            assumptions=assumptions,
+            rng=rng,
+        )
+        loser_id = away_id if winner_id == home_id else home_id
+        match_number = match_numbers.get(match.id)
+        if match_number is not None:
+            winners_by_number[match_number] = winner_id
+            losers_by_number[match_number] = loser_id
+        knockout_counts[winner_id][round_name] += 1
+    return participants
+
+
+def initial_group_states(
+    group_matches: list[Match],
+) -> dict[str, dict[str, dict[str, float]]]:
+    states_by_group: dict[str, dict[str, dict[str, float]]] = {}
+    for match in group_matches:
+        group_label = group_label_for(match)
+        states = states_by_group.setdefault(group_label, {})
+        for team_id in (match.home_team_id, match.away_team_id):
+            states.setdefault(
+                team_id,
+                {"points": 0.0, "goal_difference": 0.0, "goals_for": 0.0},
+            )
+    return states_by_group
+
+
+def group_label_for(match: Match) -> str:
+    stage = str(match.stage or "").strip()
+    if stage:
+        return stage
+    return "Group Stage"
+
+
+def group_letter_for(label: str) -> str | None:
+    normalized = label.strip().upper()
+    if not normalized.startswith("GROUP "):
+        return None
+    suffix = normalized.removeprefix("GROUP ").strip()
+    if len(suffix) == 1 and suffix.isalpha():
+        return suffix
+    return None
+
+
+def team_slots_for_ranked_groups(
+    ranked_by_group: dict[str, list[TeamStandingState]],
+) -> dict[str, str]:
+    slots: dict[str, str] = {}
+    for group_label, ranked in ranked_by_group.items():
+        letter = group_letter_for(group_label)
+        if letter is None:
+            continue
+        for rank, state in enumerate(ranked[:3], start=1):
+            slots[f"{rank}{letter}"] = state.team_id
+    return slots
+
+
+def ordered_match_numbers(matches: list[Match]) -> dict[str, int]:
+    return {
+        match.id: index
+        for index, match in enumerate(
+            sorted(matches, key=lambda row: (row.kickoff_at, row.id)),
+            start=1,
+        )
+    }
+
+
+def resolve_knockout_participant(
+    match: Match,
+    *,
+    side: Literal["home", "away"],
+    group_slots: dict[str, str],
+    winners_by_number: dict[int, str],
+    losers_by_number: dict[int, str],
+    consumed_third_place_groups: set[str],
+) -> str | None:
+    team = match.home_team if side == "home" else match.away_team
+    fallback_team_id = match.home_team_id if side == "home" else match.away_team_id
+    token = bracket_token(team.canonical_name)
+    if token.startswith("W") and token[1:].isdigit():
+        return winners_by_number.get(int(token[1:]))
+    if token.startswith("L") and token[1:].isdigit():
+        return losers_by_number.get(int(token[1:]))
+    if token in group_slots:
+        return group_slots[token]
+    if token.startswith("3") and "/" in token:
+        return resolve_third_place_slot(
+            token,
+            group_slots=group_slots,
+            consumed_third_place_groups=consumed_third_place_groups,
+        )
+    if is_placeholder_token(token):
+        return None
+    return fallback_team_id
+
+
+def bracket_token(value: str) -> str:
+    return value.strip().upper().replace(" ", "")
+
+
+def is_placeholder_token(token: str) -> bool:
+    if len(token) >= 2 and token[0] in {"W", "L"} and token[1:].isdigit():
+        return True
+    if len(token) == 2 and token[0] in {"1", "2", "3"} and token[1].isalpha():
+        return True
+    if token.startswith("3") and "/" in token:
+        return True
+    return False
+
+
+def resolve_third_place_slot(
+    token: str,
+    *,
+    group_slots: dict[str, str],
+    consumed_third_place_groups: set[str],
+) -> str | None:
+    candidate_letters = [
+        letter
+        for letter in token[1:].split("/")
+        if len(letter) == 1 and letter.isalpha()
+    ]
+    for letter in candidate_letters:
+        if letter in consumed_third_place_groups:
+            continue
+        team_id = group_slots.get(f"3{letter}")
+        if team_id is None:
+            continue
+        consumed_third_place_groups.add(letter)
+        return team_id
+    return None
+
+
+def simulated_knockout_winner(
+    *,
+    home_id: str,
+    away_id: str,
+    prediction: MatchPrediction | None,
+    assumptions: KnockoutAssumptions,
+    rng: Random,
+) -> str:
+    if prediction is None:
+        return home_id if rng.random() < 0.5 else away_id
+    advancement = knockout_advancement_probabilities(
+        p_home_90=prediction.p_home,
+        p_draw_90=prediction.p_draw,
+        p_away_90=prediction.p_away,
+        assumptions=assumptions,
+    )
+    return home_id if rng.random() < advancement["home_advancement"] else away_id
+
+
 def now_utc() -> datetime:
     return datetime.now(timezone.utc)
+
+
+def knockout_path_for_team(
+    team_id: str,
+    matches: list[Match],
+    latest_predictions: dict[str, MatchPrediction],
+    assumptions: KnockoutAssumptions,
+) -> dict[str, float]:
+    path: dict[str, float] = {}
+    for match in matches:
+        if not is_knockout_label(match.stage, match.round):
+            continue
+        prediction = latest_predictions.get(match.id)
+        if prediction is None:
+            continue
+        if match.home_team_id == team_id:
+            advancement = knockout_advancement_probabilities(
+                p_home_90=prediction.p_home,
+                p_draw_90=prediction.p_draw,
+                p_away_90=prediction.p_away,
+                assumptions=assumptions,
+            )
+            path[str(match.round or match.stage or "knockout")] = advancement["home_advancement"]
+        elif match.away_team_id == team_id:
+            advancement = knockout_advancement_probabilities(
+                p_home_90=prediction.p_home,
+                p_draw_90=prediction.p_draw,
+                p_away_90=prediction.p_away,
+                assumptions=assumptions,
+            )
+            path[str(match.round or match.stage or "knockout")] = advancement["away_advancement"]
+    return path
 
 
 def competition_ref(competition: Competition) -> CompetitionRef:
@@ -263,6 +723,7 @@ def latest_predictions_by_match(
     predictions = db.scalars(
         select(MatchPrediction)
         .where(MatchPrediction.match_id.in_(match_ids))
+        .where(MatchPrediction.prediction_type != "historical_backtest")
         .order_by(
             MatchPrediction.match_id.asc(),
             MatchPrediction.predicted_at.desc(),

@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any, Literal, Optional
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class CompetitionRef(BaseModel):
@@ -180,6 +180,23 @@ class PredictionComponentDetail(BaseModel):
     details: dict[str, Any]
 
 
+class ScorelineProbability(BaseModel):
+    home_goals: int
+    away_goals: int
+    scoreline: str
+    probability: float
+
+
+class ScorelineMatrixView(BaseModel):
+    model_key: str
+    max_goals: int
+    lambda_home: float
+    lambda_away: float
+    rho: float
+    top_scorelines: list[ScorelineProbability]
+    score_matrix: list[list[float]]
+
+
 class MatchPredictionDetail(BaseModel):
     id: str
     match_id: str
@@ -201,6 +218,7 @@ class MatchPredictionDetail(BaseModel):
     is_calibrated: bool
     status: str
     components: list[PredictionComponentDetail]
+    scorelines: Optional[ScorelineMatrixView] = None
 
 
 class PredictionSnapshotSummary(BaseModel):
@@ -461,12 +479,42 @@ class ModelFeatureImportanceRow(BaseModel):
     weight: float
     included_in_active_model: bool
     source: str
+    artifact_version: Optional[str] = None
+    model_key: Optional[str] = None
+    feature_version: Optional[str] = None
+    importance_type: Optional[str] = None
+    rank: Optional[int] = None
+    raw_value: Optional[float] = None
+    normalized_importance: Optional[float] = None
+    validation_lift: Optional[dict[str, Any]] = None
 
 
 class ModelFeatureImportanceResponse(BaseModel):
     generated_at: datetime
     features: list[ModelFeatureImportanceRow]
     warnings: list[ModelWarning]
+
+
+class ModelArtifactRow(BaseModel):
+    artifact_id: str
+    model_key: str
+    model_version: str
+    artifact_type: str
+    status: str
+    checksum: Optional[str]
+    feature_version: Optional[str]
+    package_version: Optional[str]
+    class_order: list[str]
+    required_columns: list[str]
+    created_at: datetime
+    promoted_at: Optional[datetime]
+    superseded_at: Optional[datetime]
+    metadata: dict[str, Any]
+
+
+class ModelArtifactsResponse(BaseModel):
+    generated_at: datetime
+    artifacts: list[ModelArtifactRow]
 
 
 class ModelDisagreementRow(BaseModel):
@@ -831,6 +879,26 @@ class TournamentModelSummaryResponse(BaseModel):
     best_predictions: list[TournamentPredictionScoreRow]
     worst_predictions: list[TournamentPredictionScoreRow]
     warnings: list[ModelWarning]
+
+
+class TournamentTeamPathRow(BaseModel):
+    team: TeamRef
+    expected_points: float
+    expected_goal_difference: float
+    group_rank: int
+    advance_group: float
+    finish_rank_distribution: dict[str, float] = Field(default_factory=dict)
+    stage_advancement: dict[str, float] = Field(default_factory=dict)
+    knockout_path: dict[str, float]
+
+
+class TournamentSimulationResponse(BaseModel):
+    generated_at: datetime
+    competition: CompetitionRef
+    simulations: int
+    assumptions: dict[str, Any]
+    team_paths: list[TournamentTeamPathRow]
+    warnings: list[DataQualityWarning]
 
 
 class TournamentDataQualityResponse(BaseModel):

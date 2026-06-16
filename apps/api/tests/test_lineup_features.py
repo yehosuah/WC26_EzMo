@@ -20,6 +20,7 @@ from app.models import (
     Match,
     Player,
     PlayerMatchStat,
+    PlayerRating,
     PlayerValue,
     Season,
     Team,
@@ -281,6 +282,61 @@ def test_confirmed_lineups_after_prediction_time_are_rejected(
     assert "rejected_future_confirmed_lineup" in {warning.code for warning in result.warnings}
 
 
+def test_confirmed_lineups_after_kickoff_are_rejected_when_earlier_lineup_exists(
+    db_session: Session,
+) -> None:
+    target_match, past_match, _future_match, home, _away = seed_match_context(db_session)
+    players = seed_team_players(db_session, team_id=home.id, past_match_id=past_match.id)
+    pre_kickoff = Lineup(
+        id="lineup_pre_kickoff_confirmed",
+        match_id=target_match.id,
+        team_id=home.id,
+        status="confirmed",
+        formation="4-3-3",
+        as_of_date=datetime(2026, 6, 20, 18, tzinfo=timezone.utc),
+        source="test",
+    )
+    post_kickoff = Lineup(
+        id="lineup_post_kickoff_proxy",
+        match_id=target_match.id,
+        team_id=home.id,
+        status="confirmed",
+        formation="3-4-3",
+        as_of_date=datetime(2026, 6, 20, 22, tzinfo=timezone.utc),
+        source="test",
+    )
+    db_session.add_all([pre_kickoff, post_kickoff])
+    for lineup in (pre_kickoff, post_kickoff):
+        for sort_order, player in enumerate(players[:11], start=1):
+            db_session.add(
+                LineupPlayer(
+                    id=f"{lineup.id}_{player.id}",
+                    lineup_id=lineup.id,
+                    team_id=home.id,
+                    player_id=player.id,
+                    is_starter=True,
+                    position=player.primary_position,
+                    position_group=player.position_group,
+                    sort_order=sort_order,
+                    minutes=None,
+                )
+            )
+    db_session.flush()
+
+    result = build_team_lineup(
+        db_session,
+        match=target_match,
+        team_id=home.id,
+        prediction_time_utc=datetime(2026, 6, 21, 12, tzinfo=timezone.utc),
+    )
+
+    assert result.status == "confirmed"
+    assert result.formation == "4-3-3"
+    assert "rejected_post_kickoff_confirmed_lineup" in {
+        warning.code for warning in result.warnings
+    }
+
+
 def test_player_values_use_latest_as_of_date_not_after_prediction_time(
     db_session: Session,
 ) -> None:
@@ -328,6 +384,65 @@ def test_missing_player_values_emit_missingness_flags(db_session: Session) -> No
     assert lineup.expected_missing_value == 1
     assert "missing_player_values" in {warning.code for warning in lineup.warnings}
     assert any(starter.market_value_missing for starter in lineup.starters)
+
+
+def test_expected_xi_uses_as_of_player_rating_projection_and_availability(
+    db_session: Session,
+) -> None:
+    target_match, past_match, _future_match, home, _away = seed_match_context(db_session)
+    players = seed_team_players(db_session, team_id=home.id, past_match_id=past_match.id)
+    db_session.add(
+        PlayerRating(
+            id="rating_projected_available_player",
+            player_id=players[10].id,
+            team_id=home.id,
+            as_of_date=datetime(2026, 6, 8, 12, tzinfo=timezone.utc),
+            rating_type="roster_quality",
+            rating_value=84.25,
+            uncertainty=3.5,
+            source="test_roster_feed",
+            model_version="roster_quality_v0",
+            metadata_json={
+                "projected_xi_probability": 0.92,
+                "availability_status": "available",
+                "club_minutes_90d": 810,
+            },
+        )
+    )
+    db_session.add(
+        PlayerRating(
+            id="rating_future_should_not_leak",
+            player_id=players[10].id,
+            team_id=home.id,
+            as_of_date=datetime(2026, 6, 11, 12, tzinfo=timezone.utc),
+            rating_type="roster_quality",
+            rating_value=99.0,
+            uncertainty=1.0,
+            source="future_feed",
+            model_version="future",
+            metadata_json={
+                "projected_xi_probability": 1.0,
+                "availability_status": "available",
+                "club_minutes_90d": 900,
+            },
+        )
+    )
+    db_session.flush()
+
+    lineup = build_team_lineup(
+        db_session,
+        match=target_match,
+        team_id=home.id,
+        prediction_time_utc=PREDICTION_TIME,
+    )
+    starter = next(starter for starter in lineup.starters if starter.player_id == players[10].id)
+
+    assert starter.player_rating == 84.25
+    assert starter.player_rating_uncertainty == 3.5
+    assert starter.player_rating_source == "test_roster_feed"
+    assert starter.projected_xi_probability == 0.92
+    assert starter.availability_status == "available"
+    assert starter.club_minutes_90d == 810
 
 
 def test_lineup_features_do_not_include_future_player_stat_rows(db_session: Session) -> None:

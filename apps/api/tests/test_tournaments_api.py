@@ -1,10 +1,12 @@
 from datetime import datetime, timezone
+from random import Random
 
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.ingestion.seed_demo import seed_demo_data
+from app.api.tournaments import simulated_scoreline
 from app.jobs.score_predictions import score_completed_predictions
 from app.models import Match, MatchPrediction, PredictionRun
 from app.predictions.service import run_prediction_snapshots
@@ -205,3 +207,29 @@ def test_tournament_snapshot_quality_ignores_historical_backtests(
     warning_codes = {warning["code"] for warning in payload["warnings"]}
     assert "lineup_snapshot_coverage_low" not in warning_codes
     assert "feature_snapshot_coverage_low" not in warning_codes
+
+
+def test_tournament_scoreline_sampler_uses_realistic_goal_distribution(
+    db_session: Session,
+) -> None:
+    seed_tournament_predictions(db_session)
+    match = db_session.scalars(
+        select(Match).where(Match.status == "scheduled").order_by(Match.kickoff_at.asc())
+    ).first()
+    assert match is not None
+    prediction = db_session.scalars(
+        select(MatchPrediction).where(MatchPrediction.match_id == match.id)
+    ).first()
+    assert prediction is not None
+    prediction.p_home = 0.52
+    prediction.p_draw = 0.24
+    prediction.p_away = 0.24
+    db_session.commit()
+
+    scorelines = {
+        simulated_scoreline(match, {match.id: prediction}, Random(seed))
+        for seed in range(80)
+    }
+
+    assert len(scorelines) > 3
+    assert any(home + away >= 3 for home, away in scorelines)

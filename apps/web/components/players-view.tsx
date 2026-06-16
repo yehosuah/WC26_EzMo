@@ -26,6 +26,15 @@ function withPlayerDefaults(params: URLSearchParams): URLSearchParams {
   if (!next.has("page_size")) {
     next.set("page_size", "25");
   }
+  if (!next.has("competition")) {
+    next.set("competition", "fifa_world_cup");
+  }
+  if (!next.has("date_from")) {
+    next.set("date_from", "2026-06-01T00:00:00Z");
+  }
+  if (!next.has("date_to")) {
+    next.set("date_to", "2026-08-01T00:00:00Z");
+  }
   return next;
 }
 

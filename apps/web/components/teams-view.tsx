@@ -81,6 +81,9 @@ export function TeamsView(): ReactElement {
     params.set("page_size", "100");
     params.set("sort", "kickoff_at");
     params.set("direction", "asc");
+    params.set("competition", "fifa_world_cup");
+    params.set("date_from", "2026-06-01T00:00:00Z");
+    params.set("date_to", "2026-08-01T00:00:00Z");
     setLoading(true);
     setError(null);
     fetchMatches(params)
@@ -151,7 +154,7 @@ export function TeamsView(): ReactElement {
           <ApiErrorNotice
             title="Could not load teams"
             error={error}
-            fallbackEndpoint="/api/matches?page=1&page_size=100&sort=kickoff_at&direction=asc"
+            fallbackEndpoint="/api/matches?page=1&page_size=100&sort=kickoff_at&direction=asc&competition=fifa_world_cup"
           />
         ) : null}
         {!loading && !error && rows.length === 0 ? <div className="state">No teams found</div> : null}

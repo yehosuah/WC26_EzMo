@@ -5,11 +5,11 @@ from math import ceil
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from sqlalchemy import func, or_, select
+from sqlalchemy import false, func, or_, select
 from sqlalchemy.orm import Session
 
 from app.db import get_db
-from app.models import Match, MatchFeatureSnapshot, Player, PlayerMatchStat, PlayerValue, Team, TeamMembership
+from app.models import Competition, Match, MatchFeatureSnapshot, Player, PlayerMatchStat, PlayerValue, Team, TeamMembership
 from app.schemas import (
     DataQualityWarning,
     PairChemistryView,
@@ -33,15 +33,26 @@ def list_players(
     page_size: int = Query(25, ge=1, le=100),
     team: Optional[str] = None,
     q: Optional[str] = None,
+    competition: Optional[str] = None,
+    date_from: Optional[datetime] = None,
+    date_to: Optional[datetime] = None,
 ) -> PlayerListResponse:
     statement = select(Player)
     if q:
         statement = statement.where(Player.canonical_name.ilike(f"%{q}%"))
+    team_ids: set[str] = set()
+    scoped_to_matches = bool(competition or date_from or date_to)
+    if scoped_to_matches:
+        team_ids.update(matching_match_team_ids(db, competition, date_from, date_to))
     if team:
-        team_ids = matching_team_ids(db, team)
+        explicit_team_ids = set(matching_team_ids(db, team))
+        team_ids = team_ids.intersection(explicit_team_ids) if team_ids else explicit_team_ids
+    if team_ids:
         statement = statement.join(TeamMembership, TeamMembership.player_id == Player.id).where(
-            TeamMembership.team_id.in_(team_ids)
-        )
+            TeamMembership.team_id.in_(sorted(team_ids))
+        ).distinct()
+    elif scoped_to_matches or team:
+        statement = statement.where(false())
 
     total = db.scalar(select(func.count()).select_from(statement.subquery())) or 0
     players = db.scalars(
@@ -199,6 +210,34 @@ def matching_team_ids(db: Session, team: str) -> list[str]:
         )
     ).all()
     return [row.id for row in teams]
+
+
+def matching_match_team_ids(
+    db: Session,
+    competition: str | None,
+    date_from: datetime | None,
+    date_to: datetime | None,
+) -> list[str]:
+    statement = select(Match.home_team_id, Match.away_team_id).join(
+        Competition, Match.competition_id == Competition.id
+    )
+    if competition:
+        statement = statement.where(
+            or_(
+                Competition.id == competition,
+                Competition.slug == competition,
+                Competition.name.ilike(f"%{competition}%"),
+            )
+        )
+    if date_from:
+        statement = statement.where(Match.kickoff_at >= date_from)
+    if date_to:
+        statement = statement.where(Match.kickoff_at <= date_to)
+    team_ids: set[str] = set()
+    for home_team_id, away_team_id in db.execute(statement):
+        team_ids.add(home_team_id)
+        team_ids.add(away_team_id)
+    return sorted(team_ids)
 
 
 def latest_team_feature_snapshot(db: Session, *, team_id: str) -> MatchFeatureSnapshot | None:

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
@@ -116,12 +117,23 @@ def load_raw_documents(raw_root: Path) -> Iterable[tuple[str, str, dict[str, Any
         source = source_dir.name
         for path in sorted(source_dir.rglob("*")):
             if path.suffix.lower() == ".json":
-                documents.append((source, path.name, json.loads(path.read_text(encoding="utf-8"))))
+                documents.append((source, path.name, json.loads(read_raw_text(path))))
             elif path.suffix.lower() == ".txt":
-                parsed = parse_football_txt(path.read_text(encoding="utf-8"), path.name)
+                parsed = parse_football_txt(read_raw_text(path), path.name)
                 if parsed["matches"]:
                     documents.append((source, path.name, parsed))
     return documents
+
+
+def read_raw_text(path: Path, attempts: int = 5) -> str:
+    for attempt in range(attempts):
+        try:
+            return path.read_text(encoding="utf-8")
+        except OSError:
+            if attempt == attempts - 1:
+                raise
+            time.sleep(0.1 * (attempt + 1))
+    raise RuntimeError(f"Unable to read raw source file: {path}")
 
 
 def normalize_documents(

@@ -2,7 +2,10 @@ export const DEFAULT_QUERY = {
   page: "1",
   page_size: "25",
   sort: "kickoff_at",
-  direction: "asc"
+  direction: "asc",
+  competition: "fifa_world_cup",
+  date_from: "2026-06-01T00:00:00Z",
+  date_to: "2026-08-01T00:00:00Z"
 };
 
 export function withMatchQueryDefaults(searchParams: URLSearchParams): URLSearchParams {

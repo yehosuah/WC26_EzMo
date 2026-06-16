@@ -172,6 +172,7 @@ class PlayerMatchStat(Base):
     is_starter: Mapped[bool] = mapped_column(Boolean, nullable=False)
     minutes: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     source: Mapped[str] = mapped_column(String(64), nullable=False)
+    metadata_json: Mapped[dict[str, object]] = mapped_column(JSON, default=dict, nullable=False)
 
     match: Mapped[Match] = relationship()
     team: Mapped[Team] = relationship()
@@ -243,6 +244,7 @@ class PredictionRun(Base):
     model_version: Mapped[str] = mapped_column(String(96), nullable=False)
     feature_version: Mapped[str] = mapped_column(String(128), nullable=False)
     calibration_version: Mapped[str] = mapped_column(String(128), nullable=False)
+    run_kind: Mapped[str] = mapped_column(String(32), default="live", nullable=False)
     started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     completed_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
     status: Mapped[str] = mapped_column(String(32), index=True, nullable=False)
@@ -717,6 +719,7 @@ class ModelArtifact(Base):
     __tablename__ = "model_artifacts"
     __table_args__ = (
         Index("ix_model_artifacts_key_version", "model_key", "model_version"),
+        Index("ix_model_artifacts_key_status", "model_key", "status"),
     )
 
     id: Mapped[str] = mapped_column(String(220), primary_key=True)
@@ -725,4 +728,13 @@ class ModelArtifact(Base):
     artifact_type: Mapped[str] = mapped_column(String(64), nullable=False)
     path: Mapped[str] = mapped_column(Text, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    status: Mapped[str] = mapped_column(String(32), default="candidate", index=True, nullable=False)
+    checksum: Mapped[Optional[str]] = mapped_column(String(128))
+    feature_version: Mapped[Optional[str]] = mapped_column(String(128))
+    package_version: Mapped[Optional[str]] = mapped_column(String(96))
+    class_order_json: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    required_columns_json: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    promoted_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
+    superseded_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
+    parent_artifact_id: Mapped[Optional[str]] = mapped_column(String(220))
     metadata_json: Mapped[dict[str, object]] = mapped_column(JSON, default=dict, nullable=False)

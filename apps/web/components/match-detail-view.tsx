@@ -51,6 +51,11 @@ function formatSignedPercent(value: number): string {
   return `${sign}${(value * 100).toFixed(1)}%`;
 }
 
+function formatSignedPercentagePoints(value: number): string {
+  const sign = value > 0 ? "+" : "";
+  return `${sign}${(value * 100).toFixed(1)}pp`;
+}
+
 function predictionClassLabel(value: "H" | "D" | "A"): string {
   return {
     H: "Home win",
@@ -67,6 +72,26 @@ function componentLabel(component: PredictionComponent): string {
     matchup: "Face-to-face matchup",
     blend: "Blend"
   }[component.component_name] ?? component.component_name;
+}
+
+function componentImpactLabel(component: PredictionComponent): string {
+  return `Impact H ${formatSignedPercentagePoints(component.impact_home)} / D ${formatSignedPercentagePoints(component.impact_draw)} / A ${formatSignedPercentagePoints(component.impact_away)}`;
+}
+
+function componentLiftLabel(component: PredictionComponent): string {
+  const rawLift = component.details.validated_lift;
+  if (!rawLift || typeof rawLift !== "object") {
+    return "Validated lift pending";
+  }
+  const lift = rawLift as Record<string, unknown>;
+  if (lift.status !== "measured") {
+    return "Validated lift pending";
+  }
+  const logLossLift = typeof lift.log_loss_lift === "number" ? lift.log_loss_lift : null;
+  if (logLossLift === null) {
+    return "Validated lift measured";
+  }
+  return `Validated lift ${formatSignedPercentagePoints(logLossLift)} log loss`;
 }
 
 function warningLabel(warning: DataQualityWarning): string {
@@ -655,13 +680,17 @@ export function MatchDetailView({ matchId }: { matchId: string }): ReactElement 
               <article className="component-card" key={component.id}>
                 <header>
                   <span>{componentLabel(component)}</span>
-                  <strong>{formatPercent(component.weight)}</strong>
+                  <strong>Weight {formatPercent(component.weight)}</strong>
                 </header>
                 <div className="component-probabilities">
                   <span>H {formatPercent(component.p_home)}</span>
                   <span>D {formatPercent(component.p_draw)}</span>
                   <span>A {formatPercent(component.p_away)}</span>
                 </div>
+                <div className="component-probabilities component-impact">
+                  <span>{componentImpactLabel(component)}</span>
+                </div>
+                <small className="component-lift">{componentLiftLabel(component)}</small>
                 <p>{component.summary}</p>
               </article>
             ))}

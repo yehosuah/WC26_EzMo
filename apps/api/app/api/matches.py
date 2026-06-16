@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timezone
 from math import ceil
 from typing import Literal, Optional
 
@@ -9,6 +9,7 @@ from sqlalchemy import Select, func, or_, select
 from sqlalchemy.orm import Session, aliased
 
 from app.db import get_db
+from app.features.lineups import build_match_lineup_snapshot
 from app.models import (
     Competition,
     LineupFeatureSnapshot,
@@ -34,6 +35,8 @@ from app.schemas import (
     PairChemistryView,
     PredictionMovementSummary,
     PredictionSnapshotSummary,
+    ScorelineMatrixView,
+    ScorelineProbability,
     PostMatchPredictionScore,
     PredictionComponentDetail,
     MatchResult,
@@ -238,10 +241,7 @@ def _team_lineup_view(payload: dict[str, object], *, fallback_team_id: str) -> T
     )
 
 
-def _lineup_view_model(match: Match, snapshot: LineupFeatureSnapshot | None) -> MatchLineupView:
-    if snapshot is None:
-        return _empty_lineup_view(match)
-    payload = snapshot.features_json
+def _lineup_view_from_payload(match: Match, payload: dict[str, object]) -> MatchLineupView:
     home = _team_lineup_view(payload.get("home", {}), fallback_team_id=match.home_team_id)  # type: ignore[arg-type]
     away = _team_lineup_view(payload.get("away", {}), fallback_team_id=match.away_team_id)  # type: ignore[arg-type]
     return MatchLineupView(
@@ -267,6 +267,31 @@ def _lineup_view_model(match: Match, snapshot: LineupFeatureSnapshot | None) -> 
             for impact in payload.get("player_impacts", [])  # type: ignore[union-attr]
         ],
     )
+
+
+def _lineup_view_model(match: Match, snapshot: LineupFeatureSnapshot | None) -> MatchLineupView:
+    if snapshot is None:
+        return _empty_lineup_view(match)
+    return _lineup_view_from_payload(match, snapshot.features_json)
+
+
+def _confirmed_lineup_view_model(db: Session, match: Match) -> MatchLineupView | None:
+    snapshot = build_match_lineup_snapshot(
+        db,
+        match=match,
+        match_prediction_id="live_confirmed_lineup_view",
+        prediction_time_utc=datetime.now(timezone.utc),
+    )
+    if snapshot.home.status != "confirmed" and snapshot.away.status != "confirmed":
+        return None
+    return _lineup_view_from_payload(match, snapshot.to_feature_json())
+
+
+def _lineup_view_for_match(db: Session, match: Match) -> MatchLineupView:
+    confirmed = _confirmed_lineup_view_model(db, match)
+    if confirmed is not None:
+        return confirmed
+    return _lineup_view_model(match, latest_lineup_snapshot(db, match_id=match.id))
 
 
 def latest_lineup_snapshot(db: Session, *, match_id: str) -> LineupFeatureSnapshot | None:
@@ -546,7 +571,7 @@ def get_match(match_id: str, db: Session = Depends(get_db)) -> MatchDetail:
     return MatchDetail(
         **base.model_dump(),
         season=season.name,
-        lineup=_lineup_view_model(match, latest_lineup_snapshot(db, match_id=match.id)),
+        lineup=_lineup_view_for_match(db, match),
         chemistry=_chemistry_view_model(match_features),
         matchups=_matchup_view_model(match_features),
     )
@@ -562,7 +587,10 @@ def load_match_or_404(db: Session, match_id: str) -> Match:
 def latest_prediction(db: Session, *, match_id: str) -> MatchPrediction | None:
     return db.scalars(
         select(MatchPrediction)
-        .where(MatchPrediction.match_id == match_id)
+        .where(
+            MatchPrediction.match_id == match_id,
+            MatchPrediction.prediction_type != "historical_backtest",
+        )
         .order_by(MatchPrediction.predicted_at.desc(), MatchPrediction.id.desc())
     ).first()
 
@@ -570,7 +598,10 @@ def latest_prediction(db: Session, *, match_id: str) -> MatchPrediction | None:
 def prediction_history(db: Session, *, match_id: str) -> list[MatchPrediction]:
     return db.scalars(
         select(MatchPrediction)
-        .where(MatchPrediction.match_id == match_id)
+        .where(
+            MatchPrediction.match_id == match_id,
+            MatchPrediction.prediction_type != "historical_backtest",
+        )
         .order_by(MatchPrediction.predicted_at.desc(), MatchPrediction.id.desc())
     ).all()
 
@@ -721,6 +752,46 @@ def prediction_component_views(prediction: MatchPrediction) -> list[PredictionCo
     ]
 
 
+def scoreline_view(prediction: MatchPrediction) -> ScorelineMatrixView | None:
+    component = next(
+        (
+            candidate
+            for candidate in prediction.components
+            if candidate.component_name == "poisson_score_model"
+        ),
+        None,
+    )
+    if component is None:
+        return None
+    details = component.details_json
+    matrix = details.get("score_matrix")
+    top_scorelines = details.get("top_scorelines")
+    if not isinstance(matrix, list) or not isinstance(top_scorelines, list):
+        return None
+    return ScorelineMatrixView(
+        model_key="poisson_dixon_coles_only",
+        max_goals=int(details.get("max_goals") or len(matrix) - 1),
+        lambda_home=float(details.get("lambda_home") or 0.0),
+        lambda_away=float(details.get("lambda_away") or 0.0),
+        rho=float(details.get("rho") or 0.0),
+        top_scorelines=[
+            ScorelineProbability(
+                home_goals=int(row.get("home_goals") or 0),
+                away_goals=int(row.get("away_goals") or 0),
+                scoreline=str(row.get("scoreline") or "0-0"),
+                probability=float(row.get("probability") or 0.0),
+            )
+            for row in top_scorelines
+            if isinstance(row, dict)
+        ],
+        score_matrix=[
+            [float(value) for value in row]
+            for row in matrix
+            if isinstance(row, list)
+        ],
+    )
+
+
 @router.get("/matches/{match_id}/features", response_model=MatchFeatureResponse)
 def get_match_features(match_id: str, db: Session = Depends(get_db)) -> MatchFeatureResponse:
     match = load_match_or_404(db, match_id)
@@ -799,7 +870,7 @@ def get_match_features(match_id: str, db: Session = Depends(get_db)) -> MatchFea
 @router.get("/matches/{match_id}/lineups", response_model=MatchLineupView)
 def get_match_lineups(match_id: str, db: Session = Depends(get_db)) -> MatchLineupView:
     match = load_match_or_404(db, match_id)
-    return _lineup_view_model(match, latest_lineup_snapshot(db, match_id=match.id))
+    return _lineup_view_for_match(db, match)
 
 
 @router.get("/matches/{match_id}/components", response_model=list[PredictionComponentDetail])
@@ -857,6 +928,7 @@ def get_match_prediction(match_id: str, db: Session = Depends(get_db)) -> MatchP
         is_calibrated=prediction.is_calibrated,
         status=prediction.status,
         components=components,
+        scorelines=scoreline_view(prediction),
     )
 
 

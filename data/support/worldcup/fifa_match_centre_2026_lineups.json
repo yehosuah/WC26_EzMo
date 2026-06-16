@@ -1,0 +1,6340 @@
+{
+  "generated_at": "2026-06-15T14:45:57.067297+00:00",
+  "matches": [
+    {
+      "fifa_match_id": "400021443",
+      "match_number": 1,
+      "date": "2026-06-11T19:00:00Z",
+      "source": "https://api.fifa.com/api/v3/live/football/17/285023/289273/400021443?language=en",
+      "home": {
+        "team_name": "Mexico",
+        "abbreviation": "MEX",
+        "formation": "4-1-2-3",
+        "players": [
+          {
+            "fifa_player_id": "485070",
+            "name": "Raul RANGEL",
+            "short_name": "Raul RANGEL",
+            "shirt_number": 1,
+            "status": "starter",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "395516",
+            "name": "Cesar MONTES",
+            "short_name": "Cesar MONTES",
+            "shirt_number": 3,
+            "status": "starter",
+            "position_code": 1,
+            "captain": true
+          },
+          {
+            "fifa_player_id": "425701",
+            "name": "Johan VASQUEZ",
+            "short_name": "Johan VASQUEZ",
+            "shirt_number": 5,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "441261",
+            "name": "Israel REYES",
+            "short_name": "Israel REYES",
+            "shirt_number": 15,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "402772",
+            "name": "Jesus GALLARDO",
+            "short_name": "J. GALLARDO",
+            "shirt_number": 23,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "419518",
+            "name": "Erik LIRA",
+            "short_name": "Erik LIRA",
+            "shirt_number": 6,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "416576",
+            "name": "Alvaro FIDALGO",
+            "short_name": "Alvaro FIDALGO",
+            "shirt_number": 8,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "464533",
+            "name": "Brian GUTIERREZ",
+            "short_name": "Brian GUTIERREZ",
+            "shirt_number": 26,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "356731",
+            "name": "Raul JIMENEZ",
+            "short_name": "RAÚL",
+            "shirt_number": 9,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "429157",
+            "name": "Julian QUINONES",
+            "short_name": "Julian QUINONES",
+            "shirt_number": 16,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "403585",
+            "name": "Roberto ALVARADO",
+            "short_name": "Roberto ALVARADO",
+            "shirt_number": 25,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "441260",
+            "name": "Carlos ACEVEDO",
+            "short_name": "Carlos ACEVEDO",
+            "shirt_number": 12,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "215285",
+            "name": "Guillermo OCHOA",
+            "short_name": "G. OCHOA",
+            "shirt_number": 13,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "403596",
+            "name": "Jorge SANCHEZ",
+            "short_name": "Jorge SANCHEZ",
+            "shirt_number": 2,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "400634",
+            "name": "Edson ALVAREZ",
+            "short_name": "E. ÁLVAREZ",
+            "shirt_number": 4,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "500038",
+            "name": "Mateo CHAVEZ",
+            "short_name": "Mateo CHAVEZ",
+            "shirt_number": 20,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430763",
+            "name": "Luis ROMO",
+            "short_name": "Luis ROMO",
+            "shirt_number": 7,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "372090",
+            "name": "Orbelin PINEDA",
+            "short_name": "Orbelin PINEDA",
+            "shirt_number": 17,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "461177",
+            "name": "Obed VARGAS",
+            "short_name": "VARGAS",
+            "shirt_number": 18,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "500037",
+            "name": "Gilberto MORA",
+            "short_name": "Gilberto MORA",
+            "shirt_number": 19,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448051",
+            "name": "Luis CHAVEZ",
+            "short_name": "L.CHAVEZ",
+            "shirt_number": 24,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430766",
+            "name": "Alexis VEGA",
+            "short_name": "Alexis VEGA",
+            "shirt_number": 10,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430759",
+            "name": "Santiago GIMENEZ",
+            "short_name": "Santiago GIMENEZ",
+            "shirt_number": 11,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "514336",
+            "name": "Armando GONZALEZ",
+            "short_name": "Armando GONZALEZ",
+            "shirt_number": 14,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "406135",
+            "name": "Cesar HUERTA",
+            "short_name": "Cesar HUERTA",
+            "shirt_number": 21,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "386339",
+            "name": "Guillermo MARTINEZ",
+            "short_name": "G. MARTINEZ",
+            "shirt_number": 22,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          }
+        ]
+      },
+      "away": {
+        "team_name": "South Africa",
+        "abbreviation": "RSA",
+        "formation": "5-3-2",
+        "players": [
+          {
+            "fifa_player_id": "395986",
+            "name": "Ronwen WILLIAMS",
+            "short_name": "WILLIAMS",
+            "shirt_number": 1,
+            "status": "starter",
+            "position_code": 0,
+            "captain": true
+          },
+          {
+            "fifa_player_id": "395050",
+            "name": "Aubrey MODIBA",
+            "short_name": "MODIBA",
+            "shirt_number": 6,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "504199",
+            "name": "Mbekezeli MBOKAZI",
+            "short_name": "Mbekezeli MBOKAZI",
+            "shirt_number": 14,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "463221",
+            "name": "Nkosinathi SIBISI",
+            "short_name": "Nkosinathi SIBISI",
+            "shirt_number": 19,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "463218",
+            "name": "Khuliso MUDAU",
+            "short_name": "MUDAU",
+            "shirt_number": 20,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "506039",
+            "name": "Ime OKON",
+            "short_name": "Ime OKON",
+            "shirt_number": 21,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "403616",
+            "name": "Teboho MOKOENA",
+            "short_name": "MOKOENA",
+            "shirt_number": 4,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "390475",
+            "name": "Sphephelo SITHOLE",
+            "short_name": "SITHOLE",
+            "shirt_number": 13,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "463236",
+            "name": "Jayden ADAMS",
+            "short_name": "ADAMS",
+            "shirt_number": 23,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "419211",
+            "name": "Lyle FOSTER",
+            "short_name": "Lyle FOSTER",
+            "shirt_number": 9,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "481242",
+            "name": "Iqraam RAYNERS",
+            "short_name": "RAYNERS",
+            "shirt_number": 15,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "494246",
+            "name": "Sipho CHAINE",
+            "short_name": "Sipho CHAINE",
+            "shirt_number": 16,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "395059",
+            "name": "Ricardo GOSS",
+            "short_name": "Ricardo GOSS",
+            "shirt_number": 22,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "510850",
+            "name": "Thabang MATULUDI",
+            "short_name": "Thabang MATULUDI",
+            "shirt_number": 2,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "504192",
+            "name": "Khulumani NDAMANE",
+            "short_name": "Khulumani NDAMANE",
+            "shirt_number": 3,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "504200",
+            "name": "Samukele KABINI",
+            "short_name": "Samukele KABINI",
+            "shirt_number": 18,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "502245",
+            "name": "Olwethu MAKHANYA",
+            "short_name": "Olwethu MAKHANYA",
+            "shirt_number": 24,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "419225",
+            "name": "Bradley Cross",
+            "short_name": "Bradley CROSS",
+            "shirt_number": 26,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "494248",
+            "name": "Thalente MBATHA",
+            "short_name": "Thalente MBATHA",
+            "shirt_number": 5,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "395984",
+            "name": "Themba ZWANE",
+            "short_name": "ZWANE",
+            "shirt_number": 11,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "419223",
+            "name": "Oswin APPOLLIS",
+            "short_name": "Oswin APPOLLIS",
+            "shirt_number": 7,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "504193",
+            "name": "Tshepang MOREMI",
+            "short_name": "Tshepang MOREMI",
+            "shirt_number": 8,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "486161",
+            "name": "Relebohile MOFOKENG",
+            "short_name": "Relebohile MOFOKENG",
+            "shirt_number": 10,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "463234",
+            "name": "Thapelo MASEKO",
+            "short_name": "MASEKO",
+            "shirt_number": 12,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430917",
+            "name": "Evidence MAKGOPA",
+            "short_name": "Evidence MAKGOPA",
+            "shirt_number": 17,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "506038",
+            "name": "Kamogelo SEBELEBELE",
+            "short_name": "Kamogelo SEBELEBELE",
+            "shirt_number": 25,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          }
+        ]
+      }
+    },
+    {
+      "fifa_match_id": "400021441",
+      "match_number": 2,
+      "date": "2026-06-12T02:00:00Z",
+      "source": "https://api.fifa.com/api/v3/live/football/17/285023/289273/400021441?language=en",
+      "home": {
+        "team_name": "Korea Republic",
+        "abbreviation": "KOR",
+        "formation": "3-4-3",
+        "players": [
+          {
+            "fifa_player_id": "274281",
+            "name": "KIM Seunggyu",
+            "short_name": "S G KIM",
+            "shirt_number": 1,
+            "status": "starter",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "423874",
+            "name": "LEE Hanbeom",
+            "short_name": "LEE Hanbeom",
+            "shirt_number": 2,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "395088",
+            "name": "KIM Minjae",
+            "short_name": "KIM",
+            "shirt_number": 4,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "423880",
+            "name": "LEE Taeseok",
+            "short_name": "LEE Taeseok",
+            "shirt_number": 13,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "429608",
+            "name": "SEOL Youngwoo",
+            "short_name": "SEOL Youngwoo",
+            "shirt_number": 22,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "492315",
+            "name": "LEE Gihyuk",
+            "short_name": "LEE Gihyuk",
+            "shirt_number": 3,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "395084",
+            "name": "HWANG Inbeom",
+            "short_name": "HWANG Inbeom",
+            "shirt_number": 6,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "402817",
+            "name": "PAIK Seungho",
+            "short_name": "PAIK Seungho",
+            "shirt_number": 8,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "390525",
+            "name": "LEE Jaesung",
+            "short_name": "J S LEE",
+            "shirt_number": 10,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "418490",
+            "name": "LEE Kangin",
+            "short_name": "LEE KANG IN",
+            "shirt_number": 19,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "307849",
+            "name": "SON Heungmin",
+            "short_name": "H M SON",
+            "shirt_number": 7,
+            "status": "starter",
+            "position_code": 3,
+            "captain": true
+          },
+          {
+            "fifa_player_id": "402820",
+            "name": "SONG Bumkeun",
+            "short_name": "SONG Bumkeun",
+            "shirt_number": 12,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "397753",
+            "name": "JO Hyeonwoo",
+            "short_name": "HYEONWOO",
+            "shirt_number": 21,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "418485",
+            "name": "KIM Taehyeon",
+            "short_name": "KIM Taehyeon",
+            "shirt_number": 5,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "522282",
+            "name": "CHO Wije",
+            "short_name": "CHO Wije",
+            "shirt_number": 14,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448580",
+            "name": "KIM Moonhwan ",
+            "short_name": "M H KIM",
+            "shirt_number": 15,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "479316",
+            "name": "PARK Jinseob",
+            "short_name": "PARK Jinseob",
+            "shirt_number": 16,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "511828",
+            "name": "CASTROP Jens",
+            "short_name": "CASTROP Jens",
+            "shirt_number": 23,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "395083",
+            "name": "HWANG Heechan",
+            "short_name": "H C HWANG",
+            "shirt_number": 11,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "464374",
+            "name": "BAE Junho",
+            "short_name": "BAE Junho",
+            "shirt_number": 17,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448585",
+            "name": "YANG Hyunjun ",
+            "short_name": "H J YANG",
+            "shirt_number": 20,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430385",
+            "name": "KIM Jingyu",
+            "short_name": "KIM Jingyu",
+            "shirt_number": 24,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "423855",
+            "name": "EOM Jisung",
+            "short_name": "EOM Jisung",
+            "shirt_number": 25,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "429600",
+            "name": "LEE Donggyeong",
+            "short_name": "LEE Donggyeong",
+            "shirt_number": 26,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430387",
+            "name": "CHO Guesung",
+            "short_name": "CHO Guesung",
+            "shirt_number": 9,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448586",
+            "name": "OH Hyeongyu",
+            "short_name": "H G OH",
+            "shirt_number": 18,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          }
+        ]
+      },
+      "away": {
+        "team_name": "Czechia",
+        "abbreviation": "CZE",
+        "formation": "5-2-3",
+        "players": [
+          {
+            "fifa_player_id": "484012",
+            "name": "Matej KOVAR",
+            "short_name": "Matej KOVAR",
+            "shirt_number": 1,
+            "status": "starter",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "486080",
+            "name": "Robin HRANAC",
+            "short_name": "Robin HRANAC",
+            "shirt_number": 4,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "472908",
+            "name": "Vladimir COUFAL",
+            "short_name": "Vladimir COUFAL",
+            "shirt_number": 5,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "514334",
+            "name": "Stepan CHALOUPEK",
+            "short_name": "Stepan CHALOUPEK",
+            "shirt_number": 6,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "441170",
+            "name": "Ladislav KREJCI",
+            "short_name": "Ladislav KREJCI",
+            "shirt_number": 7,
+            "status": "starter",
+            "position_code": 1,
+            "captain": true
+          },
+          {
+            "fifa_player_id": "441166",
+            "name": "Jaroslav ZELENY",
+            "short_name": "Jaroslav ZELENY",
+            "shirt_number": 20,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "484011",
+            "name": "Lukas PROVOD",
+            "short_name": "Lukas PROVOD",
+            "shirt_number": 17,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "404885",
+            "name": "Tomas SOUCEK",
+            "short_name": "Soucek",
+            "shirt_number": 22,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "523097",
+            "name": "Alexandr SOJKA",
+            "short_name": "Alexandr SOJKA",
+            "shirt_number": 24,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "401481",
+            "name": "Patrik Schick",
+            "short_name": "Patrik SCHICK",
+            "shirt_number": 10,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "486082",
+            "name": "Pavel SULC",
+            "short_name": "Pavel SULC",
+            "shirt_number": 15,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "441162",
+            "name": "Jindrich STANEK",
+            "short_name": "Jindrich STANEK",
+            "shirt_number": 16,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "511118",
+            "name": "Lukas HORNICEK",
+            "short_name": "Lukas HORNICEK",
+            "shirt_number": 23,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "433755",
+            "name": "David Zima",
+            "short_name": "David ZIMA",
+            "shirt_number": 2,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "441167",
+            "name": "Tomas HOLES",
+            "short_name": "Tomas HOLES",
+            "shirt_number": 3,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "483990",
+            "name": "David JURASEK",
+            "short_name": "David JURASEK",
+            "shirt_number": 14,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "483936",
+            "name": "David DOUDERA",
+            "short_name": "David DOUDERA",
+            "shirt_number": 21,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "358003",
+            "name": "Vladimir DARIDA",
+            "short_name": "Vladimir DARIDA",
+            "shirt_number": 8,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "486081",
+            "name": "Lukas CERV",
+            "short_name": "Lukas CERV",
+            "shirt_number": 12,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "433668",
+            "name": "Michal SADILEK",
+            "short_name": "Michal SADILEK",
+            "shirt_number": 18,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "506775",
+            "name": "Hugo SOCHUREK",
+            "short_name": "Hugo SOCHUREK",
+            "shirt_number": 25,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "433754",
+            "name": "Adam HLOZEK",
+            "short_name": "Adam HLOZEK",
+            "shirt_number": 9,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "441171",
+            "name": "Jan KUCHTA",
+            "short_name": "Jan KUCHTA",
+            "shirt_number": 11,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "484003",
+            "name": "Mojmir CHYTIL",
+            "short_name": "Mojmir CHYTIL",
+            "shirt_number": 13,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "483961",
+            "name": "Tomas CHORY",
+            "short_name": "Tomas CHORY",
+            "shirt_number": 19,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "519985",
+            "name": "Denis VISINSKY",
+            "short_name": "Denis VISINSKY",
+            "shirt_number": 26,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          }
+        ]
+      }
+    },
+    {
+      "fifa_match_id": "400021449",
+      "match_number": 3,
+      "date": "2026-06-12T19:00:00Z",
+      "source": "https://api.fifa.com/api/v3/live/football/17/285023/289273/400021449?language=en",
+      "home": {
+        "team_name": "Canada",
+        "abbreviation": "CAN",
+        "formation": "4-4-2",
+        "players": [
+          {
+            "fifa_player_id": "331732",
+            "name": "Maxime CREPEAU",
+            "short_name": "Crépeau",
+            "shirt_number": 16,
+            "status": "starter",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "441252",
+            "name": "Alistair JOHNSTON",
+            "short_name": "Alistair JOHNSTON",
+            "shirt_number": 2,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "480322",
+            "name": "Luc DE FOUGEROLLES",
+            "short_name": "Luc DE FOUGEROLLES",
+            "shirt_number": 4,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "371958",
+            "name": "Derek CORNELIUS",
+            "short_name": "Derek CORNELIUS",
+            "shirt_number": 13,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "431696",
+            "name": "Richie LARYEA",
+            "short_name": "Richie LARYEA",
+            "shirt_number": 22,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "433635",
+            "name": "Stephen EUSTAQUIO",
+            "short_name": "EUSTAQUIO",
+            "shirt_number": 7,
+            "status": "starter",
+            "position_code": 2,
+            "captain": true
+          },
+          {
+            "fifa_player_id": "441258",
+            "name": "Ismael KONE",
+            "short_name": "Ismael KONE",
+            "shirt_number": 8,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "441259",
+            "name": "Liam MILLAR",
+            "short_name": "Liam MILLAR",
+            "shirt_number": 11,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "441257",
+            "name": "Jonathan DAVID",
+            "short_name": "Jonathan DAVID",
+            "shirt_number": 10,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "486929",
+            "name": "Tani OLUWASEYI",
+            "short_name": "Tani OLUWASEYI",
+            "shirt_number": 12,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430138",
+            "name": "Tajon BUCHANAN",
+            "short_name": "Tajon BUCHANAN",
+            "shirt_number": 17,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "441255",
+            "name": "Dayne ST. CLAIR",
+            "short_name": "Dayne ST. CLAIR",
+            "shirt_number": 1,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "463817",
+            "name": "Owen GOODMAN",
+            "short_name": "Owen GOODMAN",
+            "shirt_number": 18,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "514070",
+            "name": "Alfie JONES",
+            "short_name": "Alfie JONES",
+            "shirt_number": 3,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448402",
+            "name": "Joel WATERMAN",
+            "short_name": "WATERMAN",
+            "shirt_number": 5,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "466585",
+            "name": "Moise BOMBITO",
+            "short_name": "Moise BOMBITO",
+            "shirt_number": 15,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "412144",
+            "name": "Alphonso DAVIES",
+            "short_name": "Alphonso DAVIES",
+            "shirt_number": 19,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "485064",
+            "name": "Niko SIGUR",
+            "short_name": "Niko SIGUR",
+            "shirt_number": 23,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448390",
+            "name": "Mathieu CHOINIERE",
+            "short_name": "Mathieu CHOINIERE",
+            "shirt_number": 6,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448411",
+            "name": "Jacob SHAFFELBURG",
+            "short_name": "SHAFFELBURG",
+            "shirt_number": 14,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "370986",
+            "name": "Jonathan OSORIO",
+            "short_name": "Jonathan OSORIO",
+            "shirt_number": 21,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "423941",
+            "name": "Nathan SALIBA",
+            "short_name": "Nathan SALIBA",
+            "shirt_number": 25,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "390670",
+            "name": "Cyle LARIN",
+            "short_name": "Cyle LARIN",
+            "shirt_number": 9,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "466687",
+            "name": "Ali AHMED",
+            "short_name": "Ali AHMED",
+            "shirt_number": 20,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "493970",
+            "name": "Promise DAVID",
+            "short_name": "Promise DAVID",
+            "shirt_number": 24,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "423933",
+            "name": "Jayden Nelson",
+            "short_name": "Jayden NELSON",
+            "shirt_number": 26,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          }
+        ]
+      },
+      "away": {
+        "team_name": "Bosnia and Herzegovina",
+        "abbreviation": "BIH",
+        "formation": "4-4-2",
+        "players": [
+          {
+            "fifa_player_id": "482978",
+            "name": "Nikola VASILJ",
+            "short_name": "Nikola VASILJ",
+            "shirt_number": 1,
+            "status": "starter",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "484022",
+            "name": "Tarik MUHAREMOVIC",
+            "short_name": "Tarik MUHAREMOVIC",
+            "shirt_number": 4,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "376230",
+            "name": "Sead KOLASINAC",
+            "short_name": "Sead KOLASINAC",
+            "shirt_number": 5,
+            "status": "starter",
+            "position_code": 1,
+            "captain": true
+          },
+          {
+            "fifa_player_id": "482976",
+            "name": "Amar DEDIC",
+            "short_name": "Amar DEDIC",
+            "shirt_number": 7,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "489520",
+            "name": "Nikola KATIC",
+            "short_name": "Nikola KATIC",
+            "shirt_number": 18,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "483966",
+            "name": "Benjamin TAHIROVIC",
+            "short_name": "Benjamin TAHIROVIC",
+            "shirt_number": 6,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "482974",
+            "name": "Ivan BASIC",
+            "short_name": "Ivan BASIC",
+            "shirt_number": 13,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "494640",
+            "name": "Amar MEMIC",
+            "short_name": "Amar MEMIC",
+            "shirt_number": 15,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "436743",
+            "name": "Ermedin DEMIROVIC",
+            "short_name": "Ermedin DEMIROVIC",
+            "shirt_number": 10,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "464566",
+            "name": "Esmir BAJRAKTAREVIC",
+            "short_name": "Esmir BAJRAKTAREVIC",
+            "shirt_number": 20,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "519954",
+            "name": "Jovo LUKIC",
+            "short_name": "Jovo LUKIC",
+            "shirt_number": 25,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "522842",
+            "name": "Mladen JURKAS",
+            "short_name": "Mladen JURKAS",
+            "shirt_number": 12,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "491228",
+            "name": "Martin ZLOMISLIC",
+            "short_name": "Martin ZLOMISLIC",
+            "shirt_number": 22,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "482969",
+            "name": "Nihad MUJAKIC",
+            "short_name": "Nihad MUJAKIC",
+            "shirt_number": 2,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430194",
+            "name": "Dennis HADZIKADUNIC",
+            "short_name": "Dennis HADZIKADUNIC",
+            "shirt_number": 3,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "489521",
+            "name": "Stjepan RADELJIC",
+            "short_name": "Stjepan RADELJIC",
+            "shirt_number": 21,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "494639",
+            "name": "Arjan MALIC",
+            "short_name": "Arjan MALIC",
+            "shirt_number": 24,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "489523",
+            "name": "Armin GIGOVIC",
+            "short_name": "Armin GIGOVIC",
+            "shirt_number": 8,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "372436",
+            "name": "Ivan SUNJIC",
+            "short_name": "ŠUNJIĆ",
+            "shirt_number": 14,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430196",
+            "name": "Amir HADZIAHMETOVIC",
+            "short_name": "Amir HADZIAHMETOVIC",
+            "shirt_number": 16,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "389886",
+            "name": "Dzenis BURNIC",
+            "short_name": "BURNIC",
+            "shirt_number": 17,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "522846",
+            "name": "Ermin MAHMIC",
+            "short_name": "Ermin MAHMIC",
+            "shirt_number": 26,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "485063",
+            "name": "Samed BAZDAR",
+            "short_name": "Samed BAZDAR",
+            "shirt_number": 9,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "300409",
+            "name": "Edin DZEKO",
+            "short_name": "Edin DZEKO",
+            "shirt_number": 11,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "504990",
+            "name": "Kerim ALAJBEGOVIC",
+            "short_name": "Kerim ALAJBEGOVIC",
+            "shirt_number": 19,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "482984",
+            "name": "Haris TABAKOVIC",
+            "short_name": "Haris TABAKOVIC",
+            "shirt_number": 23,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          }
+        ]
+      }
+    },
+    {
+      "fifa_match_id": "400021458",
+      "match_number": 4,
+      "date": "2026-06-13T01:00:00Z",
+      "source": "https://api.fifa.com/api/v3/live/football/17/285023/289273/400021458?language=en",
+      "home": {
+        "team_name": "USA",
+        "abbreviation": "USA",
+        "formation": "4-2-3-1",
+        "players": [
+          {
+            "fifa_player_id": "499913",
+            "name": "Matt FREESE",
+            "short_name": "Matt FREESE",
+            "shirt_number": 24,
+            "status": "starter",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "406280",
+            "name": "Sergino DEST",
+            "short_name": "DEST",
+            "shirt_number": 2,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "419062",
+            "name": "Chris RICHARDS",
+            "short_name": "Chris RICHARDS",
+            "shirt_number": 3,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "441251",
+            "name": "Antonee ROBINSON",
+            "short_name": "Antonee ROBINSON",
+            "shirt_number": 5,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "339510",
+            "name": "Tim REAM",
+            "short_name": "REAM",
+            "shirt_number": 13,
+            "status": "starter",
+            "position_code": 1,
+            "captain": true
+          },
+          {
+            "fifa_player_id": "464542",
+            "name": "Alex FREEMAN",
+            "short_name": "Alex FREEMAN",
+            "shirt_number": 16,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "390238",
+            "name": "Tyler ADAMS",
+            "short_name": "Tyler ADAMS",
+            "shirt_number": 4,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "390259",
+            "name": "Weston McKENNIE",
+            "short_name": "MCKENNIE",
+            "shirt_number": 8,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448214",
+            "name": "Malik TILLMAN",
+            "short_name": "TILLMAN",
+            "shirt_number": 17,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "390267",
+            "name": "Christian PULISIC",
+            "short_name": "Christian PULISIC",
+            "shirt_number": 10,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "466624",
+            "name": "Folarin BALOGUN",
+            "short_name": "Folarin BALOGUN",
+            "shirt_number": 20,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448217",
+            "name": "Matt TURNER",
+            "short_name": "TURNER",
+            "shirt_number": 1,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "464546",
+            "name": "Chris BRADY",
+            "short_name": "Chris BRADY",
+            "shirt_number": 25,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "390272",
+            "name": "Auston TRUSTY",
+            "short_name": "TRUSTY",
+            "shirt_number": 6,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "436599",
+            "name": "Miles ROBINSON",
+            "short_name": "Miles ROBINSON",
+            "shirt_number": 12,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "486390",
+            "name": "Max ARFSTEN",
+            "short_name": "Max ARFSTEN",
+            "shirt_number": 18,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "419077",
+            "name": "Mark McKENZIE",
+            "short_name": "Mark McKENZIE",
+            "shirt_number": 22,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "423700",
+            "name": "Joe SCALLY",
+            "short_name": "Joe SCALLY",
+            "shirt_number": 23,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "419068",
+            "name": "Giovanni REYNA",
+            "short_name": "REYNA",
+            "shirt_number": 7,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "499912",
+            "name": "Sebastian BERHALTER",
+            "short_name": "Sebastian BERHALTER",
+            "shirt_number": 14,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "385994",
+            "name": "Cristian ROLDAN",
+            "short_name": "ROLDAN",
+            "shirt_number": 15,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "419082",
+            "name": "Ricardo PEPI",
+            "short_name": "Ricardo PEPI",
+            "shirt_number": 9,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "419055",
+            "name": "Brenden AARONSON",
+            "short_name": "Brenden AARONSON",
+            "shirt_number": 11,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "390276",
+            "name": "Haji WRIGHT",
+            "short_name": "WRIGHT",
+            "shirt_number": 19,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "406304",
+            "name": "Timothy WEAH",
+            "short_name": "T. WEAH",
+            "shirt_number": 21,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "390278",
+            "name": "Alex ZENDEJAS",
+            "short_name": "Alex ZENDEJAS",
+            "shirt_number": 26,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          }
+        ]
+      },
+      "away": {
+        "team_name": "Paraguay",
+        "abbreviation": "PAR",
+        "formation": "4-4-2",
+        "players": [
+          {
+            "fifa_player_id": "494531",
+            "name": "Orlando GILL",
+            "short_name": "Orlando GILL",
+            "shirt_number": 12,
+            "status": "starter",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "431202",
+            "name": "Omar ALDERETE",
+            "short_name": "Omar ALDERETE",
+            "shirt_number": 3,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "479601",
+            "name": "Juan Jose CACERES",
+            "short_name": "Juan Jose CACERES",
+            "shirt_number": 4,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "369749",
+            "name": "Junior ALONSO",
+            "short_name": "Junior ALONSO",
+            "shirt_number": 6,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "369744",
+            "name": "Gustavo GOMEZ",
+            "short_name": "G. GOMEZ",
+            "shirt_number": 15,
+            "status": "starter",
+            "position_code": 1,
+            "captain": true
+          },
+          {
+            "fifa_player_id": "463128",
+            "name": "Diego GOMEZ",
+            "short_name": "Diego GOMEZ",
+            "shirt_number": 8,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "369761",
+            "name": "Miguel ALMIRON",
+            "short_name": "Miguel ALMIRON",
+            "shirt_number": 10,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "385306",
+            "name": "Andres CUBAS",
+            "short_name": "Andres CUBAS",
+            "shirt_number": 14,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "476348",
+            "name": "Damian BOBADILLA",
+            "short_name": "Damian BOBADILLA",
+            "shirt_number": 16,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "369768",
+            "name": "Antonio SANABRIA",
+            "short_name": "Sanabria",
+            "shirt_number": 9,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "441234",
+            "name": "Julio ENCISO",
+            "short_name": "Julio ENCISO",
+            "shirt_number": 19,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "318647",
+            "name": "Gatito FERNANDEZ",
+            "short_name": "Gatito FERNANDEZ",
+            "shirt_number": 1,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "447991",
+            "name": "Gaston OLVEIRA",
+            "short_name": "G. OLVEIRA",
+            "shirt_number": 22,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "486875",
+            "name": "Gustavo VELAZQUEZ",
+            "short_name": "Gustavo VELAZQUEZ",
+            "shirt_number": 2,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "394829",
+            "name": "Fabian BALBUENA",
+            "short_name": "Fabían Balbuena",
+            "shirt_number": 5,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "520066",
+            "name": "Jose CANALE",
+            "short_name": "Jose CANALE",
+            "shirt_number": 13,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "505495",
+            "name": "Alexandro MAIDANA",
+            "short_name": "Alexandro MAIDANA",
+            "shirt_number": 26,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "463125",
+            "name": "Ramon SOSA",
+            "short_name": "Ramon SOSA",
+            "shirt_number": 7,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "495046",
+            "name": "MAURICIO",
+            "short_name": "MAURICIO",
+            "shirt_number": 11,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "406205",
+            "name": "Braian OJEDA",
+            "short_name": "B.OJEDA",
+            "shirt_number": 20,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "424422",
+            "name": "Matias GALARZA",
+            "short_name": "Matias GALARZA",
+            "shirt_number": 23,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "485804",
+            "name": "Gustavo CABALLERO",
+            "short_name": "Gustavo CABALLERO",
+            "shirt_number": 24,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "386458",
+            "name": "Alejandro ROMERO GAMARRA",
+            "short_name": "Alejandro ROMERO GAMARRA",
+            "shirt_number": 17,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "485802",
+            "name": "Alex ARCE",
+            "short_name": "Alex ARCE",
+            "shirt_number": 18,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "463127",
+            "name": "Gabriel AVALOS",
+            "short_name": "Gabriel AVALOS",
+            "shirt_number": 21,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "489417",
+            "name": "Isidro PITTA",
+            "short_name": "Isidro PITTA",
+            "shirt_number": 25,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          }
+        ]
+      }
+    },
+    {
+      "fifa_match_id": "400021453",
+      "match_number": 5,
+      "date": "2026-06-14T01:00:00Z",
+      "source": "https://api.fifa.com/api/v3/live/football/17/285023/289273/400021453?language=en",
+      "home": {
+        "team_name": "Haiti",
+        "abbreviation": "HAI",
+        "formation": "4-4-2",
+        "players": [
+          {
+            "fifa_player_id": "295922",
+            "name": "Johny Placide",
+            "short_name": "Placide",
+            "shirt_number": 1,
+            "status": "starter",
+            "position_code": 0,
+            "captain": true
+          },
+          {
+            "fifa_player_id": "397775",
+            "name": "Carlens ARCUS",
+            "short_name": "Arcus",
+            "shirt_number": 2,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "275917",
+            "name": "Ricardo Ade",
+            "short_name": "Ricardo Adé",
+            "shirt_number": 4,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448363",
+            "name": "Hannes DELCROIX",
+            "short_name": "DELCROIX",
+            "shirt_number": 5,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "489300",
+            "name": "Martin EXPERIENCE",
+            "short_name": "Martin EXPERIENCE",
+            "shirt_number": 8,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430697",
+            "name": "Jean-Ricner Bellegarde",
+            "short_name": "Jean-Ricner BELLEGARDE",
+            "shirt_number": 10,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "466838",
+            "name": "Danley JEAN JACQUES",
+            "short_name": "Danley JEAN JACQUES",
+            "shirt_number": 17,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "481027",
+            "name": "Louicius DEEDSON",
+            "short_name": "Louicius DEEDSON",
+            "shirt_number": 11,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "485664",
+            "name": "Ruben PROVIDENCE",
+            "short_name": "Ruben PROVIDENCE",
+            "shirt_number": 15,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "405879",
+            "name": "Wilson Isidor",
+            "short_name": "ISIDOR",
+            "shirt_number": 18,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "431693",
+            "name": "Frantzdy Pierrot",
+            "short_name": "Frantzdy PIERROT",
+            "shirt_number": 20,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "466835",
+            "name": "Alexandre PIERRE",
+            "short_name": "Alexandre PIERRE",
+            "shirt_number": 12,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "466853",
+            "name": "Josue DUVERGER",
+            "short_name": "Josue DUVERGER",
+            "shirt_number": 23,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "506481",
+            "name": "Keeto THERMONCY",
+            "short_name": "Keeto THERMONCY",
+            "shirt_number": 3,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "466844",
+            "name": "Markhus LACROIX",
+            "short_name": "Markhus LACROIX",
+            "shirt_number": 13,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "466862",
+            "name": "Garven METUSALA",
+            "short_name": "Garven METUSALA",
+            "shirt_number": 14,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "431781",
+            "name": "Jean-Kevin DUVERNE",
+            "short_name": "Jean-Kevin DUVERNE",
+            "shirt_number": 22,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "498439",
+            "name": "Wilguens PAUGAIN",
+            "short_name": "Wilguens PAUGAIN",
+            "shirt_number": 24,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "424556",
+            "name": "Carl SAINTE",
+            "short_name": "Carl SAINTE",
+            "shirt_number": 6,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "523215",
+            "name": "Dominique SIMON",
+            "short_name": "Dominique SIMON",
+            "shirt_number": 25,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "485409",
+            "name": "Woodensky PIERRE",
+            "short_name": "Woodensky PIERRE",
+            "shirt_number": 26,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "466865",
+            "name": "Derrick ETIENNE",
+            "short_name": "Derrick ETIENNE",
+            "shirt_number": 7,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "394993",
+            "name": "Duckens NAZON",
+            "short_name": "Nazon",
+            "shirt_number": 9,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "485676",
+            "name": "Lenny JOSEPH",
+            "short_name": "Lenny JOSEPH",
+            "shirt_number": 16,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "506483",
+            "name": "Yassin FORTUNE",
+            "short_name": "Yassin FORTUNE",
+            "shirt_number": 19,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "510757",
+            "name": "Josue CASIMIR",
+            "short_name": "Josue CASIMIR",
+            "shirt_number": 21,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          }
+        ]
+      },
+      "away": {
+        "team_name": "Scotland",
+        "abbreviation": "SCO",
+        "formation": "4-4-2",
+        "players": [
+          {
+            "fifa_player_id": "411301",
+            "name": "Angus Gunn",
+            "short_name": "GUNN",
+            "shirt_number": 1,
+            "status": "starter",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "442428",
+            "name": "Aaron HICKEY",
+            "short_name": "Aaron HICKEY",
+            "shirt_number": 2,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "401339",
+            "name": "Andy ROBERTSON",
+            "short_name": "Andy ROBERTSON",
+            "shirt_number": 3,
+            "status": "starter",
+            "position_code": 1,
+            "captain": true
+          },
+          {
+            "fifa_player_id": "359634",
+            "name": "Grant Hanley",
+            "short_name": "Grant HANLEY",
+            "shirt_number": 5,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430147",
+            "name": "Jack Hendry",
+            "short_name": "Jack HENDRY",
+            "shirt_number": 13,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "433787",
+            "name": "Scott McTominay",
+            "short_name": "Scott McTOMINAY",
+            "shirt_number": 4,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "401334",
+            "name": "John McGinn",
+            "short_name": "John McGINN",
+            "shirt_number": 7,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "442434",
+            "name": "Lewis FERGUSON",
+            "short_name": "Lewis FERGUSON",
+            "shirt_number": 19,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "433191",
+            "name": "Che Adams",
+            "short_name": "Che ADAMS",
+            "shirt_number": 10,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "485131",
+            "name": "Ben GANNON-DOAK",
+            "short_name": "Ben GANNON-DOAK",
+            "shirt_number": 17,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "484045",
+            "name": "Lawrence SHANKLAND",
+            "short_name": "Lawrence SHANKLAND",
+            "shirt_number": 20,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "442429",
+            "name": "Liam KELLY",
+            "short_name": "Liam KELLY",
+            "shirt_number": 12,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "215553",
+            "name": "Craig GORDON",
+            "short_name": "Craig GORDON",
+            "shirt_number": 21,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "401712",
+            "name": "Kieran Tierney",
+            "short_name": "Tierney",
+            "shirt_number": 6,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "442430",
+            "name": "John SOUTTAR",
+            "short_name": "John SOUTTAR",
+            "shirt_number": 15,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "484073",
+            "name": "Dominic HYAM",
+            "short_name": "Dominic HYAM",
+            "shirt_number": 16,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "433694",
+            "name": "Nathan PATTERSON",
+            "short_name": "Nathan PATTERSON",
+            "shirt_number": 22,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "337389",
+            "name": "Anthony RALSTON",
+            "short_name": "Anthony RALSTON",
+            "shirt_number": 24,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "442431",
+            "name": "Scott MCKENNA",
+            "short_name": "Scott McKENNA",
+            "shirt_number": 26,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "523007",
+            "name": "Tyler FLETCHER",
+            "short_name": "Tyler FLETCHER",
+            "shirt_number": 8,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430097",
+            "name": "Ryan Christie",
+            "short_name": "Ryan CHRISTIE",
+            "shirt_number": 11,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "484051",
+            "name": "Kenny McLEAN",
+            "short_name": "Kenny McLEAN",
+            "shirt_number": 23,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430098",
+            "name": "Lyndon DYKES",
+            "short_name": "Lyndon DYKES",
+            "shirt_number": 9,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "442433",
+            "name": "Ross STEWART",
+            "short_name": "Ross STEWART",
+            "shirt_number": 14,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "495431",
+            "name": "George HIRST",
+            "short_name": "George HIRST",
+            "shirt_number": 18,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "520217",
+            "name": "Findlay CURTIS",
+            "short_name": "Findlay CURTIS",
+            "shirt_number": 25,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          }
+        ]
+      }
+    },
+    {
+      "fifa_match_id": "400021463",
+      "match_number": 6,
+      "date": "2026-06-14T04:00:00Z",
+      "source": "https://api.fifa.com/api/v3/live/football/17/285023/289273/400021463?language=en",
+      "home": {
+        "team_name": "Australia",
+        "abbreviation": "AUS",
+        "formation": "5-4-1",
+        "players": [
+          {
+            "fifa_player_id": "494557",
+            "name": "Patrick BEACH",
+            "short_name": "Patrick BEACH",
+            "shirt_number": 18,
+            "status": "starter",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448014",
+            "name": "Alessandro CIRCATI",
+            "short_name": "CIRCATI",
+            "shirt_number": 3,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430450",
+            "name": "Jacob ITALIANO",
+            "short_name": "Jacob ITALIANO",
+            "shirt_number": 4,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "423522",
+            "name": "Jordan BOS",
+            "short_name": "Jordan BOS",
+            "shirt_number": 5,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430442",
+            "name": "Harry SOUTTAR",
+            "short_name": "Harry SOUTTAR",
+            "shirt_number": 19,
+            "status": "starter",
+            "position_code": 1,
+            "captain": true
+          },
+          {
+            "fifa_player_id": "382312",
+            "name": "Cameron BURGESS",
+            "short_name": "Cameron BURGESS",
+            "shirt_number": 21,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430452",
+            "name": "Connor METCALFE",
+            "short_name": "Connor METCALFE",
+            "shirt_number": 8,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430440",
+            "name": "Aiden ONEILL",
+            "short_name": "Aiden ONEILL",
+            "shirt_number": 13,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "498421",
+            "name": "Paul OKON-ENGSTLER",
+            "short_name": "Paul OKON-ENGSTLER",
+            "shirt_number": 24,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "498806",
+            "name": "Mohamed TOURE",
+            "short_name": "Mohamed TOURE",
+            "shirt_number": 9,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "486306",
+            "name": "Nestory IRANKUNDA",
+            "short_name": "Nestory IRANKUNDA",
+            "shirt_number": 17,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "339117",
+            "name": "Mathew RYAN",
+            "short_name": "RYAN",
+            "shirt_number": 1,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "331135",
+            "name": "Paul Izzo",
+            "short_name": "IZZO",
+            "shirt_number": 12,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "331149",
+            "name": "Milos DEGENEK",
+            "short_name": "DEGENEK",
+            "shirt_number": 2,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "339112",
+            "name": "Jason GERIA",
+            "short_name": "Geria",
+            "shirt_number": 6,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "494411",
+            "name": "Kai TREWIN",
+            "short_name": "Kai TREWIN",
+            "shirt_number": 15,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "349342",
+            "name": "Aziz BEHICH",
+            "short_name": "BEHICH",
+            "shirt_number": 16,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "504931",
+            "name": "Lucas HERRINGTON",
+            "short_name": "Lucas HERRINGTON",
+            "shirt_number": 25,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430437",
+            "name": "Cameron DEVLIN",
+            "short_name": "Cameron DEVLIN",
+            "shirt_number": 14,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "355775",
+            "name": "Jackson IRVINE",
+            "short_name": "IRVINE",
+            "shirt_number": 22,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "321697",
+            "name": "Mathew LECKIE",
+            "short_name": "LECKIE",
+            "shirt_number": 7,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "404319",
+            "name": "Ajdin HRUSTIC",
+            "short_name": "Ajdin HRUSTIC",
+            "shirt_number": 10,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "406606",
+            "name": "Awer MABIL",
+            "short_name": "Awer MABIL",
+            "shirt_number": 11,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448015",
+            "name": "Cristian VOLPATO",
+            "short_name": "VOLPATO",
+            "shirt_number": 20,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "491166",
+            "name": "Nishan VELUPILLAY",
+            "short_name": "Nishan VELUPILLAY",
+            "shirt_number": 23,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "518200",
+            "name": "Tete YENGI",
+            "short_name": "Tete YENGI",
+            "shirt_number": 26,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          }
+        ]
+      },
+      "away": {
+        "team_name": "Türkiye",
+        "abbreviation": "TUR",
+        "formation": "4-2-3-1",
+        "players": [
+          {
+            "fifa_player_id": "441181",
+            "name": "Ugurcan CAKIR",
+            "short_name": "Ugurcan CAKIR",
+            "shirt_number": 23,
+            "status": "starter",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "433072",
+            "name": "Zeki CELIK",
+            "short_name": "Zeki CELIK",
+            "shirt_number": 2,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "441179",
+            "name": "Merih DEMIRAL",
+            "short_name": "Merih DEMIRAL",
+            "shirt_number": 3,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "484082",
+            "name": "Abdulkerim BARDAKCI",
+            "short_name": "Abdulkerim BARDAKCI",
+            "shirt_number": 14,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "484113",
+            "name": "Ferdi KADIOGLU",
+            "short_name": "Ferdi KADIOGLU",
+            "shirt_number": 20,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "433118",
+            "name": "Orkun KOKCU",
+            "short_name": "KÖKCÜ",
+            "shirt_number": 6,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "369304",
+            "name": "Hakan CALHANOGLU",
+            "short_name": "CALHANOGLU",
+            "shirt_number": 10,
+            "status": "starter",
+            "position_code": 2,
+            "captain": true
+          },
+          {
+            "fifa_player_id": "484092",
+            "name": "Ismail YUKSEK",
+            "short_name": "Ismail YUKSEK",
+            "shirt_number": 16,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "441188",
+            "name": "Kerem AKTURKOGLU",
+            "short_name": "AKTÜRKOĞLU",
+            "shirt_number": 7,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "484087",
+            "name": "Arda GULER",
+            "short_name": "ARDA GÜLER",
+            "shirt_number": 8,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "484139",
+            "name": "Baris Alper YILMAZ",
+            "short_name": "Baris Alper YILMAZ",
+            "shirt_number": 21,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "360498",
+            "name": "Mert GUNOK",
+            "short_name": "Mert GUNOK",
+            "shirt_number": 1,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "441180",
+            "name": "Altay BAYINDIR",
+            "short_name": "Altay BAYINDIR",
+            "shirt_number": 12,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "401167",
+            "name": "Caglar SOYUNCU",
+            "short_name": "Söyüncü",
+            "shirt_number": 4,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "484065",
+            "name": "Eren ELMALI",
+            "short_name": "Eren ELMALI",
+            "shirt_number": 13,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "406249",
+            "name": "Ozan KABAK",
+            "short_name": "OZAN",
+            "shirt_number": 15,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430120",
+            "name": "Mert MULDUR",
+            "short_name": "Mert MULDUR",
+            "shirt_number": 18,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "484072",
+            "name": "Samet AKAYDIN",
+            "short_name": "Samet AKAYDIN",
+            "shirt_number": 25,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "389907",
+            "name": "Salih OZCAN",
+            "short_name": "ÖZCAN",
+            "shirt_number": 5,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "336170",
+            "name": "Kaan Ayhan",
+            "short_name": "Ayhan",
+            "shirt_number": 22,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "495347",
+            "name": "Deniz GUL",
+            "short_name": "GUL",
+            "shirt_number": 9,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "484112",
+            "name": "Kenan YILDIZ",
+            "short_name": "YILDIZ",
+            "shirt_number": 11,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "472877",
+            "name": "Irfan Can KAHVECI",
+            "short_name": "Irfan Can KAHVECI",
+            "shirt_number": 17,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "406231",
+            "name": "Yunus AKGUN",
+            "short_name": "YUNUS",
+            "shirt_number": 19,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "486076",
+            "name": "Oguz AYDIN",
+            "short_name": "Oguz AYDIN",
+            "shirt_number": 24,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "486074",
+            "name": "Can UZUN",
+            "short_name": "Can UZUN",
+            "shirt_number": 26,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          }
+        ]
+      }
+    },
+    {
+      "fifa_match_id": "400021456",
+      "match_number": 7,
+      "date": "2026-06-13T22:00:00Z",
+      "source": "https://api.fifa.com/api/v3/live/football/17/285023/289273/400021456?language=en",
+      "home": {
+        "team_name": "Brazil",
+        "abbreviation": "BRA",
+        "formation": "4-4-2",
+        "players": [
+          {
+            "fifa_player_id": "308370",
+            "name": "ALISSON",
+            "short_name": "A. BECKER",
+            "shirt_number": 1,
+            "status": "starter",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430601",
+            "name": "GABRIEL MAGALHAES",
+            "short_name": "GABRIEL MAGALHAES",
+            "shirt_number": 3,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "332946",
+            "name": "MARQUINHOS",
+            "short_name": "MARQUINHOS",
+            "shirt_number": 4,
+            "status": "starter",
+            "position_code": 1,
+            "captain": true
+          },
+          {
+            "fifa_player_id": "367981",
+            "name": "DOUGLAS SANTOS",
+            "short_name": "DOUGLAS SANTOS",
+            "shirt_number": 16,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430594",
+            "name": "ROGER IBANEZ",
+            "short_name": "ROGER IBANEZ",
+            "shirt_number": 24,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "308386",
+            "name": "CASEMIRO",
+            "short_name": "CASEMIRO",
+            "shirt_number": 5,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430605",
+            "name": "BRUNO GUIMARAES",
+            "short_name": "BRUNO GUIMARAES",
+            "shirt_number": 8,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "411726",
+            "name": "LUCAS PAQUETA",
+            "short_name": "L.PAQUETÁ",
+            "shirt_number": 20,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "405742",
+            "name": "VINICIUS JUNIOR",
+            "short_name": "VINI JR.",
+            "shirt_number": 7,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "433872",
+            "name": "RAPHINHA",
+            "short_name": "RAPHINHA",
+            "shirt_number": 11,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "519836",
+            "name": "IGOR THIAGO",
+            "short_name": "IGOR THIAGO",
+            "shirt_number": 25,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "396315",
+            "name": "WEVERTON",
+            "short_name": "WEVERTON",
+            "shirt_number": 12,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "395427",
+            "name": "EDERSON",
+            "short_name": "EDERSON",
+            "shirt_number": 23,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "335658",
+            "name": "ALEX SANDRO",
+            "short_name": "ALEX SANDRO",
+            "shirt_number": 6,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "335656",
+            "name": "DANILO",
+            "short_name": "DANILO",
+            "shirt_number": 13,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "431889",
+            "name": "BREMER",
+            "short_name": "BREMER",
+            "shirt_number": 14,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "371956",
+            "name": "LEO PEREIRA",
+            "short_name": "LÉO PEREIRA",
+            "shirt_number": 15,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "485069",
+            "name": "EDERSON SILVA",
+            "short_name": "EDERSON SILVA",
+            "shirt_number": 2,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "394456",
+            "name": "FABINHO",
+            "short_name": "FABINHO",
+            "shirt_number": 17,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "429392",
+            "name": "DANILO SANTOS",
+            "short_name": "DANILO SANTOS",
+            "shirt_number": 18,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430609",
+            "name": "MATHEUS CUNHA",
+            "short_name": "MATHEUS CUNHA",
+            "shirt_number": 9,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "463746",
+            "name": "ENDRICK",
+            "short_name": "ENDRICK",
+            "shirt_number": 19,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448420",
+            "name": "LUIZ HENRIQUE",
+            "short_name": "L.HENRIQUE",
+            "shirt_number": 21,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430597",
+            "name": "GABRIEL MARTINELLI",
+            "short_name": "GABRIEL MARTINELLI",
+            "shirt_number": 22,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "475036",
+            "name": "RAYAN",
+            "short_name": "RAYAN",
+            "shirt_number": 26,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          }
+        ]
+      },
+      "away": {
+        "team_name": "Morocco",
+        "abbreviation": "MAR",
+        "formation": "4-2-3-1",
+        "players": [
+          {
+            "fifa_player_id": "356956",
+            "name": "Yassine BOUNOU",
+            "short_name": "BONO",
+            "shirt_number": 1,
+            "status": "starter",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "400721",
+            "name": "Achraf HAKIMI",
+            "short_name": "HAKIMI",
+            "shirt_number": 2,
+            "status": "starter",
+            "position_code": 1,
+            "captain": true
+          },
+          {
+            "fifa_player_id": "411680",
+            "name": "Noussair MAZRAOUI",
+            "short_name": "MAZRAOUI",
+            "shirt_number": 3,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "403083",
+            "name": "Issa Diop",
+            "short_name": "DIOP",
+            "shirt_number": 14,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448607",
+            "name": "Chadi RIAD",
+            "short_name": "RIAD",
+            "shirt_number": 18,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "485760",
+            "name": "Ayyoub BOUADDI",
+            "short_name": "Ayyoub BOUADDI",
+            "shirt_number": 6,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "441307",
+            "name": "Azzedine OUNAHI",
+            "short_name": "Azzedine OUNAHI",
+            "shirt_number": 8,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448598",
+            "name": "Ismael SAIBARI",
+            "short_name": "SAIBARI",
+            "shirt_number": 11,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448612",
+            "name": "Bilal EL KHANNOUSS",
+            "short_name": "EL KHANNOUSS",
+            "shirt_number": 23,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "485740",
+            "name": "Neil EL AYNAOUI",
+            "short_name": "Neil EL AYNAOUI",
+            "shirt_number": 24,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430740",
+            "name": "Brahim DIAZ",
+            "short_name": "BRAHIM",
+            "shirt_number": 10,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "395755",
+            "name": "Munir EL KAJOUI",
+            "short_name": "Munir EL KAJOUI",
+            "shirt_number": 12,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "371553",
+            "name": "Ahmed Reda TAGNAOUTI",
+            "short_name": "Ahmed Reda TAGNAOUTI",
+            "shirt_number": 22,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "395760",
+            "name": "Marwane SAADANE",
+            "short_name": "Marwane SAADANE",
+            "shirt_number": 5,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "485756",
+            "name": "Zakaria EL OUAHDI",
+            "short_name": "Zakaria EL OUAHDI",
+            "shirt_number": 13,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "494742",
+            "name": "Youssef BELAMMARI",
+            "short_name": "Youssef BELAMMARI",
+            "shirt_number": 19,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "485767",
+            "name": "Redouane HALHAL",
+            "short_name": "Redouane HALHAL",
+            "shirt_number": 25,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "424071",
+            "name": "Anass SALAH EDDINE",
+            "short_name": "Anass SALAH EDDINE",
+            "shirt_number": 26,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "372266",
+            "name": "Sofyan AMRABAT",
+            "short_name": "S. AMRABAT",
+            "shirt_number": 4,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "494293",
+            "name": "Chemsdine TALBI",
+            "short_name": "Chemsdine TALBI",
+            "shirt_number": 7,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "505097",
+            "name": "Samir EL MOURABET",
+            "short_name": "Samir EL MOURABET",
+            "shirt_number": 15,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "505112",
+            "name": "Gessime YASSINE",
+            "short_name": "Gessime YASSINE",
+            "shirt_number": 16,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "433426",
+            "name": "Soufiane RAHIMI",
+            "short_name": "S. RAHIMI",
+            "shirt_number": 9,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "524320",
+            "name": "Amine SBAI",
+            "short_name": "Amine SBAI",
+            "shirt_number": 17,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "411678",
+            "name": "Ayoub El Kaabi",
+            "short_name": "EL KAABI",
+            "shirt_number": 20,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "523288",
+            "name": "Ayoube AMAIMOUNI",
+            "short_name": "Ayoube AMAIMOUNI",
+            "shirt_number": 21,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          }
+        ]
+      }
+    },
+    {
+      "fifa_match_id": "400021447",
+      "match_number": 8,
+      "date": "2026-06-13T19:00:00Z",
+      "source": "https://api.fifa.com/api/v3/live/football/17/285023/289273/400021447?language=en",
+      "home": {
+        "team_name": "Qatar",
+        "abbreviation": "QAT",
+        "formation": "4-2-3-1",
+        "players": [
+          {
+            "fifa_player_id": "419459",
+            "name": "MAHMOUD ABUNADA",
+            "short_name": "MAHMOUD ABUNADA",
+            "shirt_number": 1,
+            "status": "starter",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "416051",
+            "name": "PEDRO MIGUEL",
+            "short_name": "PEDRO MIGUEL",
+            "shirt_number": 2,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "512791",
+            "name": "ISSA LAYE",
+            "short_name": "ISSA LAYE",
+            "shirt_number": 4,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "419473",
+            "name": "JASSEM GABER",
+            "short_name": "JASSEM GABER",
+            "shirt_number": 5,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "510991",
+            "name": "AYOUB ALOUI",
+            "short_name": "AYOUB ALOUI",
+            "shirt_number": 13,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "419441",
+            "name": "HOMAM AHMED",
+            "short_name": "HOMAM AHMED",
+            "shirt_number": 14,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "385067",
+            "name": "BOUALEM KHOUKHI",
+            "short_name": "BOUALEM KHOUKHI",
+            "shirt_number": 16,
+            "status": "starter",
+            "position_code": 1,
+            "captain": true
+          },
+          {
+            "fifa_player_id": "386348",
+            "name": "ASSIM MADIBO",
+            "short_name": "A. MADIBO",
+            "shirt_number": 23,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "429063",
+            "name": "EDMILSON JUNIOR",
+            "short_name": "EDMILSON JUNIOR",
+            "shirt_number": 8,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "386347",
+            "name": "AKRAM AFIF",
+            "short_name": "AFIF",
+            "shirt_number": 11,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "419463",
+            "name": "YUSUF ABDURISAG",
+            "short_name": "YUSUF ABDURISAG",
+            "shirt_number": 15,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "419461",
+            "name": "SALAH ZAKARIA",
+            "short_name": "SALAH ZAKARIA",
+            "shirt_number": 21,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "416056",
+            "name": "MESHAAL BARSHAM",
+            "short_name": "MESHAAL BARSHAM",
+            "shirt_number": 22,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "356673",
+            "name": "LUCAS MENDES",
+            "short_name": "LUCAS MENDES",
+            "shirt_number": 3,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "386387",
+            "name": "SULTAN ALBRAKE",
+            "short_name": "SULTAN ALBRAKE",
+            "shirt_number": 18,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "486614",
+            "name": "ALHASHMI ALHUSSEIN",
+            "short_name": "ALHASHMI ALHUSSEIN",
+            "shirt_number": 25,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "345059",
+            "name": "ABDULAZIZ HATEM",
+            "short_name": "ABDULAZIZ HATEM",
+            "shirt_number": 6,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "354861",
+            "name": "KARIM BOUDIAF",
+            "short_name": "KARIM BOUDIAF",
+            "shirt_number": 12,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "419436",
+            "name": "AHMED ALGANEHI",
+            "short_name": "AHMED ALGANEHI",
+            "shirt_number": 17,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "433394",
+            "name": "AHMED FATHY",
+            "short_name": "AHMED FATHY",
+            "shirt_number": 20,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "353251",
+            "name": "AHMED ALAAELDIN",
+            "short_name": "Alaaeldin",
+            "shirt_number": 7,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "385070",
+            "name": "MOHAMMED MUNTARI",
+            "short_name": "MOHAMMED MUNTARI",
+            "shirt_number": 9,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "284190",
+            "name": "HASSAN ALHAYDOS",
+            "short_name": "HASSAN ALHAYDOS",
+            "shirt_number": 10,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "386366",
+            "name": "ALMOEZ ALI",
+            "short_name": "ALMOEZ ALI",
+            "shirt_number": 19,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "486639",
+            "name": "TAHSIN MOHAMMED",
+            "short_name": "TAHSIN MOHAMMED",
+            "shirt_number": 24,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "498458",
+            "name": "MOHAMED MANAI",
+            "short_name": "MOHAMED MANAI",
+            "shirt_number": 26,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          }
+        ]
+      },
+      "away": {
+        "team_name": "Switzerland",
+        "abbreviation": "SUI",
+        "formation": "4-3-3",
+        "players": [
+          {
+            "fifa_player_id": "448107",
+            "name": "Gregor KOBEL",
+            "short_name": "KOBEL",
+            "shirt_number": 1,
+            "status": "starter",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "398509",
+            "name": "Nico ELVEDI",
+            "short_name": "ELVEDI",
+            "shirt_number": 4,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "405178",
+            "name": "Manuel AKANJI",
+            "short_name": "AKANJI",
+            "shirt_number": 5,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "313559",
+            "name": "Ricardo RODRIGUEZ",
+            "short_name": "RODRIGUEZ",
+            "shirt_number": 13,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "401448",
+            "name": "Denis ZAKARIA",
+            "short_name": "ZAKARIA",
+            "shirt_number": 6,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "402021",
+            "name": "Remo FREULER",
+            "short_name": "FREULER",
+            "shirt_number": 8,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "311558",
+            "name": "Granit XHAKA",
+            "short_name": "XHAKA",
+            "shirt_number": 10,
+            "status": "starter",
+            "position_code": 2,
+            "captain": true
+          },
+          {
+            "fifa_player_id": "433147",
+            "name": "Michel AEBISCHER",
+            "short_name": "Michel AEBISCHER",
+            "shirt_number": 20,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "393480",
+            "name": "Breel EMBOLO",
+            "short_name": "EMBOLO",
+            "shirt_number": 7,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448114",
+            "name": "Dan NDOYE",
+            "short_name": "NDOYE",
+            "shirt_number": 11,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448131",
+            "name": "Ruben VARGAS",
+            "short_name": "VARGAS",
+            "shirt_number": 17,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "402022",
+            "name": "Yvon MVOGO",
+            "short_name": "MVOGO",
+            "shirt_number": 12,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "484862",
+            "name": "Marvin KELLER",
+            "short_name": "Marvin KELLER",
+            "shirt_number": 21,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "493221",
+            "name": "Miro MUHEIM",
+            "short_name": "Miro MUHEIM",
+            "shirt_number": 2,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "356412",
+            "name": "Silvan WIDMER",
+            "short_name": "WIDMER",
+            "shirt_number": 3,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448136",
+            "name": "Eray COEMERT",
+            "short_name": "Eray COEMERT",
+            "shirt_number": 18,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "484864",
+            "name": "Aurele AMENDA",
+            "short_name": "Aurele AMENDA",
+            "shirt_number": 24,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "510908",
+            "name": "Luca JAQUEZ",
+            "short_name": "Luca JAQUEZ",
+            "shirt_number": 25,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "502727",
+            "name": "Johan MANZAMBI",
+            "short_name": "Johan MANZAMBI",
+            "shirt_number": 9,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448120",
+            "name": "Ardon JASHARI",
+            "short_name": "JASHARI",
+            "shirt_number": 14,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "411226",
+            "name": "Djibril SOW",
+            "short_name": "Djibril SOW",
+            "shirt_number": 15,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448103",
+            "name": "Fabian RIEDER",
+            "short_name": "RIEDER",
+            "shirt_number": 22,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448124",
+            "name": "Christian FASSNACHT",
+            "short_name": "FASSNACHT",
+            "shirt_number": 16,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448127",
+            "name": "Noah OKAFOR",
+            "short_name": "OKAFOR",
+            "shirt_number": 19,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448112",
+            "name": "Zeki AMDOUNI",
+            "short_name": "AMDOUNI",
+            "shirt_number": 23,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448104",
+            "name": "Cedric ITTEN",
+            "short_name": "ITTEN",
+            "shirt_number": 26,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          }
+        ]
+      }
+    },
+    {
+      "fifa_match_id": "400021467",
+      "match_number": 9,
+      "date": "2026-06-14T23:00:00Z",
+      "source": "https://api.fifa.com/api/v3/live/football/17/285023/289273/400021467?language=en",
+      "home": {
+        "team_name": "Côte d'Ivoire",
+        "abbreviation": "CIV",
+        "formation": "4-4-2",
+        "players": [
+          {
+            "fifa_player_id": "405873",
+            "name": "Yahia Fofana",
+            "short_name": "FOFANA",
+            "shirt_number": 1,
+            "status": "starter",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "407343",
+            "name": "Ghislain KONAN",
+            "short_name": "Ghislain KONAN",
+            "shirt_number": 3,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430854",
+            "name": "Wilfried SINGO",
+            "short_name": "Wilfried SINGO",
+            "shirt_number": 5,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "486317",
+            "name": "Guela DOUE",
+            "short_name": "Guela DOUE",
+            "shirt_number": 17,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "486268",
+            "name": "Emmanuel AGBADOU",
+            "short_name": "Emmanuel AGBADOU",
+            "shirt_number": 20,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "405175",
+            "name": "Seko Fofana",
+            "short_name": "Seko FOFANA",
+            "shirt_number": 6,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "371609",
+            "name": "Franck KESSIE",
+            "short_name": "KESSIE",
+            "shirt_number": 8,
+            "status": "starter",
+            "position_code": 2,
+            "captain": true
+          },
+          {
+            "fifa_player_id": "510922",
+            "name": "Yan DIOMANDE",
+            "short_name": "Yan DIOMANDE",
+            "shirt_number": 11,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "464133",
+            "name": "Elye WAHI",
+            "short_name": "Elye WAHI",
+            "shirt_number": 12,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "402261",
+            "name": "Nicolas PEPE",
+            "short_name": "Pépé",
+            "shirt_number": 19,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "506202",
+            "name": "Bazoumana TOURE",
+            "short_name": "Bazoumana TOURE",
+            "shirt_number": 24,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "486259",
+            "name": "Mohamed KONE",
+            "short_name": "Mohamed KONE",
+            "shirt_number": 16,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "403090",
+            "name": "Alban Lafont",
+            "short_name": "LAFONT",
+            "shirt_number": 23,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "477802",
+            "name": "Ousmane DIOMANDE",
+            "short_name": "Ousmane DIOMANDE",
+            "shirt_number": 2,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "477825",
+            "name": "Odilon KOSSOUNOU",
+            "short_name": "Odilon KOSSOUNOU",
+            "shirt_number": 7,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "486260",
+            "name": "Christopher OPERI",
+            "short_name": "Christopher OPERI",
+            "shirt_number": 13,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "419172",
+            "name": "Evan NDICKA",
+            "short_name": "Evan NDICKA",
+            "shirt_number": 21,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "335807",
+            "name": "Jean Michael SERI",
+            "short_name": "Jean SERI",
+            "shirt_number": 4,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430831",
+            "name": "Ibrahim SANGARE",
+            "short_name": "Ibrahim SANGARE",
+            "shirt_number": 18,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430834",
+            "name": "Parfait GUIAGON",
+            "short_name": "Parfait GUIAGON",
+            "shirt_number": 25,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "514208",
+            "name": "Christ Inao OULAI",
+            "short_name": "Christ Inao OULAI",
+            "shirt_number": 26,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "464103",
+            "name": "Ange-Yoan BONNY",
+            "short_name": "Ange-Yoan BONNY",
+            "shirt_number": 9,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "477778",
+            "name": "Simon ADINGRA",
+            "short_name": "Simon ADINGRA",
+            "shirt_number": 10,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "477777",
+            "name": "Oumar DIAKITE",
+            "short_name": "Oumar DIAKITE",
+            "shirt_number": 14,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430822",
+            "name": "Amad DIALLO",
+            "short_name": "Amad DIALLO",
+            "shirt_number": 15,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "485675",
+            "name": "Evann GUESSAND",
+            "short_name": "Evann GUESSAND",
+            "shirt_number": 22,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          }
+        ]
+      },
+      "away": {
+        "team_name": "Ecuador",
+        "abbreviation": "ECU",
+        "formation": "4-4-2",
+        "players": [
+          {
+            "fifa_player_id": "441236",
+            "name": "Hernan GALINDEZ",
+            "short_name": "Hernan GALINDEZ",
+            "shirt_number": 1,
+            "status": "starter",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "424031",
+            "name": "Piero HINCAPIE",
+            "short_name": "Piero HINCAPIE",
+            "shirt_number": 3,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "463465",
+            "name": "Joel ORDONEZ",
+            "short_name": "Joel ORDONEZ",
+            "shirt_number": 4,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448290",
+            "name": "Willian PACHO",
+            "short_name": "PACHO",
+            "shirt_number": 6,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "463468",
+            "name": "Alan MINDA",
+            "short_name": "Alan MINDA",
+            "shirt_number": 14,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "424036",
+            "name": "Pedro VITE",
+            "short_name": "Pedro VITE",
+            "shirt_number": 15,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "389784",
+            "name": "Alan FRANCO",
+            "short_name": "FRANCO",
+            "shirt_number": 21,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "428885",
+            "name": "Moises CAICEDO",
+            "short_name": "CAICEDO",
+            "shirt_number": 23,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "405920",
+            "name": "John YEBOAH",
+            "short_name": "YEBOAH",
+            "shirt_number": 9,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "373400",
+            "name": "Enner VALENCIA",
+            "short_name": "Enner VALENCIA",
+            "shirt_number": 13,
+            "status": "starter",
+            "position_code": 3,
+            "captain": true
+          },
+          {
+            "fifa_player_id": "419020",
+            "name": "Gonzalo PLATA",
+            "short_name": "PLATA",
+            "shirt_number": 19,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "419002",
+            "name": "Moises RAMIREZ",
+            "short_name": "Moises RAMIREZ",
+            "shirt_number": 12,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448295",
+            "name": "Gonzalo VALLE",
+            "short_name": "VALLE",
+            "shirt_number": 22,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "402979",
+            "name": "Felix TORRES",
+            "short_name": "TORRES",
+            "shirt_number": 2,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "389782",
+            "name": "Pervis ESTUPINAN",
+            "short_name": "ESTUPIÑÁN",
+            "shirt_number": 7,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "402974",
+            "name": "Angelo PRECIADO",
+            "short_name": "PRECIADO",
+            "shirt_number": 17,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "419003",
+            "name": "Jackson POROZO",
+            "short_name": "Jackson POROZO",
+            "shirt_number": 25,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "463489",
+            "name": "Yaimar MEDINA",
+            "short_name": "Yaimar MEDINA",
+            "shirt_number": 26,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "419005",
+            "name": "Jordy ALCIVAR",
+            "short_name": "Jordy ALCIVAR",
+            "shirt_number": 5,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448299",
+            "name": "Anthony VALENCIA",
+            "short_name": "VALENCIA",
+            "shirt_number": 8,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "463495",
+            "name": "Kendry PAEZ",
+            "short_name": "Kendry PAEZ",
+            "shirt_number": 10,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "463476",
+            "name": "Denil CASTILLO",
+            "short_name": "Denil CASTILLO",
+            "shirt_number": 18,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448310",
+            "name": "Kevin RODRIGUEZ",
+            "short_name": "K. RODRIGUEZ",
+            "shirt_number": 11,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "402985",
+            "name": "Jordy CAICEDO",
+            "short_name": "CAICEDO",
+            "shirt_number": 16,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448312",
+            "name": "Nilson ANGULO",
+            "short_name": "ANGULO",
+            "shirt_number": 20,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "514326",
+            "name": "Jeremy AREVALO",
+            "short_name": "Jeremy AREVALO",
+            "shirt_number": 24,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          }
+        ]
+      }
+    },
+    {
+      "fifa_match_id": "400021464",
+      "match_number": 10,
+      "date": "2026-06-14T17:00:00Z",
+      "source": "https://api.fifa.com/api/v3/live/football/17/285023/289273/400021464?language=en",
+      "home": {
+        "team_name": "Germany",
+        "abbreviation": "GER",
+        "formation": "3-4-3",
+        "players": [
+          {
+            "fifa_player_id": "228912",
+            "name": "Manuel NEUER",
+            "short_name": "NEUER",
+            "shirt_number": 1,
+            "status": "starter",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "401378",
+            "name": "Jonathan TAH",
+            "short_name": "Jonathan TAH",
+            "shirt_number": 4,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "386413",
+            "name": "Joshua KIMMICH",
+            "short_name": "KIMMICH",
+            "shirt_number": 6,
+            "status": "starter",
+            "position_code": 1,
+            "captain": true
+          },
+          {
+            "fifa_player_id": "430667",
+            "name": "Nico SCHLOTTERBECK",
+            "short_name": "SCHLOTTERBECK",
+            "shirt_number": 15,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "511015",
+            "name": "Nathaniel BROWN",
+            "short_name": "Nathaniel BROWN",
+            "shirt_number": 18,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "484849",
+            "name": "Aleksandar PAVLOVIC",
+            "short_name": "PAVLOVIC",
+            "shirt_number": 5,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "429642",
+            "name": "Jamal MUSIALA",
+            "short_name": "MUSIALA",
+            "shirt_number": 10,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430669",
+            "name": "Florian WIRTZ",
+            "short_name": "Florian WIRTZ",
+            "shirt_number": 17,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "404353",
+            "name": "Leroy SANE",
+            "short_name": "SANÉ",
+            "shirt_number": 19,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "492363",
+            "name": "Felix NMECHA",
+            "short_name": "NMECHA",
+            "shirt_number": 23,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "411367",
+            "name": "Kai HAVERTZ",
+            "short_name": "HAVERTZ",
+            "shirt_number": 7,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "306538",
+            "name": "Oliver Baumann",
+            "short_name": "Oliver BAUMANN",
+            "shirt_number": 12,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "429639",
+            "name": "Alexander NUEBEL",
+            "short_name": "Alexander NUEBEL",
+            "shirt_number": 21,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "379955",
+            "name": "Antonio RUEDIGER",
+            "short_name": "RÜDIGER",
+            "shirt_number": 2,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430658",
+            "name": "Waldemar ANTON",
+            "short_name": "ANTON",
+            "shirt_number": 3,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430657",
+            "name": "David RAUM",
+            "short_name": "David RAUM",
+            "shirt_number": 22,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "514188",
+            "name": "Malick THIAW",
+            "short_name": "Malick THIAW",
+            "shirt_number": 24,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "379953",
+            "name": "Leon GORETZKA",
+            "short_name": "GORETZKA",
+            "shirt_number": 8,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "491218",
+            "name": "Jamie LEWELING",
+            "short_name": "Jamie LEWELING",
+            "shirt_number": 9,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "484848",
+            "name": "Pascal GROSS",
+            "short_name": "GROß",
+            "shirt_number": 13,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "429640",
+            "name": "Angelo Stiller",
+            "short_name": "Angelo STILLER",
+            "shirt_number": 16,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "395471",
+            "name": "Nadiem Amiri",
+            "short_name": "Nadiem AMIRI",
+            "shirt_number": 20,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "475195",
+            "name": "Assan OUEDRAOGO",
+            "short_name": "Assan OUEDRAOGO",
+            "shirt_number": 25,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "498416",
+            "name": "Nick WOLTEMADE",
+            "short_name": "Nick WOLTEMADE",
+            "shirt_number": 11,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "484850",
+            "name": "Maximilian BEIER",
+            "short_name": "BEIER",
+            "shirt_number": 14,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "484851",
+            "name": "Deniz UNDAV",
+            "short_name": "Deniz UNDAV",
+            "shirt_number": 26,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          }
+        ]
+      },
+      "away": {
+        "team_name": "Curaçao",
+        "abbreviation": "CUW",
+        "formation": "4-1-2-3",
+        "players": [
+          {
+            "fifa_player_id": "390650",
+            "name": "Eloy ROOM",
+            "short_name": "Eloy ROOM",
+            "shirt_number": 1,
+            "status": "starter",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "466350",
+            "name": "Sherel FLORANUS",
+            "short_name": "Sherel FLORANUS",
+            "shirt_number": 5,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "511141",
+            "name": "Armando OBISPO",
+            "short_name": "Armando OBISPO",
+            "shirt_number": 18,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "398569",
+            "name": "Riechedly Bazoer",
+            "short_name": "Bazoer",
+            "shirt_number": 23,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "506471",
+            "name": "Deveron FONVILLE",
+            "short_name": "Deveron FONVILLE",
+            "shirt_number": 24,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "466317",
+            "name": "Juninho BACUNA",
+            "short_name": "Juninho BACUNA",
+            "shirt_number": 7,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "494989",
+            "name": "Livano COMENENCIA",
+            "short_name": "Livano COMENENCIA",
+            "shirt_number": 8,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "466340",
+            "name": "Leandro BACUNA",
+            "short_name": "Leandro BACUNA",
+            "shirt_number": 10,
+            "status": "starter",
+            "position_code": 2,
+            "captain": true
+          },
+          {
+            "fifa_player_id": "485347",
+            "name": "Tahith CHONG",
+            "short_name": "Tahith CHONG",
+            "shirt_number": 21,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "407680",
+            "name": "Juergen LOCADIA",
+            "short_name": "Juergen LOCADIA",
+            "shirt_number": 9,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "424056",
+            "name": "Sontje HANSEN",
+            "short_name": "Sontje HANSEN",
+            "shirt_number": 12,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "466370",
+            "name": "Tyrick BODAK",
+            "short_name": "Tyrick BODAK",
+            "shirt_number": 25,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "466382",
+            "name": "Trevor DOORNBUSCH",
+            "short_name": "Trevor DOORNBUSCH",
+            "shirt_number": 26,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "485379",
+            "name": "Shurandy SAMBO",
+            "short_name": "Shurandy SAMBO",
+            "shirt_number": 2,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "431698",
+            "name": "Jurien GAARI",
+            "short_name": "Jurien GAARI",
+            "shirt_number": 3,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "466361",
+            "name": "Roshon VAN EIJMA",
+            "short_name": "Roshon VAN EIJMA",
+            "shirt_number": 4,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "401023",
+            "name": "Joshua BRENET",
+            "short_name": "Brenet",
+            "shirt_number": 20,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "466359",
+            "name": "Godfried ROEMERATOE",
+            "short_name": "Godfried ROEMERATOE",
+            "shirt_number": 6,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "485324",
+            "name": "Arjany MARTHA",
+            "short_name": "Arjany MARTHA",
+            "shirt_number": 15,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "466365",
+            "name": "Kevin FELIDA",
+            "short_name": "Kevin FELIDA",
+            "shirt_number": 22,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "424047",
+            "name": "Jeremy Antonisse",
+            "short_name": "Jeremy ANTONISSE",
+            "shirt_number": 11,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "506473",
+            "name": "Tyrese NOSLIN",
+            "short_name": "Tyrese NOSLIN",
+            "shirt_number": 13,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "466352",
+            "name": "Kenji GORRE",
+            "short_name": "Kenji GORRE",
+            "shirt_number": 14,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "466363",
+            "name": "Jearl MARGARITHA",
+            "short_name": "Jearl MARGARITHA",
+            "shirt_number": 16,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "466346",
+            "name": "Brandley KUWAS",
+            "short_name": "Brandley KUWAS",
+            "shirt_number": 17,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "466372",
+            "name": "Gervane KASTANEER",
+            "short_name": "Gervane KASTANEER",
+            "shirt_number": 19,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          }
+        ]
+      }
+    },
+    {
+      "fifa_match_id": "400021470",
+      "match_number": 11,
+      "date": "2026-06-14T20:00:00Z",
+      "source": "https://api.fifa.com/api/v3/live/football/17/285023/289273/400021470?language=en",
+      "home": {
+        "team_name": "Netherlands",
+        "abbreviation": "NED",
+        "formation": "4-1-2-3",
+        "players": [
+          {
+            "fifa_player_id": "424081",
+            "name": "Bart Verbruggen",
+            "short_name": "Bart VERBRUGGEN",
+            "shirt_number": 1,
+            "status": "starter",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "397786",
+            "name": "Virgil VAN DIJK",
+            "short_name": "Virgil VAN DIJK",
+            "shirt_number": 4,
+            "status": "starter",
+            "position_code": 1,
+            "captain": true
+          },
+          {
+            "fifa_player_id": "489517",
+            "name": "Jan Paul VAN HECKE",
+            "short_name": "Jan Paul VAN HECKE",
+            "shirt_number": 6,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448140",
+            "name": "Micky VAN DE VEN",
+            "short_name": "VAN DE VEN",
+            "shirt_number": 15,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "436612",
+            "name": "Denzel DUMFRIES",
+            "short_name": "DUMFRIES",
+            "shirt_number": 22,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430176",
+            "name": "Ryan GRAVENBERCH",
+            "short_name": "Ryan GRAVENBERCH",
+            "shirt_number": 8,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "483526",
+            "name": "Tijjani REIJNDERS",
+            "short_name": "Tijjani REIJNDERS",
+            "shirt_number": 14,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "422657",
+            "name": "Frenkie DE JONG",
+            "short_name": "F. DE JONG",
+            "shirt_number": 21,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448152",
+            "name": "Cody GAKPO",
+            "short_name": "GAKPO",
+            "shirt_number": 11,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "433066",
+            "name": "Donyell Malen",
+            "short_name": "Donyell MALEN",
+            "shirt_number": 18,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "489518",
+            "name": "Crysencio SUMMERVILLE",
+            "short_name": "Crysencio SUMMERVILLE",
+            "shirt_number": 24,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "506028",
+            "name": "Robin ROEFS",
+            "short_name": "Robin ROEFS",
+            "shirt_number": 13,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448151",
+            "name": "Mark FLEKKEN",
+            "short_name": "FLEKKEN",
+            "shirt_number": 23,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "483553",
+            "name": "Lutsharel GEERTRUIDA",
+            "short_name": "Lutsharel GEERTRUIDA",
+            "shirt_number": 2,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "336088",
+            "name": "Nathan AKE",
+            "short_name": "AKÉ",
+            "shirt_number": 5,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "483481",
+            "name": "Mats WIEFFER",
+            "short_name": "Mats WIEFFER",
+            "shirt_number": 12,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "483512",
+            "name": "Jorrel HATO",
+            "short_name": "Jorrel HATO",
+            "shirt_number": 25,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "402044",
+            "name": "Marten DE ROON",
+            "short_name": "Marten DE ROON",
+            "shirt_number": 3,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "478364",
+            "name": "Justin KLUIVERT",
+            "short_name": "Justin KLUIVERT",
+            "shirt_number": 7,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448157",
+            "name": "Guus TIL",
+            "short_name": "TIL",
+            "shirt_number": 16,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448149",
+            "name": "Teun KOOPMEINERS",
+            "short_name": "KOOPMEINERS",
+            "shirt_number": 20,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "484859",
+            "name": "Quinten TIMBER",
+            "short_name": "Quinten TIMBER",
+            "shirt_number": 26,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448159",
+            "name": "Wout WEGHORST",
+            "short_name": "WEGHORST",
+            "shirt_number": 9,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "336098",
+            "name": "Memphis DEPAY",
+            "short_name": "Memphis DEPAY",
+            "shirt_number": 10,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448153",
+            "name": "Noa LANG",
+            "short_name": "LANG",
+            "shirt_number": 17,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "424051",
+            "name": "Brian BROBBEY",
+            "short_name": "Brian BROBBEY",
+            "shirt_number": 19,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          }
+        ]
+      },
+      "away": {
+        "team_name": "Japan",
+        "abbreviation": "JPN",
+        "formation": "3-4-3",
+        "players": [
+          {
+            "fifa_player_id": "405530",
+            "name": "Zion Suzuki",
+            "short_name": "Z.SUZUKI",
+            "shirt_number": 1,
+            "status": "starter",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "390541",
+            "name": "Shogo TANIGUCHI",
+            "short_name": "Shogo TANIGUCHI",
+            "shirt_number": 3,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430401",
+            "name": "Tsuyoshi Watanabe",
+            "short_name": "Tsuyoshi WATANABE",
+            "shirt_number": 16,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "403274",
+            "name": "Hiroki ITO",
+            "short_name": "Hiroki ITO",
+            "shirt_number": 21,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "403304",
+            "name": "Takefusa KUBO",
+            "short_name": "KUBO",
+            "shirt_number": 8,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "391646",
+            "name": "Ritsu DOAN",
+            "short_name": "DOAN",
+            "shirt_number": 10,
+            "status": "starter",
+            "position_code": 2,
+            "captain": true
+          },
+          {
+            "fifa_player_id": "430407",
+            "name": "Daizen MAEDA",
+            "short_name": "Daizen MAEDA",
+            "shirt_number": 11,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "405522",
+            "name": "Keito Nakamura",
+            "short_name": "NAKAMURA",
+            "shirt_number": 13,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448557",
+            "name": "Daichi KAMADA",
+            "short_name": "KAMADA",
+            "shirt_number": 15,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "479294",
+            "name": "Kaishu SANO",
+            "short_name": "Kaishu SANO",
+            "shirt_number": 24,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430413",
+            "name": "Ayase UEDA",
+            "short_name": "Ayase UEDA",
+            "shirt_number": 18,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "403305",
+            "name": "Keisuke OSAKO",
+            "short_name": "Keisuke OSAKO",
+            "shirt_number": 12,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "511710",
+            "name": "Tomoki HAYAKAWA",
+            "short_name": "Tomoki HAYAKAWA",
+            "shirt_number": 23,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "405528",
+            "name": "Yukinari Sugawara",
+            "short_name": "SUGAWARA",
+            "shirt_number": 2,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "400511",
+            "name": "Kou ITAKURA",
+            "short_name": "ITAKURA",
+            "shirt_number": 4,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "291372",
+            "name": "Yuto NAGATOMO",
+            "short_name": "NAGATOMO",
+            "shirt_number": 5,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "405527",
+            "name": "Ayumu SEKO",
+            "short_name": "Ayumu SEKO",
+            "shirt_number": 20,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "403289",
+            "name": "Takehiro TOMIYASU",
+            "short_name": "TOMIYASU",
+            "shirt_number": 22,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "498455",
+            "name": "Junnosuke SUZUKI",
+            "short_name": "Junnosuke SUZUKI",
+            "shirt_number": 25,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "400514",
+            "name": "Ao TANAKA",
+            "short_name": "Ao TANAKA",
+            "shirt_number": 7,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "395321",
+            "name": "Junya ITO",
+            "short_name": "Junya ITO",
+            "shirt_number": 14,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "485503",
+            "name": "Yuito SUZUKI",
+            "short_name": "Yuito SUZUKI",
+            "shirt_number": 17,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448569",
+            "name": "Shuto MACHINO",
+            "short_name": "MACHINO",
+            "shirt_number": 6,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "464339",
+            "name": "Keisuke GOTO",
+            "short_name": "Keisuke GOTO",
+            "shirt_number": 9,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "403293",
+            "name": "Koki OGAWA",
+            "short_name": "OGAWA",
+            "shirt_number": 19,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "520218",
+            "name": "Kento SHIOGAI",
+            "short_name": "Kento SHIOGAI",
+            "shirt_number": 26,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          }
+        ]
+      }
+    },
+    {
+      "fifa_match_id": "400021474",
+      "match_number": 12,
+      "date": "2026-06-15T02:00:00Z",
+      "source": "https://api.fifa.com/api/v3/live/football/17/285023/289273/400021474?language=en",
+      "home": {
+        "team_name": "Sweden",
+        "abbreviation": "SWE",
+        "formation": "3-4-1-2",
+        "players": [
+          {
+            "fifa_player_id": "360496",
+            "name": "Kristoffer NORDFELDT",
+            "short_name": "NORDFELDT",
+            "shirt_number": 23,
+            "status": "starter",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "483304",
+            "name": "Gustaf LAGERBIELKE",
+            "short_name": "Gustaf LAGERBIELKE",
+            "shirt_number": 2,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "395283",
+            "name": "Victor LINDELOF",
+            "short_name": "LINDELÖF",
+            "shirt_number": 3,
+            "status": "starter",
+            "position_code": 1,
+            "captain": true
+          },
+          {
+            "fifa_player_id": "483312",
+            "name": "Isak HIEN",
+            "short_name": "Isak HIEN",
+            "shirt_number": 4,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "483276",
+            "name": "Gabriel GUDMUNDSSON",
+            "short_name": "Gabriel GUDMUNDSSON",
+            "shirt_number": 5,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "502945",
+            "name": "Alexander BERNHARDSSON",
+            "short_name": "Alexander BERNHARDSSON",
+            "shirt_number": 21,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "502946",
+            "name": "Benjamin NYGREN",
+            "short_name": "Benjamin NYGREN",
+            "shirt_number": 10,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "441135",
+            "name": "Jesper KARLSTROM",
+            "short_name": "Jesper KARLSTROM",
+            "shirt_number": 16,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "489688",
+            "name": "Yasin AYARI",
+            "short_name": "Yasin AYARI",
+            "shirt_number": 18,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430150",
+            "name": "Alexander Isak",
+            "short_name": "Alexander ISAK",
+            "shirt_number": 9,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "483327",
+            "name": "Viktor GYOKERES",
+            "short_name": "Viktor GYOKERES",
+            "shirt_number": 17,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "489685",
+            "name": "Jacob WIDELL ZETTERSTROM",
+            "short_name": "Jacob WIDELL ZETTERSTROM",
+            "shirt_number": 1,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "483264",
+            "name": "Viktor JOHANSSON",
+            "short_name": "Viktor JOHANSSON",
+            "shirt_number": 12,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "514639",
+            "name": "Herman JOHANSSON",
+            "short_name": "Herman JOHANSSON",
+            "shirt_number": 6,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "491255",
+            "name": "Daniel SVENSSON",
+            "short_name": "SVENSSON",
+            "shirt_number": 8,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "483319",
+            "name": "Hjalmar EKDAL",
+            "short_name": "Hjalmar EKDAL",
+            "shirt_number": 14,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "441132",
+            "name": "Carl STARFELT",
+            "short_name": "Carl STARFELT",
+            "shirt_number": 15,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "493061",
+            "name": "Eric SMITH",
+            "short_name": "Eric SMITH",
+            "shirt_number": 20,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "519958",
+            "name": "Elliot STROUD",
+            "short_name": "Elliot STROUD",
+            "shirt_number": 24,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "489689",
+            "name": "Lucas BERGVALL",
+            "short_name": "Lucas BERGVALL",
+            "shirt_number": 7,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "395286",
+            "name": "Ken SEMA",
+            "short_name": "Ken SEMA",
+            "shirt_number": 13,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "433795",
+            "name": "Mattias SVANBERG",
+            "short_name": "Mattias SVANBERG",
+            "shirt_number": 19,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "503047",
+            "name": "Besfort ZENELI",
+            "short_name": "Besfort ZENELI",
+            "shirt_number": 22,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "441137",
+            "name": "Anthony ELANGA",
+            "short_name": "Anthony ELANGA",
+            "shirt_number": 11,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "489691",
+            "name": "Gustaf NILSSON",
+            "short_name": "Gustaf NILSSON",
+            "shirt_number": 25,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "514202",
+            "name": "Taha ALI",
+            "short_name": "Taha ALI",
+            "shirt_number": 26,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          }
+        ]
+      },
+      "away": {
+        "team_name": "Tunisia",
+        "abbreviation": "TUN",
+        "formation": "5-3-2",
+        "players": [
+          {
+            "fifa_player_id": "520245",
+            "name": "Mouhib CHAMAKH",
+            "short_name": "Mouhib CHAMAKH",
+            "shirt_number": 1,
+            "status": "starter",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "433362",
+            "name": "Ali ABDI",
+            "short_name": "Ali ABDI",
+            "shirt_number": 2,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "433380",
+            "name": "Montassar TALBI",
+            "short_name": "Montassar TALBI",
+            "shirt_number": 3,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "433367",
+            "name": "Omar Rekik",
+            "short_name": "Omar REKIK",
+            "shirt_number": 4,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "419189",
+            "name": "Yan Valery",
+            "short_name": "Yan VALERY",
+            "shirt_number": 20,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "425607",
+            "name": "Mohamed Amine BEN HMIDA",
+            "short_name": "BEN HMIDA",
+            "shirt_number": 21,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "433378",
+            "name": "Hannibal MEJBRI",
+            "short_name": "Hannibal MEJBRI",
+            "shirt_number": 10,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "336459",
+            "name": "Rani Khedira",
+            "short_name": "KHEDIRA",
+            "shirt_number": 13,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "411658",
+            "name": "Ellyes SKHIRI",
+            "short_name": "SKHIRI",
+            "shirt_number": 17,
+            "status": "starter",
+            "position_code": 2,
+            "captain": true
+          },
+          {
+            "fifa_player_id": "433361",
+            "name": "Anis SLIMANE",
+            "short_name": "Anis SLIMANE",
+            "shirt_number": 25,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "482885",
+            "name": "Elias SAAD",
+            "short_name": "Elias SAAD",
+            "shirt_number": 8,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "433365",
+            "name": "Aymen DAHMEN",
+            "short_name": "Aymen DAHMEN",
+            "shirt_number": 16,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "372294",
+            "name": "Sabri BEN HESSEN",
+            "short_name": "BEN HESSEN",
+            "shirt_number": 22,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "516043",
+            "name": "Adam AROUS",
+            "short_name": "Adam AROUS",
+            "shirt_number": 5,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "411653",
+            "name": "Dylan BRONN",
+            "short_name": "BRONN",
+            "shirt_number": 6,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "441362",
+            "name": "Mortadha BEN OUANES",
+            "short_name": "Mortadha BEN OUANES",
+            "shirt_number": 12,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "506335",
+            "name": "Moutaz NEFFATI",
+            "short_name": "Moutaz NEFFATI",
+            "shirt_number": 23,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "520246",
+            "name": "Raed CHIKHAOUI",
+            "short_name": "Raed CHIKHAOUI",
+            "shirt_number": 24,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "464484",
+            "name": "Ismael GHARBI",
+            "short_name": "Ismael GHARBI",
+            "shirt_number": 11,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "512039",
+            "name": "Khalil AYARI",
+            "short_name": "Khalil AYARI",
+            "shirt_number": 14,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "479781",
+            "name": "Mohamed HADJ MAHMOUD",
+            "short_name": "Mohamed HADJ MAHMOUD",
+            "shirt_number": 15,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "504502",
+            "name": "Sebastian TOUNEKTI",
+            "short_name": "Sebastian TOUNEKTI",
+            "shirt_number": 26,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "448662",
+            "name": "Elias ACHOURI",
+            "short_name": "ACHOURI",
+            "shirt_number": 7,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "494374",
+            "name": "Hazem MASTOURI",
+            "short_name": "Hazem MASTOURI",
+            "shirt_number": 9,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "520247",
+            "name": "Rayan ELLOUMI",
+            "short_name": "Rayan ELLOUMI",
+            "shirt_number": 18,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "494375",
+            "name": "Firas CHAOUAT",
+            "short_name": "Firas CHAOUAT",
+            "shirt_number": 19,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          }
+        ]
+      }
+    },
+    {
+      "fifa_match_id": "400021482",
+      "match_number": 14,
+      "date": "2026-06-15T16:00:00Z",
+      "source": "https://api.fifa.com/api/v3/live/football/17/285023/289273/400021482?language=en",
+      "home": {
+        "team_name": "Spain",
+        "abbreviation": "ESP",
+        "formation": null,
+        "players": [
+          {
+            "fifa_player_id": "430753",
+            "name": "Unai SIMON",
+            "short_name": "Unai SIMON",
+            "shirt_number": 23,
+            "status": "starter",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "382739",
+            "name": "Marcos LLORENTE",
+            "short_name": "M. LLORENTE",
+            "shirt_number": 5,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "335999",
+            "name": "Aymeric LAPORTE",
+            "short_name": "Aymeric LAPORTE",
+            "shirt_number": 14,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "474973",
+            "name": "Pau CUBARSI",
+            "short_name": "Pau CUBARSI",
+            "shirt_number": 22,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430735",
+            "name": "Marc CUCURELLA",
+            "short_name": "CUCURELLA",
+            "shirt_number": 24,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430718",
+            "name": "Fabian RUIZ",
+            "short_name": "FABIAN",
+            "shirt_number": 8,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "447866",
+            "name": "GAVI",
+            "short_name": "GAVI",
+            "shirt_number": 9,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "411375",
+            "name": "RODRI",
+            "short_name": "RODRIGO",
+            "shirt_number": 16,
+            "status": "starter",
+            "position_code": 2,
+            "captain": true
+          },
+          {
+            "fifa_player_id": "423646",
+            "name": "PEDRI",
+            "short_name": "PEDRI",
+            "shirt_number": 20,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "405545",
+            "name": "Ferran TORRES",
+            "short_name": "FERRAN",
+            "shirt_number": 7,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430751",
+            "name": "Mikel OYARZABAL",
+            "short_name": "Mikel OYARZABAL",
+            "shirt_number": 21,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "447853",
+            "name": "David RAYA",
+            "short_name": "RAYA",
+            "shirt_number": 1,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "484691",
+            "name": "Joan GARCIA",
+            "short_name": "Joan GARCIA",
+            "shirt_number": 13,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "484728",
+            "name": "Marc PUBILL",
+            "short_name": "Marc PUBILL",
+            "shirt_number": 2,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "391297",
+            "name": "Alex GRIMALDO",
+            "short_name": "Alex GRIMALDO",
+            "shirt_number": 3,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "405562",
+            "name": "Eric GARCIA",
+            "short_name": "ERIC",
+            "shirt_number": 4,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430144",
+            "name": "Pedro PORRO",
+            "short_name": "Pedro PORRO",
+            "shirt_number": 12,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430733",
+            "name": "Mikel MERINO",
+            "short_name": "Mikel MERINO",
+            "shirt_number": 6,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "447860",
+            "name": "Alex BAENA",
+            "short_name": "ÁLEX B.",
+            "shirt_number": 15,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430754",
+            "name": "Martin ZUBIMENDI",
+            "short_name": "Martin ZUBIMENDI",
+            "shirt_number": 18,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "430750",
+            "name": "Dani OLMO",
+            "short_name": "Dani OLMO",
+            "shirt_number": 10,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "423658",
+            "name": "Yeremy PINO",
+            "short_name": "Yeremy PINO",
+            "shirt_number": 11,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "447855",
+            "name": "Nico WILLIAMS",
+            "short_name": "WILLIAMS JR.",
+            "shirt_number": 17,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "484320",
+            "name": "Lamine YAMAL",
+            "short_name": "Lamine YAMAL",
+            "shirt_number": 19,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "492859",
+            "name": "Victor MUNOZ",
+            "short_name": "VÍCTOR MUÑOZ",
+            "shirt_number": 25,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "447864",
+            "name": "Borja IGLESIAS",
+            "short_name": "B. IGLESIAS",
+            "shirt_number": 26,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          }
+        ]
+      },
+      "away": {
+        "team_name": "Cabo Verde",
+        "abbreviation": "CPV",
+        "formation": null,
+        "players": [
+          {
+            "fifa_player_id": "364752",
+            "name": "VOZINHA",
+            "short_name": "VOZINHA",
+            "shirt_number": 1,
+            "status": "starter",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "409241",
+            "name": "DINEY BORGES",
+            "short_name": "DINEY BORGES",
+            "shirt_number": 3,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "477770",
+            "name": "PICO LOPES",
+            "short_name": "PICO LOPES",
+            "shirt_number": 4,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "477832",
+            "name": "SIDNY LOPES CABRAL",
+            "short_name": "SIDNY LOPES CABRAL",
+            "shirt_number": 13,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "477847",
+            "name": "STEVEN MOREIRA",
+            "short_name": "STEVEN MOREIRA",
+            "shirt_number": 22,
+            "status": "starter",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "477852",
+            "name": "KEVIN PINA",
+            "short_name": "KEVIN PINA",
+            "shirt_number": 6,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "477856",
+            "name": "JOVANE CABRAL",
+            "short_name": "JOVANE CABRAL",
+            "shirt_number": 7,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "401894",
+            "name": "JAMIRO MONTEIRO",
+            "short_name": "JAMIRO MONTEIRO",
+            "shirt_number": 10,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "480966",
+            "name": "LAROS DUARTE",
+            "short_name": "LAROS DUARTE",
+            "shirt_number": 15,
+            "status": "starter",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "482782",
+            "name": "DAILON LIVRAMENTO",
+            "short_name": "DAILON LIVRAMENTO",
+            "shirt_number": 19,
+            "status": "starter",
+            "position_code": 3,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "355642",
+            "name": "RYAN MENDES",
+            "short_name": "Ryan Mendes Da Graça",
+            "shirt_number": 20,
+            "status": "starter",
+            "position_code": 3,
+            "captain": true
+          },
+          {
+            "fifa_player_id": "407114",
+            "name": "MARCIO ROSA",
+            "short_name": "Márcio Rosa",
+            "shirt_number": 12,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "406281",
+            "name": "CJ DOS SANTOS",
+            "short_name": "CJ DOS SANTOS",
+            "shirt_number": 23,
+            "status": "substitute",
+            "position_code": 0,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "297266",
+            "name": "STOPIRA",
+            "short_name": "STOPIRA",
+            "shirt_number": 2,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "477831",
+            "name": "LOGAN COSTA",
+            "short_name": "LOGAN COSTA",
+            "shirt_number": 5,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "482783",
+            "name": "WAGNER PINA",
+            "short_name": "WAGNER PINA",
+            "shirt_number": 24,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "482780",
+            "name": "KELVIN PIRES",
+            "short_name": "KELVIN PIRES",
+            "shirt_number": 25,
+            "status": "substitute",
+            "position_code": 1,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "477855",
+            "name": "JOAO PAULO",
+            "short_name": "JOAO PAULO",
+            "shirt_number": 8,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "373344",
+            "name": "GARRY RODRIGUES",
+            "short_name": "Rodrigues",
+            "shirt_number": 11,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "477827",
+            "name": "DEROY DUARTE",
+            "short_name": "DEROY DUARTE",
+            "shirt_number": 14,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "494313",
+            "name": "YANNICK SEMEDO",
+            "short_name": "YANNICK SEMEDO",
+            "shirt_number": 16,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "433724",
+            "name": "WILLY SEMEDO",
+            "short_name": "WILLY SEMEDO",
+            "shirt_number": 17,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "494314",
+            "name": "TELMO ARCANJO",
+            "short_name": "TELMO ARCANJO",
+            "shirt_number": 18,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "401893",
+            "name": "NUNO DA COSTA",
+            "short_name": "Da Costa",
+            "shirt_number": 21,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "477849",
+            "name": "HELIO VARELA",
+            "short_name": "HELIO VARELA",
+            "shirt_number": 26,
+            "status": "substitute",
+            "position_code": 2,
+            "captain": false
+          },
+          {
+            "fifa_player_id": "477862",
+            "name": "GILSON BENCHIMOL",
+            "short_name": "GILSON BENCHIMOL",
+            "shirt_number": 9,
+            "status": "substitute",
+            "position_code": 3,
+            "captain": false
+          }
+        ]
+      }
+    }
+  ]
+}
