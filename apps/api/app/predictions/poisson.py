@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from math import exp, factorial, sqrt
+from datetime import datetime, timezone
+from math import exp, factorial, isfinite, log, sqrt
 from typing import Iterable
 
 from app.models import Match
@@ -12,7 +13,7 @@ from app.predictions.probabilities import WdlProbabilities, normalize_probabilit
 class TeamGoalStats:
     goals_for: float = 0.0
     goals_against: float = 0.0
-    matches: int = 0
+    matches: float = 0.0
 
 
 @dataclass
@@ -21,32 +22,44 @@ class PoissonScoreModel:
     default_goal_rate: float = 1.25
     prior_matches: float = 4.0
     home_goal_multiplier: float = 1.08
+    time_decay_half_life_days: float | None = 365.0
+    rho: float = 0.0
+    min_rho: float = -0.30
+    max_rho: float = 0.30
     team_stats: dict[str, TeamGoalStats] = field(default_factory=dict)
     global_goal_rate: float = 1.25
 
-    def fit(self, matches: Iterable[Match]) -> None:
-        total_goals = 0
-        total_team_matches = 0
+    def fit(self, matches: Iterable[Match], *, as_of: datetime | None = None) -> None:
+        completed_matches = [
+            match
+            for match in matches
+            if match.home_score_ft is not None and match.away_score_ft is not None
+        ]
+        if as_of is None and completed_matches:
+            as_of = max(self.ensure_utc(match.kickoff_at) for match in completed_matches)
+        as_of = self.ensure_utc(as_of or datetime.now(timezone.utc))
+        total_goals = 0.0
+        total_team_matches = 0.0
         stats: dict[str, TeamGoalStats] = {}
 
-        for match in matches:
-            if match.home_score_ft is None or match.away_score_ft is None:
-                continue
+        for match in completed_matches:
+            weight = self.match_weight(match, as_of=as_of)
             home_stats = stats.setdefault(match.home_team_id, TeamGoalStats())
             away_stats = stats.setdefault(match.away_team_id, TeamGoalStats())
-            home_stats.goals_for += match.home_score_ft
-            home_stats.goals_against += match.away_score_ft
-            home_stats.matches += 1
-            away_stats.goals_for += match.away_score_ft
-            away_stats.goals_against += match.home_score_ft
-            away_stats.matches += 1
-            total_goals += match.home_score_ft + match.away_score_ft
-            total_team_matches += 2
+            home_stats.goals_for += match.home_score_ft * weight
+            home_stats.goals_against += match.away_score_ft * weight
+            home_stats.matches += weight
+            away_stats.goals_for += match.away_score_ft * weight
+            away_stats.goals_against += match.home_score_ft * weight
+            away_stats.matches += weight
+            total_goals += (match.home_score_ft + match.away_score_ft) * weight
+            total_team_matches += 2.0 * weight
 
         self.team_stats = stats
         self.global_goal_rate = (
             total_goals / total_team_matches if total_team_matches else self.default_goal_rate
         )
+        self.rho = self.estimate_rho(completed_matches, as_of=as_of)
 
     def predict(
         self,
@@ -69,10 +82,16 @@ class PoissonScoreModel:
 
         lambda_home = self.clamp_lambda(lambda_home)
         lambda_away = self.clamp_lambda(lambda_away)
+        matrix = self.score_matrix_from_lambdas(lambda_home, lambda_away)
         return self.probabilities_from_lambdas(lambda_home, lambda_away), {
             "lambda_home": lambda_home,
             "lambda_away": lambda_away,
             "global_goal_rate": self.global_goal_rate,
+            "rho": self.rho,
+            "time_decay_half_life_days": self.time_decay_half_life_days,
+            "max_goals": self.max_goals,
+            "score_matrix": matrix,
+            "top_scorelines": self.top_scorelines(matrix),
         }
 
     def lambda_for(self, *, attacking_team_id: str, defending_team_id: str) -> float:
@@ -97,15 +116,13 @@ class PoissonScoreModel:
     def probabilities_from_lambdas(self, lambda_home: float, lambda_away: float) -> WdlProbabilities:
         lambda_home = self.clamp_lambda(lambda_home)
         lambda_away = self.clamp_lambda(lambda_away)
-        home_pmf = self.poisson_pmf(lambda_home)
-        away_pmf = self.poisson_pmf(lambda_away)
+        matrix = self.score_matrix_from_lambdas(lambda_home, lambda_away)
         p_home = 0.0
         p_draw = 0.0
         p_away = 0.0
 
-        for home_goals, home_probability in enumerate(home_pmf):
-            for away_goals, away_probability in enumerate(away_pmf):
-                score_probability = home_probability * away_probability
+        for home_goals, row in enumerate(matrix):
+            for away_goals, score_probability in enumerate(row):
                 if home_goals > away_goals:
                     p_home += score_probability
                 elif home_goals == away_goals:
@@ -115,11 +132,138 @@ class PoissonScoreModel:
 
         return normalize_probability_triplet(p_home, p_draw, p_away)
 
+    def score_matrix_from_lambdas(self, lambda_home: float, lambda_away: float) -> list[list[float]]:
+        lambda_home = self.clamp_lambda(lambda_home)
+        lambda_away = self.clamp_lambda(lambda_away)
+        home_pmf = self.poisson_pmf(lambda_home)
+        away_pmf = self.poisson_pmf(lambda_away)
+        matrix = [
+            [
+                home_probability
+                * away_probability
+                * self.dixon_coles_adjustment(
+                    home_goals,
+                    away_goals,
+                    lambda_home=lambda_home,
+                    lambda_away=lambda_away,
+                )
+                for away_goals, away_probability in enumerate(away_pmf)
+            ]
+            for home_goals, home_probability in enumerate(home_pmf)
+        ]
+        total = sum(sum(row) for row in matrix)
+        if total <= 0:
+            return [
+                [home_probability * away_probability for away_probability in away_pmf]
+                for home_probability in home_pmf
+            ]
+        return [[value / total for value in row] for row in matrix]
+
+    def estimate_rho(self, matches: list[Match], *, as_of: datetime) -> float:
+        if not matches:
+            return 0.0
+        candidates = [round(self.min_rho + index * 0.01, 2) for index in range(int((self.max_rho - self.min_rho) / 0.01) + 1)]
+        scored: list[tuple[float, float]] = []
+        for rho in candidates:
+            likelihood = 0.0
+            for match in matches:
+                if match.home_score_ft is None or match.away_score_ft is None:
+                    continue
+                lambda_home = self.lambda_for(
+                    attacking_team_id=match.home_team_id,
+                    defending_team_id=match.away_team_id,
+                )
+                lambda_away = self.lambda_for(
+                    attacking_team_id=match.away_team_id,
+                    defending_team_id=match.home_team_id,
+                )
+                if not match.is_neutral_site:
+                    lambda_home *= self.home_goal_multiplier
+                    lambda_away /= sqrt(self.home_goal_multiplier)
+                lambda_home = self.clamp_lambda(lambda_home)
+                lambda_away = self.clamp_lambda(lambda_away)
+                adjustment = self.dixon_coles_adjustment(
+                    match.home_score_ft,
+                    match.away_score_ft,
+                    lambda_home=lambda_home,
+                    lambda_away=lambda_away,
+                    rho=rho,
+                )
+                if adjustment <= 0:
+                    likelihood = float("-inf")
+                    break
+                probability = (
+                    self.poisson_probability(match.home_score_ft, lambda_home)
+                    * self.poisson_probability(match.away_score_ft, lambda_away)
+                    * adjustment
+                )
+                likelihood += self.match_weight(match, as_of=as_of) * log(max(1e-12, probability))
+            scored.append((likelihood, rho))
+        best_likelihood, best_rho = max(scored, key=lambda item: (item[0], -abs(item[1])))
+        return best_rho if isfinite(best_likelihood) else 0.0
+
+    def dixon_coles_adjustment(
+        self,
+        home_goals: int,
+        away_goals: int,
+        *,
+        lambda_home: float,
+        lambda_away: float,
+        rho: float | None = None,
+    ) -> float:
+        rho = self.rho if rho is None else rho
+        if home_goals == 0 and away_goals == 0:
+            return max(1e-6, 1.0 - lambda_home * lambda_away * rho)
+        if home_goals == 0 and away_goals == 1:
+            return max(1e-6, 1.0 + lambda_home * rho)
+        if home_goals == 1 and away_goals == 0:
+            return max(1e-6, 1.0 + lambda_away * rho)
+        if home_goals == 1 and away_goals == 1:
+            return max(1e-6, 1.0 - rho)
+        return 1.0
+
+    def top_scorelines(
+        self,
+        matrix: list[list[float]],
+        *,
+        limit: int = 5,
+    ) -> list[dict[str, float | int | str]]:
+        rows: list[dict[str, float | int | str]] = []
+        for home_goals, row in enumerate(matrix):
+            for away_goals, probability in enumerate(row):
+                rows.append(
+                    {
+                        "home_goals": home_goals,
+                        "away_goals": away_goals,
+                        "scoreline": f"{home_goals}-{away_goals}",
+                        "probability": probability,
+                    }
+                )
+        rows.sort(key=lambda item: (-float(item["probability"]), str(item["scoreline"])))
+        return rows[:limit]
+
     def poisson_pmf(self, goal_rate: float) -> list[float]:
         return [
-            exp(-goal_rate) * goal_rate**goals / factorial(goals)
+            self.poisson_probability(goals, goal_rate)
             for goals in range(self.max_goals + 1)
         ]
+
+    @staticmethod
+    def poisson_probability(goals: int, goal_rate: float) -> float:
+        return exp(-goal_rate) * goal_rate**goals / factorial(goals)
+
+    def match_weight(self, match: Match, *, as_of: datetime) -> float:
+        half_life = self.time_decay_half_life_days
+        if half_life is None or half_life <= 0:
+            return 1.0
+        age_days = max(0.0, (self.ensure_utc(as_of) - self.ensure_utc(match.kickoff_at)).total_seconds() / 86400.0)
+        return exp(-log(2.0) * age_days / half_life)
+
+    @staticmethod
+    def ensure_utc(value: datetime) -> datetime:
+        if value.tzinfo is None:
+            return value.replace(tzinfo=timezone.utc)
+        return value.astimezone(timezone.utc)
 
     @staticmethod
     def clamp_lambda(value: float) -> float:

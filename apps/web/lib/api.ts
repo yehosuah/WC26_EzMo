@@ -401,6 +401,64 @@ export type ModelCommandCenterResponse = {
   warnings: ModelWarning[];
 };
 
+export type ModelArtifactRow = {
+  artifact_id: string;
+  model_key: string;
+  model_version: string;
+  artifact_type: string;
+  status: string;
+  checksum: string | null;
+  feature_version: string | null;
+  package_version: string | null;
+  class_order: string[];
+  required_columns: string[];
+  created_at: string;
+  promoted_at: string | null;
+  superseded_at: string | null;
+  metadata: Record<string, unknown>;
+};
+
+export type ModelArtifactsResponse = {
+  generated_at: string;
+  artifacts: ModelArtifactRow[];
+};
+
+export type ModelFeatureImportanceRow = {
+  feature_name: string;
+  feature_group: string;
+  weight: number;
+  included_in_active_model: boolean;
+  source: string;
+  artifact_version: string | null;
+  model_key: string | null;
+  feature_version: string | null;
+  importance_type: string | null;
+  rank: number | null;
+  raw_value: number | null;
+  normalized_importance: number | null;
+  validation_lift?: Record<string, unknown> | null;
+};
+
+export type ModelFeatureImportanceResponse = {
+  generated_at: string;
+  features: ModelFeatureImportanceRow[];
+  warnings: ModelWarning[];
+};
+
+export type ModelDriftMetric = {
+  metric_name: string;
+  latest_value: number | null;
+  previous_value: number | null;
+  delta: number | null;
+  sample_count: number;
+};
+
+export type ModelDriftResponse = {
+  generated_at: string;
+  metrics: ModelDriftMetric[];
+  warnings: ModelWarning[];
+};
+
 export type TournamentSummaryRow = {
   competition: {
     id: string;
@@ -597,6 +655,34 @@ export type TournamentDataQualityResponse = {
   lineup_snapshot_coverage: number;
   feature_snapshot_coverage: number;
   data_completeness: number;
+  warnings: DataQualityWarning[];
+};
+
+export type TournamentTeamPathRow = {
+  team: {
+    id: string;
+    slug: string;
+    name: string;
+  };
+  expected_points: number;
+  expected_goal_difference: number;
+  group_rank: number;
+  advance_group: number;
+  finish_rank_distribution: Record<string, number>;
+  stage_advancement: Record<string, number>;
+  knockout_path: Record<string, number>;
+};
+
+export type TournamentSimulationResponse = {
+  generated_at: string;
+  competition: {
+    id: string;
+    slug: string;
+    name: string;
+  };
+  simulations: number;
+  assumptions: Record<string, unknown>;
+  team_paths: TournamentTeamPathRow[];
   warnings: DataQualityWarning[];
 };
 
@@ -955,6 +1041,18 @@ export async function fetchModelSummary(): Promise<ModelCommandCenterResponse> {
   return apiGet<ModelCommandCenterResponse>("/api/model/summary");
 }
 
+export async function fetchModelArtifacts(): Promise<ModelArtifactsResponse> {
+  return apiGet<ModelArtifactsResponse>("/api/model/artifacts");
+}
+
+export async function fetchModelFeatureImportance(): Promise<ModelFeatureImportanceResponse> {
+  return apiGet<ModelFeatureImportanceResponse>("/api/model/feature-importance");
+}
+
+export async function fetchModelDrift(): Promise<ModelDriftResponse> {
+  return apiGet<ModelDriftResponse>("/api/model/drift");
+}
+
 export async function fetchModelRunDetail(runId: string): Promise<ModelRunDetailResponse> {
   return apiGet<ModelRunDetailResponse>(`/api/model/runs/${runId}`);
 }
@@ -1055,5 +1153,14 @@ export async function fetchTournamentDataQuality(
 ): Promise<TournamentDataQualityResponse> {
   return apiGet<TournamentDataQualityResponse>(
     `/api/tournaments/${competitionId}/data-quality`
+  );
+}
+
+export async function fetchTournamentSimulation(
+  competitionId: string,
+  simulations = 1000
+): Promise<TournamentSimulationResponse> {
+  return apiGet<TournamentSimulationResponse>(
+    `/api/tournaments/${competitionId}/simulation?simulations=${simulations}`
   );
 }

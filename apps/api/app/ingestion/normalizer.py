@@ -11,6 +11,7 @@ from app.domain.targets import build_target_wdl
 from app.features.lineups import position_group_for
 from app.models import (
     Competition,
+    ExternalConsensusSnapshot,
     Lineup,
     LineupPlayer,
     Match,
@@ -20,8 +21,10 @@ from app.models import (
     PlayerValue,
     Season,
     SourceEntityMapping,
+    StandingSnapshot,
     Team,
     TeamMembership,
+    TeamMatchStat,
     TeamRating,
 )
 
@@ -153,6 +156,7 @@ def upsert_season(db: Session, payload: dict[str, object]) -> Season:
 def upsert_team(db: Session, payload: dict[str, object]) -> Team:
     source_key = source_key_for_team(payload)
     canonical_name = str(payload["canonical_name"])
+    slug = slugify(canonical_name)
     team_type = str(payload["team_type"])
     country_code = payload.get("country_code") and str(payload["country_code"])
     team_id = str(
@@ -161,13 +165,29 @@ def upsert_team(db: Session, payload: dict[str, object]) -> Team:
     )
 
     pending_teams = db.info.setdefault("pending_teams_by_id", {})
-    team = db.get(Team, team_id) or pending_teams.get(team_id)
+    pending_teams_by_natural_key = db.info.setdefault("pending_teams_by_natural_key", {})
+    natural_key = (slug, country_code, team_type)
+    team = (
+        db.get(Team, team_id)
+        or pending_teams.get(team_id)
+        or pending_teams_by_natural_key.get(natural_key)
+    )
+    if team is None:
+        team = db.scalars(
+            select(Team).where(
+                Team.slug == slug,
+                Team.country_code == country_code,
+                Team.team_type == team_type,
+            )
+        ).one_or_none()
     if team is None:
         team = Team(id=team_id)
         pending_teams[team_id] = team
         db.add(team)
 
-    team.slug = slugify(canonical_name)
+    pending_teams[team.id] = team
+    pending_teams_by_natural_key[natural_key] = team
+    team.slug = slug
     team.canonical_name = canonical_name
     team.country_code = country_code
     team.team_type = team_type
@@ -186,6 +206,7 @@ def upsert_team(db: Session, payload: dict[str, object]) -> Team:
 def upsert_player(db: Session, payload: dict[str, object]) -> Player:
     source_key = source_key_for_player(payload)
     canonical_name = str(payload["canonical_name"])
+    slug = slugify(canonical_name)
     country_code = payload.get("country_code") and str(payload["country_code"])
     primary_position = payload.get("primary_position") and str(payload["primary_position"])
     player_id = str(
@@ -194,13 +215,28 @@ def upsert_player(db: Session, payload: dict[str, object]) -> Player:
     )
 
     pending_players = db.info.setdefault("pending_players_by_id", {})
-    player = db.get(Player, player_id) or pending_players.get(player_id)
+    pending_players_by_natural_key = db.info.setdefault("pending_players_by_natural_key", {})
+    natural_key = (slug, country_code)
+    player = (
+        db.get(Player, player_id)
+        or pending_players.get(player_id)
+        or pending_players_by_natural_key.get(natural_key)
+    )
+    if player is None:
+        player = db.scalars(
+            select(Player).where(
+                Player.slug == slug,
+                Player.country_code == country_code,
+            )
+        ).one_or_none()
     if player is None:
         player = Player(id=player_id)
         pending_players[player_id] = player
         db.add(player)
 
-    player.slug = slugify(canonical_name)
+    pending_players[player.id] = player
+    pending_players_by_natural_key[natural_key] = player
+    player.slug = slug
     player.canonical_name = canonical_name
     player.birth_date = parse_date(payload.get("birth_date") and str(payload["birth_date"]))
     player.primary_position = primary_position
@@ -475,7 +511,20 @@ def upsert_player_match_stat(db: Session, payload: dict[str, object]) -> PlayerM
     )
     stat = db.get(PlayerMatchStat, stat_id)
     if stat is None:
-        stat = PlayerMatchStat(id=stat_id, match_id=match_id, team_id=team_id, player_id=player_id)
+        stat = db.scalars(
+            select(PlayerMatchStat).where(
+                PlayerMatchStat.match_id == match_id,
+                PlayerMatchStat.team_id == team_id,
+                PlayerMatchStat.player_id == player_id,
+            )
+        ).one_or_none()
+    if stat is None:
+        stat = PlayerMatchStat(
+            id=stat_id,
+            match_id=match_id,
+            team_id=team_id,
+            player_id=player_id,
+        )
         db.add(stat)
 
     stat.as_of_date = parse_datetime(payload["as_of_date"])
@@ -484,6 +533,43 @@ def upsert_player_match_stat(db: Session, payload: dict[str, object]) -> PlayerM
     stat.is_starter = bool(payload.get("is_starter", False))
     stat.minutes = int(payload.get("minutes") or 0)
     stat.source = str(payload.get("source") or "unknown")
+    stat.metadata_json = dict(payload.get("metadata_json") or {})
+    return stat
+
+
+def upsert_team_match_stat(db: Session, payload: dict[str, object]) -> TeamMatchStat:
+    resolution_payload = _mapping_resolution_payload(payload)
+    match_id = resolve_match_id(db, resolution_payload)
+    team_id = resolve_team_id(db, resolution_payload)
+    source = str(payload.get("source") or "unknown")
+    as_of_date = parse_datetime(payload["as_of_date"])
+    stat_id = str(
+        payload.get("id")
+        or stable_entity_id(
+            "team_stat",
+            match_id,
+            team_id,
+            source,
+            readable=match_id,
+        )
+    )
+    stat = db.get(TeamMatchStat, stat_id)
+    if stat is None:
+        stat = TeamMatchStat(id=stat_id, match_id=match_id, team_id=team_id)
+        db.add(stat)
+
+    stat.as_of_date = as_of_date
+    stat.shots = _optional_float(payload.get("shots"))
+    stat.shots_on_target = _optional_float(payload.get("shots_on_target"))
+    stat.xg = _optional_float(payload.get("xg"))
+    stat.possession = _optional_float(payload.get("possession"))
+    stat.crosses = _optional_float(payload.get("crosses"))
+    stat.long_balls = _optional_float(payload.get("long_balls"))
+    stat.set_piece_xg = _optional_float(payload.get("set_piece_xg"))
+    stat.pressing_proxy = _optional_float(payload.get("pressing_proxy"))
+    stat.fouls = _optional_float(payload.get("fouls"))
+    stat.source = source
+    stat.metadata_json = dict(payload.get("metadata_json") or {})
     return stat
 
 
@@ -523,6 +609,13 @@ def upsert_lineup_player(db: Session, payload: dict[str, object]) -> LineupPlaye
     )
     lineup_player = db.get(LineupPlayer, lineup_player_id)
     if lineup_player is None:
+        lineup_player = db.scalars(
+            select(LineupPlayer).where(
+                LineupPlayer.lineup_id == lineup_id,
+                LineupPlayer.player_id == player_id,
+            )
+        ).first()
+    if lineup_player is None:
         lineup_player = LineupPlayer(
             id=lineup_player_id,
             lineup_id=lineup_id,
@@ -539,3 +632,92 @@ def upsert_lineup_player(db: Session, payload: dict[str, object]) -> LineupPlaye
     lineup_player.sort_order = int(payload.get("sort_order") or 0)
     lineup_player.minutes = payload.get("minutes")  # type: ignore[assignment]
     return lineup_player
+
+
+def upsert_standing_snapshot(db: Session, payload: dict[str, object]) -> StandingSnapshot:
+    team_id = resolve_team_id(db, _mapping_resolution_payload(payload))
+    competition_id = str(payload["competition_id"])
+    as_of_date = parse_datetime(payload["as_of_date"])
+    source = str(payload.get("source") or "unknown")
+    snapshot_id = str(
+        payload.get("id")
+        or stable_entity_id(
+            "standing",
+            competition_id,
+            payload.get("season_id"),
+            team_id,
+            as_of_date.isoformat(),
+            source,
+            readable=team_id,
+        )
+    )
+    snapshot = db.get(StandingSnapshot, snapshot_id)
+    if snapshot is None:
+        snapshot = StandingSnapshot(
+            id=snapshot_id,
+            competition_id=competition_id,
+            team_id=team_id,
+        )
+        db.add(snapshot)
+
+    snapshot.season_id = payload.get("season_id") and str(payload["season_id"])
+    snapshot.as_of_date = as_of_date
+    snapshot.stage = payload.get("stage") and str(payload["stage"])
+    snapshot.round = payload.get("round") and str(payload["round"])
+    snapshot.played = int(payload.get("played") or 0)
+    snapshot.won = int(payload.get("won") or 0)
+    snapshot.drawn = int(payload.get("drawn") or 0)
+    snapshot.lost = int(payload.get("lost") or 0)
+    snapshot.goals_for = int(payload.get("goals_for") or 0)
+    snapshot.goals_against = int(payload.get("goals_against") or 0)
+    snapshot.points = int(payload.get("points") or 0)
+    snapshot.source = source
+    snapshot.metadata_json = dict(payload.get("metadata_json") or {})
+    return snapshot
+
+
+def upsert_external_consensus_snapshot(
+    db: Session,
+    payload: dict[str, object],
+) -> ExternalConsensusSnapshot:
+    match_id = resolve_match_id(db, payload)
+    as_of_date = parse_datetime(payload["as_of_date"])
+    source = str(payload.get("source") or "unknown")
+    snapshot_id = str(
+        payload.get("id")
+        or stable_entity_id(
+            "consensus",
+            match_id,
+            source,
+            as_of_date.isoformat(),
+            readable=match_id,
+        )
+    )
+    snapshot = db.get(ExternalConsensusSnapshot, snapshot_id)
+    if snapshot is None:
+        snapshot = ExternalConsensusSnapshot(id=snapshot_id, match_id=match_id)
+        db.add(snapshot)
+
+    snapshot.as_of_date = as_of_date
+    snapshot.source = source
+    snapshot.p_home = float(payload["p_home"])
+    snapshot.p_draw = float(payload["p_draw"])
+    snapshot.p_away = float(payload["p_away"])
+    snapshot.consensus_entropy = _optional_float(payload.get("consensus_entropy"))
+    snapshot.metadata_json = dict(payload.get("metadata_json") or {})
+    return snapshot
+
+
+def _optional_float(value: object) -> float | None:
+    if value is None:
+        return None
+    return float(value)
+
+
+def _mapping_resolution_payload(payload: dict[str, object]) -> dict[str, object]:
+    mapping_source = payload.get("mapping_source")
+    if not mapping_source:
+        return payload
+    resolution_payload = dict(payload)
+    resolution_payload["source"] = str(mapping_source)
+    return resolution_payload

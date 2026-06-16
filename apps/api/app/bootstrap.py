@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.ingestion.worldcup import seed_worldcup_2026
@@ -105,19 +105,28 @@ def _latest_lineup_snapshots(
 ) -> dict[str, LineupFeatureSnapshot]:
     if not match_ids:
         return {}
+    latest_ids = (
+        select(
+            LineupFeatureSnapshot.id.label("id"),
+            func.row_number()
+            .over(
+                partition_by=LineupFeatureSnapshot.match_id,
+                order_by=(
+                    LineupFeatureSnapshot.prediction_time_utc.desc(),
+                    LineupFeatureSnapshot.id.desc(),
+                ),
+            )
+            .label("row_number"),
+        )
+        .where(LineupFeatureSnapshot.match_id.in_(match_ids))
+        .subquery()
+    )
     rows = db.scalars(
         select(LineupFeatureSnapshot)
-        .where(LineupFeatureSnapshot.match_id.in_(match_ids))
-        .order_by(
-            LineupFeatureSnapshot.match_id.asc(),
-            LineupFeatureSnapshot.prediction_time_utc.desc(),
-            LineupFeatureSnapshot.id.desc(),
-        )
+        .join(latest_ids, LineupFeatureSnapshot.id == latest_ids.c.id)
+        .where(latest_ids.c.row_number == 1)
     ).all()
-    latest: dict[str, LineupFeatureSnapshot] = {}
-    for row in rows:
-        latest.setdefault(row.match_id, row)
-    return latest
+    return {row.match_id: row for row in rows}
 
 
 def _latest_match_feature_snapshots(
@@ -126,19 +135,28 @@ def _latest_match_feature_snapshots(
 ) -> dict[str, MatchFeatureSnapshot]:
     if not match_ids:
         return {}
+    latest_ids = (
+        select(
+            MatchFeatureSnapshot.id.label("id"),
+            func.row_number()
+            .over(
+                partition_by=MatchFeatureSnapshot.match_id,
+                order_by=(
+                    MatchFeatureSnapshot.prediction_time_utc.desc(),
+                    MatchFeatureSnapshot.id.desc(),
+                ),
+            )
+            .label("row_number"),
+        )
+        .where(MatchFeatureSnapshot.match_id.in_(match_ids))
+        .subquery()
+    )
     rows = db.scalars(
         select(MatchFeatureSnapshot)
-        .where(MatchFeatureSnapshot.match_id.in_(match_ids))
-        .order_by(
-            MatchFeatureSnapshot.match_id.asc(),
-            MatchFeatureSnapshot.prediction_time_utc.desc(),
-            MatchFeatureSnapshot.id.desc(),
-        )
+        .join(latest_ids, MatchFeatureSnapshot.id == latest_ids.c.id)
+        .where(latest_ids.c.row_number == 1)
     ).all()
-    latest: dict[str, MatchFeatureSnapshot] = {}
-    for row in rows:
-        latest.setdefault(row.match_id, row)
-    return latest
+    return {row.match_id: row for row in rows}
 
 
 def _has_chemistry_values(snapshot: MatchFeatureSnapshot) -> bool:

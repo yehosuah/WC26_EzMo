@@ -8,10 +8,9 @@ const NAV_ITEMS = [
   { href: "/", label: "Overview" },
   { href: "/matches", label: "Matches" },
   { href: "/teams", label: "Teams" },
-  { href: "/model", label: "Model" },
   { href: "/tournaments", label: "Tournaments" },
   { href: "/players", label: "Players" },
-  { href: "/reports", label: "Reports" },
+  { href: "/model", label: "Model" },
   { href: "/jobs", label: "Jobs" },
   { href: "/data-health", label: "Data Health" }
 ];
@@ -56,8 +55,7 @@ export function AppShell({ children }: { children: ReactNode }): ReactElement {
             <input id="global-search" name="team" placeholder="Team or matchup" type="search" />
           </form>
           <div className="topbar-status">
-            <Link href="/data-health">API: Docker</Link>
-            <span>Model ops</span>
+            <span>WC26 only</span>
           </div>
         </header>
         <div className="app-content">{children}</div>

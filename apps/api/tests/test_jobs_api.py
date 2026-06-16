@@ -69,9 +69,13 @@ def test_jobs_endpoint_returns_recent_task_history_and_local_rerun_actions(
     assert payload["recent_jobs"][0]["result"]["matches_predicted"] == 104
     assert payload["recent_jobs"][1]["error_message"] == "source timeout"
     actions = {action["action_key"]: action for action in payload["rerun_actions"]}
+    assert actions["refresh-worldcup-results"]["task_name"] == "wc26.refresh_worldcup_results"
+    assert actions["refresh-all-sources"]["task_name"] == "wc26.refresh_all_sources"
     assert actions["sync-results"]["enabled"] is True
     assert actions["run-predictions"]["task_name"] == "wc26.run_predictions"
     assert actions["recalibrate"]["local_only"] is True
+    assert actions["evaluate-feature-blender"]["task_name"] == "wc26.evaluate_feature_blender"
+    assert actions["train-evaluate-promote-model"]["task_name"] == "wc26.train_evaluate_promote_model"
 
 
 def test_jobs_rerun_endpoint_dispatches_only_whitelisted_local_actions(

@@ -7,7 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.domain.ids import stable_entity_id
-from app.models import CalibrationRun, MatchPrediction
+from app.models import CalibrationRun, Match, MatchPrediction
 from wc26.evaluation.metrics import CalibrationRecord, ProbabilityTriplet
 from wc26.models.calibrator import RollingCalibrator
 
@@ -29,8 +29,9 @@ def fit_rolling_calibrator(
     window_size: int = 3000,
 ) -> RecalibrationResult:
     as_of = _ensure_utc(as_of or datetime.now(timezone.utc))
-    predictions = db.scalars(
+    scored_predictions = db.scalars(
         select(MatchPrediction)
+        .join(Match, MatchPrediction.match_id == Match.id)
         .where(
             MatchPrediction.status == "scored",
             MatchPrediction.result_wdl.is_not(None),
@@ -38,6 +39,21 @@ def fit_rolling_calibrator(
         )
         .order_by(MatchPrediction.predicted_at.asc(), MatchPrediction.id.asc())
     ).all()
+    latest_by_match_id: dict[str, MatchPrediction] = {}
+    excluded_post_kickoff_rows = 0
+    for prediction in scored_predictions:
+        if _ensure_utc(prediction.predicted_at) >= _ensure_utc(prediction.match.kickoff_at):
+            excluded_post_kickoff_rows += 1
+            continue
+        latest_by_match_id[prediction.match_id] = prediction
+
+    predictions = sorted(
+        latest_by_match_id.values(),
+        key=lambda prediction: (
+            _ensure_utc(prediction.predicted_at),
+            prediction.id,
+        ),
+    )
     records = [
         CalibrationRecord(
             ProbabilityTriplet(prediction.p_home, prediction.p_draw, prediction.p_away),
@@ -74,6 +90,11 @@ def fit_rolling_calibrator(
             "biases": list(calibrator.biases),
             "min_samples": min_samples,
             "window_size": window_size,
+            "selection_policy": "latest_pre_kickoff_per_match",
+            "scored_rows_seen": len(scored_predictions),
+            "unique_matches_selected": len(predictions),
+            "excluded_post_kickoff_rows": excluded_post_kickoff_rows,
+            "probability_basis": "stored_final",
         },
     )
     db.merge(calibration_run)

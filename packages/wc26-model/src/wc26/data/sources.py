@@ -146,7 +146,9 @@ def download_url(url: str, destination: Path, *, force: bool = False) -> bool:
     except urllib.error.URLError:
         return False
     destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_bytes(payload)
+    temporary = destination.with_suffix(f"{destination.suffix}.tmp")
+    temporary.write_bytes(payload)
+    temporary.replace(destination)
     return True
 
 
@@ -158,4 +160,3 @@ def fetch_bytes(url: str) -> bytes:
     request = urllib.request.Request(url, headers={"User-Agent": "wc26-stage7-ingest/0.1"})
     with urllib.request.urlopen(request, timeout=30) as response:
         return response.read()
-

@@ -165,6 +165,142 @@ const summaryPayload = {
   ]
 };
 
+const artifactsPayload = {
+  generated_at: "2026-06-23T12:06:00Z",
+  artifacts: [
+    {
+      artifact_id: "artifact_blender_promoted",
+      model_key: "blender_v2",
+      model_version: "blender_v2_20260623_120000",
+      artifact_type: "blender_v2_model",
+      status: "promoted",
+      checksum: "sha256:abc",
+      feature_version: "training_dataset_v1",
+      package_version: "wc26-api-0.1.0",
+      class_order: ["H", "D", "A"],
+      required_columns: ["elo_rating_diff"],
+      created_at: "2026-06-23T12:00:00Z",
+      promoted_at: "2026-06-23T12:02:00Z",
+      superseded_at: null,
+      metadata: { lightgbm_weight: 0.65 }
+    },
+    {
+      artifact_id: "artifact_poisson_promoted",
+      model_key: "poisson_dixon_coles",
+      model_version: "blender_v2_20260623_120000",
+      artifact_type: "poisson_dixon_coles_model",
+      status: "promoted",
+      checksum: "sha256:def",
+      feature_version: "training_dataset_v1",
+      package_version: "wc26-api-0.1.0",
+      class_order: ["H", "D", "A"],
+      required_columns: [],
+      created_at: "2026-06-23T12:00:00Z",
+      promoted_at: "2026-06-23T12:02:00Z",
+      superseded_at: null,
+      metadata: { rho: -0.08 }
+    }
+  ]
+};
+
+const featureImportancePayload = {
+  generated_at: "2026-06-23T12:06:00Z",
+  features: [
+    {
+      feature_name: "lightgbm_multiclass",
+      feature_group: "model_blend",
+      weight: 0.65,
+      included_in_active_model: true,
+      source: "blender_v2_weight",
+      artifact_version: "blender_v2_20260623_120000",
+      model_key: "blender_v2",
+      feature_version: "training_dataset_v1",
+      importance_type: "blend_weight",
+      rank: 1,
+      raw_value: 0.65,
+      normalized_importance: 0.65,
+      validation_lift: {
+        status: "measured",
+        log_loss_lift: 0.024,
+        baseline_log_loss: 0.744,
+        candidate_log_loss: 0.72,
+        sample_count: 8217
+      }
+    },
+    {
+      feature_name: "elo_rating_diff",
+      feature_group: "rating",
+      weight: 0.21,
+      included_in_active_model: true,
+      source: "lightgbm_gain",
+      artifact_version: "blender_v2_20260623_120000",
+      model_key: "lightgbm_multiclass",
+      feature_version: "training_dataset_v1",
+      importance_type: "gain",
+      rank: 3,
+      raw_value: 42,
+      normalized_importance: 0.21,
+      validation_lift: {
+        status: "measured",
+        log_loss_lift: 0.018,
+        baseline_log_loss: 0.744,
+        candidate_log_loss: 0.726,
+        sample_count: 8217
+      }
+    }
+  ],
+  warnings: []
+};
+
+const driftPayload = {
+  generated_at: "2026-06-23T12:06:00Z",
+  metrics: [
+    {
+      metric_name: "prediction_psi:p_home",
+      latest_value: 0.23,
+      previous_value: null,
+      delta: 0.23,
+      sample_count: 104
+    },
+    {
+      metric_name: "feature_psi:style_matchup_diff",
+      latest_value: 0.31,
+      previous_value: null,
+      delta: 0.31,
+      sample_count: 104
+    }
+  ],
+  warnings: [
+    {
+      severity: "warning",
+      code: "prediction_distribution_drift",
+      message: "Prediction probability distribution shifted versus the prior monitoring window.",
+      metric_name: "prediction_distribution_drift",
+      metric_value: null
+    }
+  ]
+};
+
+const simulationPayload = {
+  generated_at: "2026-06-23T12:07:00Z",
+  competition: summaryPayload.tournament,
+  simulations: 1000,
+  assumptions: { knockout_draw_policy: "extra_time_then_penalties" },
+  team_paths: [
+    {
+      team: { id: "team_usa", slug: "united_states", name: "United States" },
+      expected_points: 5.42,
+      expected_goal_difference: 1.74,
+      group_rank: 1,
+      advance_group: 0.72,
+      finish_rank_distribution: { "1": 0.42, "2": 0.3, "3": 0.2, "4": 0.08 },
+      stage_advancement: { group: 0.72, final: 0.14 },
+      knockout_path: { final: 0.14 }
+    }
+  ],
+  warnings: []
+};
+
 beforeEach(() => {
   vi.restoreAllMocks();
 });
@@ -177,6 +313,14 @@ describe("ModelCommandCenter", () => {
       requestedUrls.push(url);
       const payload = url.includes("/api/model/summary")
         ? summaryPayload
+        : url.includes("/api/model/artifacts")
+        ? artifactsPayload
+        : url.includes("/api/model/feature-importance")
+        ? featureImportancePayload
+        : url.includes("/api/model/drift")
+        ? driftPayload
+        : url.includes("/api/tournaments/comp_demo_wc26/simulation")
+        ? simulationPayload
         : url.includes("/api/model/runs")
         ? runsPayload
         : url.includes("/api/model/calibration")
@@ -193,6 +337,10 @@ describe("ModelCommandCenter", () => {
 
     expect(await screen.findByRole("heading", { name: "Model Command Center" })).toBeInTheDocument();
     expect(requestedUrls.some((url) => url.includes("/api/model/summary"))).toBe(true);
+    expect(requestedUrls.some((url) => url.includes("/api/model/artifacts"))).toBe(true);
+    expect(requestedUrls.some((url) => url.includes("/api/model/feature-importance"))).toBe(true);
+    expect(requestedUrls.some((url) => url.includes("/api/model/drift"))).toBe(true);
+    expect(requestedUrls.some((url) => url.includes("/api/tournaments/comp_demo_wc26/simulation"))).toBe(true);
     expect(screen.getByText("World Cup 2026 only")).toBeInTheDocument();
     expect(screen.getByText("Current tournament slate")).toBeInTheDocument();
     expect(screen.getByText("95.2%")).toBeInTheDocument();
@@ -210,5 +358,17 @@ describe("ModelCommandCenter", () => {
       screen.getAllByText("Current tournament slate is uncalibrated while a trained calibration is available.")
         .length
     ).toBeGreaterThan(0);
+    expect(await screen.findByText("Artifact Registry")).toBeInTheDocument();
+    expect(screen.getByText("Feature Importance")).toBeInTheDocument();
+    expect(screen.getByText("Drift Monitor")).toBeInTheDocument();
+    expect(screen.getByText("Tournament Simulation")).toBeInTheDocument();
+    expect(screen.getAllByText("blender_v2_20260623_120000").length).toBeGreaterThan(0);
+    expect(screen.getByText("poisson_dixon_coles")).toBeInTheDocument();
+    expect(screen.getByText("elo_rating_diff")).toBeInTheDocument();
+    expect(screen.getByText("+2.4pp lift")).toBeInTheDocument();
+    expect(screen.getByText("+1.8pp lift")).toBeInTheDocument();
+    expect(screen.getByText("prediction_psi:p_home")).toBeInTheDocument();
+    expect(screen.getByText("United States")).toBeInTheDocument();
+    expect(screen.getByText("72.0%")).toBeInTheDocument();
   });
 });

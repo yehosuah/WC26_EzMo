@@ -186,11 +186,9 @@ describe("frontend gap views", () => {
     render(<OverviewView />);
 
     expect(await screen.findByText("Executive Overview")).toBeInTheDocument();
-    expect(screen.getByText("What the model predicts")).toBeInTheDocument();
-    expect(screen.getByText("How good the model has been")).toBeInTheDocument();
+    expect(screen.getByText("Upcoming WC26 matches")).toBeInTheDocument();
+    expect(screen.getByText("WC26 tournament coverage")).toBeInTheDocument();
     expect(screen.getByText("Data and tournament risk")).toBeInTheDocument();
-    expect(screen.getByText("Model is medium confidence across the next slate.")).toBeInTheDocument();
-    expect(screen.getByText("3 scored")).toBeInTheDocument();
     expect(screen.getAllByText("Demo WC26").length).toBeGreaterThan(0);
     expect(screen.getByText("United States vs Germany")).toBeInTheDocument();
   });

@@ -7,7 +7,7 @@ const push = vi.fn();
 let currentSearch = "";
 
 vi.mock("next/navigation", () => ({
-  usePathname: () => "/model",
+  usePathname: () => "/matches",
   useRouter: () => ({ push }),
   useSearchParams: () => new URLSearchParams(currentSearch)
 }));
@@ -132,7 +132,7 @@ beforeEach(() => {
 });
 
 describe("MatchesView", () => {
-  it("/model loads match rows from the API", async () => {
+  it("/matches loads WC26 match rows from the API", async () => {
     vi.spyOn(global, "fetch").mockResolvedValue({
       ok: true,
       json: async () => matchPayload
@@ -145,7 +145,9 @@ describe("MatchesView", () => {
     expect(screen.getByText("Germany")).toBeInTheDocument();
     expect(screen.getByText("scheduled")).toBeInTheDocument();
     expect(global.fetch).toHaveBeenCalledWith(
-      expect.stringContaining("/api/matches?page=1&page_size=25&sort=kickoff_at&direction=asc"),
+      expect.stringContaining(
+        "/api/matches?page=1&page_size=25&sort=kickoff_at&direction=asc&competition=fifa_world_cup"
+      ),
       expect.objectContaining({ cache: "no-store" })
     );
   });
@@ -162,12 +164,12 @@ describe("MatchesView", () => {
     fireEvent.change(screen.getByLabelText("Status"), {
       target: { value: "scheduled" }
     });
-    expect(push).toHaveBeenLastCalledWith("/model?status=scheduled&page=1");
+    expect(push).toHaveBeenLastCalledWith("/matches?status=scheduled&page=1");
 
     fireEvent.change(screen.getByLabelText("Sort"), {
       target: { value: "home_team" }
     });
-    expect(push).toHaveBeenLastCalledWith("/model?sort=home_team&page=1");
+    expect(push).toHaveBeenLastCalledWith("/matches?sort=home_team&page=1");
   });
 
   it("renders empty and error states cleanly", async () => {

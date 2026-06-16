@@ -19,12 +19,17 @@ from app.ingestion.normalizer import (
     upsert_player_rating,
     upsert_player_value,
     upsert_season,
+    upsert_standing_snapshot,
     upsert_team,
     upsert_team_membership,
+    upsert_team_match_stat,
     upsert_team_rating,
+    upsert_external_consensus_snapshot,
 )
+from app.ingestion.public_sources import SourceSyncSkipped
 from app.models import (
     Competition,
+    ExternalConsensusSnapshot,
     Lineup,
     LineupPlayer,
     Match,
@@ -34,8 +39,10 @@ from app.models import (
     PlayerValue,
     Season,
     SourceSyncRun,
+    StandingSnapshot,
     Team,
     TeamMembership,
+    TeamMatchStat,
     TeamRating,
 )
 
@@ -56,9 +63,12 @@ CATEGORY_MODELS = [
     CategoryModel("player_ratings", PlayerRating),
     CategoryModel("matches", Match),
     CategoryModel("player_match_stats", PlayerMatchStat),
+    CategoryModel("team_match_stats", TeamMatchStat),
     CategoryModel("lineups", Lineup),
     CategoryModel("lineup_players", LineupPlayer),
     CategoryModel("team_ratings", TeamRating),
+    CategoryModel("standings_snapshots", StandingSnapshot),
+    CategoryModel("external_consensus_snapshots", ExternalConsensusSnapshot),
 ]
 
 
@@ -104,6 +114,30 @@ def run_source_sync(db: Session, source_key: str) -> SourceSyncRun:
         }
         db.commit()
         return completed_run
+    except SourceSyncSkipped as exc:
+        db.rollback()
+        skipped_run = db.get(SourceSyncRun, run.id)
+        if skipped_run is None:
+            skipped_run = SourceSyncRun(
+                id=run.id,
+                source_key=source_key,
+                source_type=adapter.source_type,
+                status=exc.status,
+                started_at=started_at,
+            )
+            db.add(skipped_run)
+        skipped_run.status = exc.status
+        skipped_run.completed_at = datetime.now(timezone.utc)
+        skipped_run.records_seen = 0
+        skipped_run.records_created = 0
+        skipped_run.records_updated = 0
+        skipped_run.error_message = exc.message
+        skipped_run.metadata_json = {
+            "adapter": type(adapter).__name__,
+            **exc.metadata,
+        }
+        db.commit()
+        return skipped_run
     except Exception as exc:
         db.rollback()
         failed_run = db.get(SourceSyncRun, run.id)
@@ -168,6 +202,10 @@ def apply_source_payload(db: Session, payload: SourcePayload) -> None:
         upsert_player_match_stat(db, player_stat)
     db.flush()
 
+    for team_stat in payload.team_match_stats:
+        upsert_team_match_stat(db, team_stat)
+    db.flush()
+
     for lineup in payload.lineups:
         upsert_lineup(db, lineup)
     db.flush()
@@ -178,4 +216,12 @@ def apply_source_payload(db: Session, payload: SourcePayload) -> None:
 
     for team_rating in payload.team_ratings:
         upsert_team_rating(db, team_rating)
+    db.flush()
+
+    for standing in payload.standings_snapshots:
+        upsert_standing_snapshot(db, standing)
+    db.flush()
+
+    for consensus in payload.external_consensus_snapshots:
+        upsert_external_consensus_snapshot(db, consensus)
     db.flush()

@@ -12,6 +12,7 @@ from app.models import (
     Match,
     Player,
     PlayerMatchStat,
+    PlayerRating,
     PlayerValue,
     TeamMembership,
 )
@@ -121,6 +122,12 @@ class PlayerCandidate:
     market_value_currency: Optional[str]
     market_value_as_of: Optional[datetime]
     market_value_missing: bool
+    player_rating: Optional[float] = None
+    player_rating_uncertainty: Optional[float] = None
+    player_rating_source: Optional[str] = None
+    projected_xi_probability: Optional[float] = None
+    availability_status: Optional[str] = None
+    club_minutes_90d: Optional[int] = None
 
 
 @dataclass(frozen=True)
@@ -141,6 +148,12 @@ class LineupStarter:
     market_value_currency: Optional[str]
     market_value_as_of: Optional[datetime]
     market_value_missing: bool
+    player_rating: Optional[float] = None
+    player_rating_uncertainty: Optional[float] = None
+    player_rating_source: Optional[str] = None
+    projected_xi_probability: Optional[float] = None
+    availability_status: Optional[str] = None
+    club_minutes_90d: Optional[int] = None
 
 
 @dataclass(frozen=True)
@@ -217,6 +230,33 @@ def latest_player_values(
     return latest
 
 
+def latest_player_ratings(
+    db: Session,
+    *,
+    team_id: str,
+    player_ids: Iterable[str],
+    prediction_time_utc: datetime,
+) -> dict[str, PlayerRating]:
+    ids = list(player_ids)
+    if not ids:
+        return {}
+    rows = db.scalars(
+        select(PlayerRating)
+        .where(
+            PlayerRating.player_id.in_(ids),
+            PlayerRating.as_of_date <= prediction_time_utc,
+            or_(PlayerRating.team_id == team_id, PlayerRating.team_id.is_(None)),
+        )
+        .order_by(PlayerRating.player_id.asc(), PlayerRating.as_of_date.desc(), PlayerRating.id.desc())
+    ).all()
+    latest: dict[str, PlayerRating] = {}
+    for rating in rows:
+        existing = latest.get(rating.player_id)
+        if existing is None or _rating_priority(rating) < _rating_priority(existing):
+            latest[rating.player_id] = rating
+    return latest
+
+
 def build_player_candidates(
     db: Session,
     *,
@@ -243,6 +283,12 @@ def build_player_candidates(
         for player in db.scalars(select(Player).where(Player.id.in_(player_ids))).all()
     }
     values = latest_player_values(
+        db,
+        team_id=team_id,
+        player_ids=player_ids,
+        prediction_time_utc=prediction_time_utc,
+    )
+    ratings = latest_player_ratings(
         db,
         team_id=team_id,
         player_ids=player_ids,
@@ -298,13 +344,26 @@ def build_player_candidates(
         minutes_last_5 = sum(max(0, stat.minutes) for stat in recent_stats)
         season_minutes = sum(max(0, stat.minutes) for stat in player_stats)
         season_minutes_share = min(1.0, season_minutes / float(90 * denominator_matches))
-        start_score = (
+        base_start_score = (
             0.45 * started_last_match
             + 0.25 * (starts_last_5 / 5.0)
             + 0.20 * min(1.0, minutes_last_5 / 450.0)
             + 0.10 * season_minutes_share
         )
         value = values.get(player_id)
+        rating = ratings.get(player_id)
+        projected_probability = _projected_xi_probability(rating)
+        availability_status = _availability_status(rating)
+        start_score = _availability_multiplier(availability_status) * (
+            (
+                0.55 * projected_probability
+                + 0.20 * started_last_match
+                + 0.15 * (starts_last_5 / 5.0)
+                + 0.10 * season_minutes_share
+            )
+            if projected_probability is not None
+            else base_start_score
+        )
         candidates.append(
             PlayerCandidate(
                 player_id=player.id,
@@ -322,6 +381,12 @@ def build_player_candidates(
                 market_value_currency=value.currency if value else None,
                 market_value_as_of=value.as_of_date if value else None,
                 market_value_missing=value is None,
+                player_rating=rating.rating_value if rating else None,
+                player_rating_uncertainty=rating.uncertainty if rating else None,
+                player_rating_source=rating.source if rating else None,
+                projected_xi_probability=projected_probability,
+                availability_status=availability_status,
+                club_minutes_90d=_club_minutes_90d(rating),
             )
         )
     return candidates
@@ -487,6 +552,17 @@ def _eligible_confirmed_lineup(
                 )
             )
             continue
+        if match.kickoff_at is not None and ensure_utc(lineup.as_of_date) > ensure_utc(
+            match.kickoff_at
+        ):
+            warnings.append(
+                LineupWarning(
+                    code="rejected_post_kickoff_confirmed_lineup",
+                    team_id=team_id,
+                    message="Confirmed lineup was rejected because it was published after kickoff.",
+                )
+            )
+            continue
         lineup_players = sorted(
             [lineup_player for lineup_player in lineup.players if lineup_player.is_starter],
             key=lambda lineup_player: (lineup_player.sort_order, lineup_player.id),
@@ -511,10 +587,17 @@ def _eligible_confirmed_lineup(
             player_ids=player_ids,
             prediction_time_utc=prediction_time_utc,
         )
+        ratings = latest_player_ratings(
+            db,
+            team_id=team_id,
+            player_ids=player_ids,
+            prediction_time_utc=prediction_time_utc,
+        )
         starters: list[LineupStarter] = []
         for lineup_player in lineup_players:
             player = players[lineup_player.player_id]
             value = values.get(player.id)
+            rating = ratings.get(player.id)
             starters.append(
                 LineupStarter(
                     player_id=player.id,
@@ -533,6 +616,12 @@ def _eligible_confirmed_lineup(
                     market_value_currency=value.currency if value else None,
                     market_value_as_of=value.as_of_date if value else None,
                     market_value_missing=value is None,
+                    player_rating=rating.rating_value if rating else None,
+                    player_rating_uncertainty=rating.uncertainty if rating else None,
+                    player_rating_source=rating.source if rating else None,
+                    projected_xi_probability=_projected_xi_probability(rating),
+                    availability_status=_availability_status(rating),
+                    club_minutes_90d=_club_minutes_90d(rating),
                 )
             )
         return _aggregate_team_lineup(
@@ -641,9 +730,13 @@ def _eligible_count(candidates: list[PlayerCandidate], slot: str, used: set[str]
     )
 
 
-def _candidate_rank(candidate: PlayerCandidate) -> tuple[float, float, int, int, float, str, str]:
+def _candidate_rank(
+    candidate: PlayerCandidate,
+) -> tuple[float, float, float, float, int, int, float, str, str]:
     return (
         -candidate.start_score,
+        -(candidate.player_rating or 0.0),
+        -(candidate.market_value or 0.0),
         -candidate.started_last_match,
         -candidate.starts_last_5,
         -candidate.minutes_last_5,
@@ -671,6 +764,12 @@ def _starter_from_candidate(candidate: PlayerCandidate, assigned_position: str) 
         market_value_currency=candidate.market_value_currency,
         market_value_as_of=candidate.market_value_as_of,
         market_value_missing=candidate.market_value_missing,
+        player_rating=candidate.player_rating,
+        player_rating_uncertainty=candidate.player_rating_uncertainty,
+        player_rating_source=candidate.player_rating_source,
+        projected_xi_probability=candidate.projected_xi_probability,
+        availability_status=candidate.availability_status,
+        club_minutes_90d=candidate.club_minutes_90d,
     )
 
 
@@ -704,6 +803,67 @@ def _starter_to_json(starter: LineupStarter) -> dict[str, object]:
     if starter.market_value_as_of is not None:
         payload["market_value_as_of"] = ensure_utc(starter.market_value_as_of).isoformat()
     return payload
+
+
+def _rating_priority(rating: PlayerRating) -> tuple[int, float, str]:
+    order = {
+        "roster_quality": 0,
+        "projected_value_index": 1,
+        "start_probability_proxy": 2,
+        "goal_threat_proxy": 3,
+    }
+    return (order.get(rating.rating_type, 10), -ensure_utc(rating.as_of_date).timestamp(), rating.id)
+
+
+def _projected_xi_probability(rating: PlayerRating | None) -> float | None:
+    if rating is None:
+        return None
+    metadata_value = rating.metadata_json.get("projected_xi_probability")
+    if metadata_value is not None:
+        return _bounded_probability(metadata_value)
+    if rating.rating_type == "start_probability_proxy":
+        return _bounded_probability(rating.rating_value)
+    return None
+
+
+def _bounded_probability(value: object) -> float:
+    return round(max(0.0, min(1.0, float(value))), 6)
+
+
+def _availability_status(rating: PlayerRating | None) -> str | None:
+    if rating is None:
+        return None
+    status = rating.metadata_json.get("availability_status")
+    if status is None:
+        if rating.metadata_json.get("injury_status") in {"out", "injured"}:
+            return "injured"
+        if rating.metadata_json.get("suspension_status") in {"suspended", "out"}:
+            return "suspended"
+        return None
+    return str(status).strip().lower().replace(" ", "_")
+
+
+def _availability_multiplier(status: str | None) -> float:
+    if status is None:
+        return 1.0
+    return {
+        "available": 1.0,
+        "active": 1.0,
+        "probable": 0.9,
+        "questionable": 0.65,
+        "doubtful": 0.35,
+        "injured": 0.0,
+        "suspended": 0.0,
+        "out": 0.0,
+        "unavailable": 0.0,
+    }.get(status, 1.0)
+
+
+def _club_minutes_90d(rating: PlayerRating | None) -> int | None:
+    if rating is None:
+        return None
+    value = rating.metadata_json.get("club_minutes_90d")
+    return None if value is None else int(value)
 
 
 def _player_impacts(lineup: TeamLineup, *, side: str) -> list[dict[str, object]]:

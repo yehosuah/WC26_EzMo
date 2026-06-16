@@ -31,9 +31,17 @@ celery_app.conf.update(
             "task": "wc26.sync_fixtures",
             "schedule": 6 * 60 * 60,
         },
-        "sync-results-every-5-minutes": {
-            "task": "wc26.sync_results",
+        "refresh-worldcup-results-every-5-minutes": {
+            "task": "wc26.refresh_worldcup_results",
             "schedule": 5 * 60,
+        },
+        "refresh-all-sources-every-6-hours": {
+            "task": "wc26.refresh_all_sources",
+            "schedule": 6 * 60 * 60,
+        },
+        "refresh-public-sources-every-6-hours": {
+            "task": "wc26.refresh_public_sources",
+            "schedule": 6 * 60 * 60,
         },
         "sync-lineups-every-10-minutes": {
             "task": "wc26.sync_lineups",
@@ -61,6 +69,18 @@ celery_app.conf.update(
         },
         "recalibrate-hourly": {
             "task": "wc26.recalibrate",
+            "schedule": 60 * 60,
+        },
+        "build-dynamic-ratings-hourly": {
+            "task": "wc26.build_dynamic_ratings",
+            "schedule": 60 * 60,
+        },
+        "train-evaluate-promote-model-daily": {
+            "task": "wc26.train_evaluate_promote_model",
+            "schedule": 24 * 60 * 60,
+        },
+        "run-model-monitoring-checks-hourly": {
+            "task": "wc26.run_model_monitoring_checks",
             "schedule": 60 * 60,
         },
     },

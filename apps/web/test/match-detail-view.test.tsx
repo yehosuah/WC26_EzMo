@@ -192,7 +192,12 @@ const predictionPayload = {
       impact_draw: 0.01,
       impact_away: 0.01,
       summary: "Elo baseline rates United States and Germany close together.",
-      details: { elo_diff: 0 }
+      details: {
+        elo_diff: 0,
+        probability_delta: { p_home: -0.02, p_draw: 0.01, p_away: 0.01 },
+        impact_reference: "uninformative_prior",
+        validated_lift: { status: "measured", log_loss_lift: 0.012 }
+      }
     },
     {
       id: "component_poisson",
@@ -205,7 +210,13 @@ const predictionPayload = {
       impact_draw: -0.01,
       impact_away: -0.01,
       summary: "Poisson score model gives United States a narrow edge.",
-      details: { lambda_home: 1.3, lambda_away: 1.1 }
+      details: {
+        lambda_home: 1.3,
+        lambda_away: 1.1,
+        probability_delta: { p_home: 0.02, p_draw: -0.01, p_away: -0.01 },
+        impact_reference: "elo",
+        validated_lift: { status: "measured", log_loss_lift: 0.018 }
+      }
     },
     {
       id: "component_chemistry",
@@ -218,7 +229,13 @@ const predictionPayload = {
       impact_draw: 0,
       impact_away: 0,
       summary: "Chemistry layer favors the home side by 0.06; not included in the blend.",
-      details: { included_in_blender: false }
+      details: {
+        included_in_blender: false,
+        training_feature_group: "chemistry",
+        probability_delta: { p_home: 0, p_draw: 0, p_away: 0 },
+        impact_reference: "blend",
+        validated_lift: { status: "pending_walk_forward" }
+      }
     },
     {
       id: "component_matchup",
@@ -231,7 +248,13 @@ const predictionPayload = {
       impact_draw: 0,
       impact_away: 0,
       summary: "Opponent-specific matchup layer favors the home side by 0.07; not included in the blend.",
-      details: { included_in_blender: false }
+      details: {
+        included_in_blender: false,
+        training_feature_group: "matchup",
+        probability_delta: { p_home: 0, p_draw: 0, p_away: 0 },
+        impact_reference: "chemistry",
+        validated_lift: { status: "pending_walk_forward" }
+      }
     }
   ]
 };
@@ -327,6 +350,10 @@ describe("MatchDetailView", () => {
     expect(screen.getByText("Poisson score model")).toBeInTheDocument();
     expect(screen.getByText("Chemistry")).toBeInTheDocument();
     expect(screen.getByText("Face-to-face matchup")).toBeInTheDocument();
+    expect(screen.getByText("Weight 45%")).toBeInTheDocument();
+    expect(screen.getByText("Impact H -2.0pp / D +1.0pp / A +1.0pp")).toBeInTheDocument();
+    expect(screen.getByText("Validated lift +1.8pp log loss")).toBeInTheDocument();
+    expect(screen.getAllByText("Validated lift pending").length).toBeGreaterThan(0);
     expect(screen.getByText("Raw vs Calibrated")).toBeInTheDocument();
     expect(screen.getByText("Probability Movement")).toBeInTheDocument();
     expect(screen.getByText("Prediction moved")).toBeInTheDocument();

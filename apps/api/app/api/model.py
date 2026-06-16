@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+import json
 from datetime import datetime, timezone
+from math import isfinite, log
+from pathlib import Path
 from typing import Iterable
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -15,6 +18,7 @@ from app.models import (
     Match,
     MatchFeatureSnapshot,
     MatchPrediction,
+    ModelArtifact,
     ModelMetric,
     PredictionRun,
 )
@@ -24,6 +28,8 @@ from app.schemas import (
     ConfidenceBucketView,
     CompetitionRef,
     MetricComparisonRow,
+    ModelArtifactRow,
+    ModelArtifactsResponse,
     ModelCalibrationResponse,
     ModelCalibrationMismatch,
     ModelCommandCenterResponse,
@@ -58,8 +64,13 @@ router = APIRouter(tags=["model"])
 
 MODEL_LABELS = {
     "active_model": "Active model",
+    "fixed_elo_poisson": "Fixed Elo/Poisson",
     "elo_only": "Elo-only baseline",
     "poisson_only": "Poisson-only baseline",
+    "poisson_dixon_coles_only": "Poisson/Dixon-Coles-only baseline",
+    "feature_blender_v1": "Feature blender v1",
+    "lightgbm_multiclass": "LightGBM multiclass",
+    "blender_v2": "Blender v2",
 }
 
 PROBABILITY_CLASS_LABELS = {
@@ -131,6 +142,39 @@ def get_model_runs(db: Session = Depends(get_db)) -> ModelRunsResponse:
     )
 
 
+@router.get("/model/artifacts", response_model=ModelArtifactsResponse)
+def get_model_artifacts(db: Session = Depends(get_db)) -> ModelArtifactsResponse:
+    artifacts = db.scalars(
+        select(ModelArtifact).order_by(
+            ModelArtifact.created_at.desc(),
+            ModelArtifact.model_key.asc(),
+            ModelArtifact.id.asc(),
+        )
+    ).all()
+    return ModelArtifactsResponse(
+        generated_at=datetime.now(timezone.utc),
+        artifacts=[
+            ModelArtifactRow(
+                artifact_id=artifact.id,
+                model_key=artifact.model_key,
+                model_version=artifact.model_version,
+                artifact_type=artifact.artifact_type,
+                status=artifact.status,
+                checksum=artifact.checksum,
+                feature_version=artifact.feature_version,
+                package_version=artifact.package_version,
+                class_order=artifact.class_order_json,
+                required_columns=artifact.required_columns_json,
+                created_at=artifact.created_at,
+                promoted_at=artifact.promoted_at,
+                superseded_at=artifact.superseded_at,
+                metadata=artifact.metadata_json,
+            )
+            for artifact in artifacts
+        ],
+    )
+
+
 @router.get("/model/runs/{run_id}", response_model=ModelRunDetailResponse)
 def get_model_run(run_id: str, db: Session = Depends(get_db)) -> ModelRunDetailResponse:
     run = db.get(PredictionRun, run_id)
@@ -197,6 +241,13 @@ def get_model_drift(db: Session = Depends(get_db)) -> ModelDriftResponse:
             )
         )
     warnings = model_warnings(db)
+    warnings.extend(calibration_drift_warnings(metrics))
+    prediction_rows, prediction_warnings = prediction_distribution_drift(db)
+    feature_rows, feature_warnings = feature_distribution_drift(db)
+    rows.extend(prediction_rows)
+    rows.extend(feature_rows)
+    warnings.extend(prediction_warnings)
+    warnings.extend(feature_warnings)
     if not rows:
         warnings.append(
             ModelWarning(
@@ -212,8 +263,229 @@ def get_model_drift(db: Session = Depends(get_db)) -> ModelDriftResponse:
     )
 
 
+def calibration_drift_warnings(metrics: list[ModelMetric]) -> list[ModelWarning]:
+    warnings: list[ModelWarning] = []
+    thresholds = {
+        "log_loss": 0.05,
+        "brier_score": 0.05,
+        "ranked_probability_score": 0.05,
+    }
+    for metric_name, threshold in thresholds.items():
+        metric_rows = [
+            metric
+            for metric in metrics
+            if metric.metric_name == metric_name and metric.model_key in {"active_model", "blender_v2"}
+        ]
+        metric_rows.sort(key=lambda metric: (metric.window_end, metric.computed_at), reverse=True)
+        if len(metric_rows) < 2:
+            continue
+        latest, previous = metric_rows[0], metric_rows[1]
+        delta = latest.metric_value - previous.metric_value
+        if delta > threshold:
+            warnings.append(
+                ModelWarning(
+                    severity="warning",
+                    code="calibration_window_drift",
+                    message=f"{metric_name} worsened versus the prior monitoring window.",
+                    metric_name=metric_name,
+                    metric_value=delta,
+                    threshold=threshold,
+                )
+            )
+    return warnings
+
+
+def prediction_distribution_drift(db: Session) -> tuple[list[ModelDriftMetric], list[ModelWarning]]:
+    predictions = db.scalars(
+        select(MatchPrediction)
+        .where(MatchPrediction.prediction_type != "historical_backtest")
+        .order_by(MatchPrediction.predicted_at.asc(), MatchPrediction.id.asc())
+    ).all()
+    previous, latest = split_monitoring_windows(predictions)
+    rows: list[ModelDriftMetric] = []
+    warnings: list[ModelWarning] = []
+    if not previous or not latest:
+        return rows, warnings
+    drifted = False
+    for field_name in ("p_home", "p_draw", "p_away"):
+        previous_values = [float(getattr(prediction, field_name)) for prediction in previous]
+        latest_values = [float(getattr(prediction, field_name)) for prediction in latest]
+        psi = population_stability_index(previous_values, latest_values)
+        ks = kolmogorov_smirnov_stat(previous_values, latest_values)
+        rows.append(
+            ModelDriftMetric(
+                metric_name=f"prediction_psi:{field_name}",
+                latest_value=psi,
+                previous_value=None,
+                delta=psi,
+                sample_count=len(previous_values) + len(latest_values),
+            )
+        )
+        rows.append(
+            ModelDriftMetric(
+                metric_name=f"prediction_ks:{field_name}",
+                latest_value=ks,
+                previous_value=None,
+                delta=ks,
+                sample_count=len(previous_values) + len(latest_values),
+            )
+        )
+        drifted = drifted or psi > 0.20 or ks > 0.35
+    if drifted:
+        warnings.append(
+            ModelWarning(
+                severity="warning",
+                code="prediction_distribution_drift",
+                message="Prediction probability distribution shifted versus the prior monitoring window.",
+                metric_name="prediction_distribution_drift",
+                threshold=0.20,
+            )
+        )
+    return rows, warnings
+
+
+def feature_distribution_drift(db: Session) -> tuple[list[ModelDriftMetric], list[ModelWarning]]:
+    snapshots = db.scalars(
+        select(MatchFeatureSnapshot).order_by(
+            MatchFeatureSnapshot.prediction_time_utc.asc(),
+            MatchFeatureSnapshot.id.asc(),
+        )
+    ).all()
+    previous, latest = split_monitoring_windows(snapshots)
+    rows: list[ModelDriftMetric] = []
+    warnings: list[ModelWarning] = []
+    if not previous or not latest:
+        return rows, warnings
+    feature_names = (
+        "lineup_chemistry_diff",
+        "style_matchup_diff",
+        "chemistry_matchup_diff",
+        "attack_vs_defense_value_diff",
+        "midfield_control_diff",
+        "gk_shot_stopping_diff",
+    )
+    drifted = False
+    for feature_name in feature_names:
+        previous_values = finite_values(getattr(snapshot, feature_name, None) for snapshot in previous)
+        latest_values = finite_values(getattr(snapshot, feature_name, None) for snapshot in latest)
+        if not previous_values or not latest_values:
+            continue
+        psi = population_stability_index(previous_values, latest_values)
+        ks = kolmogorov_smirnov_stat(previous_values, latest_values)
+        rows.append(
+            ModelDriftMetric(
+                metric_name=f"feature_psi:{feature_name}",
+                latest_value=psi,
+                previous_value=None,
+                delta=psi,
+                sample_count=len(previous_values) + len(latest_values),
+            )
+        )
+        rows.append(
+            ModelDriftMetric(
+                metric_name=f"feature_ks:{feature_name}",
+                latest_value=ks,
+                previous_value=None,
+                delta=ks,
+                sample_count=len(previous_values) + len(latest_values),
+            )
+        )
+        drifted = drifted or psi > 0.20 or ks > 0.35
+    if drifted:
+        warnings.append(
+            ModelWarning(
+                severity="warning",
+                code="feature_distribution_drift",
+                message="Feature distribution shifted versus the prior monitoring window.",
+                metric_name="feature_distribution_drift",
+                threshold=0.20,
+            )
+        )
+    return rows, warnings
+
+
+def split_monitoring_windows(rows: list[object]) -> tuple[list[object], list[object]]:
+    if len(rows) < 2:
+        return [], []
+    midpoint = max(1, len(rows) // 2)
+    return rows[:midpoint], rows[midpoint:]
+
+
+def population_stability_index(previous: list[float], latest: list[float], *, bins: int = 10) -> float:
+    previous = finite_values(previous)
+    latest = finite_values(latest)
+    if not previous or not latest:
+        return 0.0
+    lower = min(previous + latest)
+    upper = max(previous + latest)
+    if lower == upper:
+        return 0.0
+    bucket_count = max(2, min(bins, len(previous) + len(latest)))
+    width = (upper - lower) / bucket_count
+    epsilon = 1e-6
+    total = 0.0
+    for index in range(bucket_count):
+        start = lower + index * width
+        end = upper if index == bucket_count - 1 else start + width
+        previous_share = bucket_share(previous, start=start, end=end, include_end=index == bucket_count - 1)
+        latest_share = bucket_share(latest, start=start, end=end, include_end=index == bucket_count - 1)
+        previous_share = max(epsilon, previous_share)
+        latest_share = max(epsilon, latest_share)
+        total += (latest_share - previous_share) * log(latest_share / previous_share)
+    return round(total, 6)
+
+
+def kolmogorov_smirnov_stat(previous: list[float], latest: list[float]) -> float:
+    previous = sorted(finite_values(previous))
+    latest = sorted(finite_values(latest))
+    if not previous or not latest:
+        return 0.0
+    points = sorted(set(previous + latest))
+    max_gap = 0.0
+    for point in points:
+        previous_cdf = sum(1 for value in previous if value <= point) / len(previous)
+        latest_cdf = sum(1 for value in latest if value <= point) / len(latest)
+        max_gap = max(max_gap, abs(latest_cdf - previous_cdf))
+    return round(max_gap, 6)
+
+
+def bucket_share(values: list[float], *, start: float, end: float, include_end: bool) -> float:
+    if include_end:
+        count = sum(1 for value in values if start <= value <= end)
+    else:
+        count = sum(1 for value in values if start <= value < end)
+    return count / len(values) if values else 0.0
+
+
+def finite_values(values: Iterable[object]) -> list[float]:
+    numeric: list[float] = []
+    for value in values:
+        if isinstance(value, bool):
+            candidate = 1.0 if value else 0.0
+        elif isinstance(value, (int, float)):
+            candidate = float(value)
+        else:
+            continue
+        if isfinite(candidate):
+            numeric.append(candidate)
+    return numeric
+
+
 @router.get("/model/feature-importance", response_model=ModelFeatureImportanceResponse)
-def get_model_feature_importance() -> ModelFeatureImportanceResponse:
+def get_model_feature_importance(db: Session = Depends(get_db)) -> ModelFeatureImportanceResponse:
+    artifact = db.scalars(
+        select(ModelArtifact)
+        .where(ModelArtifact.model_key == "blender_v2", ModelArtifact.status == "promoted")
+        .order_by(ModelArtifact.promoted_at.desc().nullslast(), ModelArtifact.created_at.desc())
+    ).first()
+    if artifact is not None:
+        rows = feature_importance_rows_from_artifact(artifact)
+        if rows:
+            return ModelFeatureImportanceResponse(
+                generated_at=datetime.now(timezone.utc),
+                features=rows,
+                warnings=[],
+            )
     return ModelFeatureImportanceResponse(
         generated_at=datetime.now(timezone.utc),
         features=[
@@ -223,6 +495,14 @@ def get_model_feature_importance() -> ModelFeatureImportanceResponse:
                 weight=ELO_WEIGHT,
                 included_in_active_model=True,
                 source="fixed_blend",
+                artifact_version="wdl_snapshot_v0",
+                model_key="fixed_elo_poisson",
+                feature_version="stage5_chemistry_matchup_v0",
+                importance_type="fixed_weight",
+                rank=1,
+                raw_value=ELO_WEIGHT,
+                normalized_importance=ELO_WEIGHT,
+                validation_lift={"status": "pending_walk_forward"},
             ),
             ModelFeatureImportanceRow(
                 feature_name="poisson_score_model",
@@ -230,6 +510,14 @@ def get_model_feature_importance() -> ModelFeatureImportanceResponse:
                 weight=POISSON_WEIGHT,
                 included_in_active_model=True,
                 source="fixed_blend",
+                artifact_version="wdl_snapshot_v0",
+                model_key="fixed_elo_poisson",
+                feature_version="stage5_chemistry_matchup_v0",
+                importance_type="fixed_weight",
+                rank=2,
+                raw_value=POISSON_WEIGHT,
+                normalized_importance=POISSON_WEIGHT,
+                validation_lift={"status": "pending_walk_forward"},
             ),
             ModelFeatureImportanceRow(
                 feature_name="lineup",
@@ -237,6 +525,7 @@ def get_model_feature_importance() -> ModelFeatureImportanceResponse:
                 weight=0.0,
                 included_in_active_model=False,
                 source="snapshot_explanation",
+                validation_lift={"status": "pending_walk_forward"},
             ),
             ModelFeatureImportanceRow(
                 feature_name="chemistry",
@@ -244,6 +533,7 @@ def get_model_feature_importance() -> ModelFeatureImportanceResponse:
                 weight=0.0,
                 included_in_active_model=False,
                 source="snapshot_explanation",
+                validation_lift={"status": "pending_walk_forward"},
             ),
             ModelFeatureImportanceRow(
                 feature_name="matchup",
@@ -251,6 +541,7 @@ def get_model_feature_importance() -> ModelFeatureImportanceResponse:
                 weight=0.0,
                 included_in_active_model=False,
                 source="snapshot_explanation",
+                validation_lift={"status": "pending_walk_forward"},
             ),
         ],
         warnings=[
@@ -261,6 +552,142 @@ def get_model_feature_importance() -> ModelFeatureImportanceResponse:
             )
         ],
     )
+
+
+def feature_importance_rows_from_artifact(artifact: ModelArtifact) -> list[ModelFeatureImportanceRow]:
+    path = Path(artifact.path)
+    if not path.exists():
+        return []
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict):
+        return []
+    lightgbm = payload.get("lightgbm")
+    if not isinstance(lightgbm, dict):
+        return []
+    model = lightgbm.get("model")
+    if not isinstance(model, dict):
+        return []
+    importances = model.get("feature_importances")
+    if not isinstance(importances, dict):
+        return []
+    numeric = {
+        str(feature_name): float(value)
+        for feature_name, value in importances.items()
+        if isinstance(value, (int, float))
+    }
+    total = sum(max(0.0, value) for value in numeric.values()) or 1.0
+    rows = [
+        ModelFeatureImportanceRow(
+            feature_name=feature_name,
+            feature_group=feature_group_for_importance(feature_name),
+            weight=round(max(0.0, value) / total, 6),
+            included_in_active_model=True,
+            source="lightgbm_gain",
+            artifact_version=artifact.model_version,
+            model_key="lightgbm_multiclass",
+            feature_version=artifact.feature_version,
+            importance_type="gain",
+            rank=index,
+            raw_value=value,
+            normalized_importance=round(max(0.0, value) / total, 6),
+            validation_lift=validation_lift_for_importance(payload, "lightgbm_multiclass"),
+        )
+        for index, (feature_name, value) in enumerate(
+            sorted(numeric.items(), key=lambda item: (-item[1], item[0])),
+            start=1,
+        )
+        if value > 0
+    ]
+    lightgbm_weight = float(payload.get("lightgbm_weight") or 0.0)
+    feature_blender_weight = float(payload.get("feature_blender_weight") or 0.0)
+    rows.insert(
+        0,
+        ModelFeatureImportanceRow(
+            feature_name="lightgbm_multiclass",
+            feature_group="model_blend",
+            weight=lightgbm_weight,
+            included_in_active_model=True,
+            source="blender_v2_weight",
+            artifact_version=artifact.model_version,
+            model_key="blender_v2",
+            feature_version=artifact.feature_version,
+            importance_type="blend_weight",
+            rank=1,
+            raw_value=lightgbm_weight,
+            normalized_importance=lightgbm_weight,
+            validation_lift=validation_lift_for_importance(payload, "lightgbm_multiclass"),
+        ),
+    )
+    rows.insert(
+        1,
+        ModelFeatureImportanceRow(
+            feature_name="feature_blender_v1",
+            feature_group="model_blend",
+            weight=feature_blender_weight,
+            included_in_active_model=True,
+            source="blender_v2_weight",
+            artifact_version=artifact.model_version,
+            model_key="blender_v2",
+            feature_version=artifact.feature_version,
+            importance_type="blend_weight",
+            rank=2,
+            raw_value=feature_blender_weight,
+            normalized_importance=feature_blender_weight,
+            validation_lift=validation_lift_for_importance(payload, "feature_blender_v1"),
+        ),
+    )
+    return rows
+
+
+def validation_lift_for_importance(
+    payload: dict[str, object],
+    model_key: str,
+) -> dict[str, object]:
+    if model_key == "feature_blender_v1":
+        feature_blender = payload.get("feature_blender")
+        if isinstance(feature_blender, dict):
+            lifts = feature_blender.get("validation_lifts")
+            if isinstance(lifts, dict):
+                key = feature_blender_validation_key(feature_blender)
+                lift = lifts.get(key)
+                if isinstance(lift, dict):
+                    return dict(lift)
+    if model_key == "lightgbm_multiclass":
+        selection = payload.get("ensemble_selection")
+        if isinstance(selection, dict):
+            return {
+                "status": "measured",
+                "method": selection.get("method", "grid_search_log_loss"),
+                "selected_lightgbm_weight": selection.get("selected_lightgbm_weight"),
+            }
+    return {"status": "pending_walk_forward"}
+
+
+def feature_blender_validation_key(payload: dict[str, object]) -> str:
+    groups = payload.get("promoted_feature_groups")
+    if isinstance(groups, list) and groups:
+        return "learned_blender:" + "+".join(str(group) for group in groups)
+    return "learned_calibrator"
+
+
+def feature_group_for_importance(feature_name: str) -> str:
+    if "rating" in feature_name or "elo" in feature_name:
+        return "rating"
+    if "xg" in feature_name or "shots" in feature_name or "pressing" in feature_name:
+        return "recent_team_stats"
+    if "lineup" in feature_name or "xi_value" in feature_name or "gk_value" in feature_name:
+        return "lineup_quality"
+    if "chemistry" in feature_name or "spine" in feature_name or "formation_stability" in feature_name:
+        return "chemistry"
+    if "matchup" in feature_name or "transition" in feature_name or "set_piece" in feature_name:
+        return "matchup"
+    if "standing" in feature_name or "must_win" in feature_name or "rotation" in feature_name:
+        return "tournament_context"
+    if "venue" in feature_name or "travel" in feature_name or "timezone" in feature_name:
+        return "venue_travel"
+    if "consensus" in feature_name:
+        return "benchmark_only"
+    return "model_feature"
 
 
 @router.get("/model/disagreements", response_model=ModelDisagreementsResponse)
@@ -375,6 +802,7 @@ def scored_predictions(db: Session) -> list[MatchPrediction]:
     return db.scalars(
         select(MatchPrediction)
         .where(
+            MatchPrediction.prediction_type != "historical_backtest",
             MatchPrediction.result_wdl.is_not(None),
             MatchPrediction.log_loss.is_not(None),
             MatchPrediction.brier_score.is_not(None),
@@ -393,14 +821,23 @@ def metric_comparison(db: Session) -> list[MetricComparisonRow]:
         )
     ).all()
     rows: list[MetricComparisonRow] = []
-    for model_key in ("active_model", "elo_only", "poisson_only"):
+    for model_key in (
+        "active_model",
+        "fixed_elo_poisson",
+        "elo_only",
+        "poisson_only",
+        "poisson_dixon_coles_only",
+        "feature_blender_v1",
+        "lightgbm_multiclass",
+        "blender_v2",
+    ):
         model_metrics = [metric for metric in metrics if metric.model_key == model_key]
         if not model_metrics:
             continue
         rows.append(
             MetricComparisonRow(
                 model_key=model_key,
-                label=MODEL_LABELS[model_key],
+                label=MODEL_LABELS.get(model_key, model_key),
                 model_version=model_metrics[-1].model_version,
                 calibration_version=model_metrics[-1].calibration_version,
                 sample_count=max(metric.sample_count for metric in model_metrics),
@@ -562,7 +999,9 @@ def world_cup_2026_competition(db: Session) -> Competition | None:
 
 def latest_prediction_run(db: Session) -> PredictionRun | None:
     return db.scalars(
-        select(PredictionRun).order_by(PredictionRun.started_at.desc(), PredictionRun.id.desc())
+        select(PredictionRun)
+        .where(PredictionRun.run_kind == "live")
+        .order_by(PredictionRun.started_at.desc(), PredictionRun.id.desc())
     ).first()
 
 
@@ -584,6 +1023,7 @@ def latest_predictions_by_match(
     predictions = db.scalars(
         select(MatchPrediction)
         .where(MatchPrediction.match_id.in_(match_ids))
+        .where(MatchPrediction.prediction_type != "historical_backtest")
         .order_by(
             MatchPrediction.match_id.asc(),
             MatchPrediction.predicted_at.desc(),

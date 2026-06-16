@@ -250,18 +250,10 @@ export function MatchesView(): ReactElement {
     <main className="model-shell">
       <header className="model-header">
         <div>
-          <p className="section-label">Model</p>
+          <p className="section-label">WC26</p>
           <h1>Matches</h1>
         </div>
       </header>
-
-      <section className="tabs" aria-label="Model sections">
-        <a href="/model">Command Center</a>
-        <span className="tab-active">Matches</span>
-        <a href="/model/performance">Performance</a>
-        <a href="/model/calibration">Calibration</a>
-        <a href="/model/runs">Runs</a>
-      </section>
 
       <section className="filters" aria-label="Match filters">
         <label>

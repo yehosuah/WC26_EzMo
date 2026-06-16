@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WC26 Model Command Center QA Harness</title>
+    <link rel="stylesheet" href="/apps/web/app/globals.css" />
+    <style>
+      body { background: #f4f7fb; }
+      .app-shell { min-height: 100vh; }
+      .model-shell { width: min(1360px, 100%); }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="app-sidebar" aria-label="Primary navigation">
+        <a class="app-brand" href="#"><span>WC26</span><strong>Prediction Cockpit</strong></a>
+        <nav class="app-nav-list">
+          <a class="nav-item" href="#">Overview</a>
+          <a class="nav-item" href="#">Matches</a>
+          <a class="nav-item" href="#">Teams</a>
+          <a class="nav-item" href="#">Tournaments</a>
+          <a class="nav-item" href="#">Players</a>
+          <a class="nav-item nav-item-active" href="#">Model</a>
+          <a class="nav-item" href="#">Jobs</a>
+          <a class="nav-item" href="#">Data Health</a>
+        </nav>
+      </aside>
+      <div class="app-main-frame">
+        <header class="app-topbar">
+          <form class="global-search">
+            <label for="global-search">Search</label>
+            <input id="global-search" placeholder="Team or matchup" type="search" />
+          </form>
+          <div class="topbar-status">
+            <span>WC26 only</span>
+          </div>
+        </header>
+        <main class="model-shell dashboard-shell command-center command-center-v2">
+          <header class="model-header command-header command-header-v2">
+            <div>
+              <p class="section-label">World Cup 2026 only</p>
+              <h1>Model Command Center</h1>
+              <p class="command-subtitle">Current tournament slate for FIFA World Cup 2026 predictions.</p>
+            </div>
+            <div class="header-meta">
+              <span>Generated Jun 23, 2026, 12:05 PM</span>
+              <span class="status status-completed">completed</span>
+            </div>
+          </header>
+
+          <section class="tabs model-tabs" aria-label="Model sections">
+            <span class="tab-active">Command Center</span>
+            <a href="#">Matches</a>
+            <a href="#">Performance</a>
+            <a href="#">Calibration</a>
+            <a href="#">Runs</a>
+            <a href="#">Jobs</a>
+          </section>
+
+          <section class="kpi-grid command-kpis command-kpis-v2">
+            <div class="kpi-featured">
+              <span>Latest run</span>
+              <strong>blender_v2_20260623_120000</strong>
+              <small>run_after_promotion</small>
+            </div>
+            <div>
+              <span>Current tournament slate</span>
+              <strong>95.2%</strong>
+              <small>5 missing scheduled fixtures</small>
+            </div>
+            <div>
+              <span>Calibration mismatch</span>
+              <strong>Review</strong>
+              <small>cal_20260623_120000</small>
+            </div>
+            <div>
+              <span>Active artifact</span>
+              <strong>blender_v2_20260623_120000</strong>
+              <small>blender_v2</small>
+            </div>
+          </section>
+
+          <section class="dashboard-two-col lifecycle-grid">
+            <section class="dashboard-panel command-panel lifecycle-panel artifact-panel">
+              <div class="panel-heading lifecycle-heading">
+                <div><span>Registry</span><h2>Artifact Registry</h2></div>
+                <a class="panel-action-link" href="#">View runs</a>
+              </div>
+              <div class="artifact-list">
+                <article>
+                  <div class="artifact-identity"><strong>blender_v2</strong><span>blender_v2_model</span></div>
+                  <div class="artifact-meta"><span><small>Version</small>blender_v2_20260623...</span><span><small>Stage</small><span class="status status-healthy">Production</span></span><span title="Jun 23, 12:05 PM"><small>Created</small>Jun 23</span></div>
+                </article>
+                <article>
+                  <div class="artifact-identity"><strong>lightgbm_multiclass</strong><span>lightgbm_model</span></div>
+                  <div class="artifact-meta"><span><small>Version</small>blender_v2_20260623...</span><span><small>Stage</small><span class="status status-healthy">Production</span></span><span title="Jun 23, 12:05 PM"><small>Created</small>Jun 23</span></div>
+                </article>
+                <article>
+                  <div class="artifact-identity"><strong>feature_blender_v1</strong><span>feature_blender_v1</span></div>
+                  <div class="artifact-meta"><span><small>Version</small>blender_v2_20260623...</span><span><small>Stage</small><span class="status status-healthy">Production</span></span><span title="Jun 23, 12:05 PM"><small>Created</small>Jun 23</span></div>
+                </article>
+                <article>
+                  <div class="artifact-identity"><strong>poisson_dixon_coles</strong><span>poisson_dixon_coles_model</span></div>
+                  <div class="artifact-meta"><span><small>Version</small>blender_v2_20260623...</span><span><small>Stage</small><span class="status status-healthy">Production</span></span><span title="Jun 23, 12:05 PM"><small>Created</small>Jun 23</span></div>
+                </article>
+                <article>
+                  <div class="artifact-identity"><strong>temperature_calibration</strong><span>temperature_calibration</span></div>
+                  <div class="artifact-meta"><span><small>Version</small>blender_v2_20260623...</span><span><small>Stage</small><span class="status status-healthy">Production</span></span><span title="Jun 23, 12:05 PM"><small>Created</small>Jun 23</span></div>
+                </article>
+                <article>
+                  <div class="artifact-identity"><strong>blender_v2</strong><span>blender_v2_model</span></div>
+                  <div class="artifact-meta"><span><small>Version</small>blender_v2_20260622...</span><span><small>Stage</small><span class="status status-warning">superseded</span></span><span title="Jun 22, 10:20 PM"><small>Created</small>Jun 22</span></div>
+                </article>
+              </div>
+              <footer class="lifecycle-panel-footer"><span>18 artifacts registered</span></footer>
+            </section>
+
+            <section class="dashboard-panel command-panel lifecycle-panel">
+              <div class="panel-heading lifecycle-heading">
+                <div><span>Active model</span><h2>Feature Importance</h2></div>
+                <strong>Model blender_v2_20260623...</strong>
+              </div>
+              <div class="importance-list">
+                <article><div><strong>lightgbm_multiclass</strong><span>model_blend · blender_v2_weight</span></div><span>65.0%</span><div class="importance-track"><i style="width:65%"></i></div></article>
+                <article><div><strong>feature_blender_v1</strong><span>model_blend · blender_v2_weight</span></div><span>35.0%</span><div class="importance-track"><i style="width:35%"></i></div></article>
+                <article><div><strong>elo_rating_diff</strong><span>rating · lightgbm_gain</span></div><span>21.0%</span><div class="importance-track"><i style="width:21%"></i></div></article>
+                <article><div><strong>team_rating_prior_diff</strong><span>rating · lightgbm_gain</span></div><span>17.4%</span><div class="importance-track"><i style="width:17%"></i></div></article>
+                <article><div><strong>style_matchup_diff</strong><span>model_feature · lightgbm_gain</span></div><span>9.8%</span><div class="importance-track"><i style="width:10%"></i></div></article>
+                <article><div><strong>lineup_certainty_diff</strong><span>player_layer · lightgbm_gain</span></div><span>6.1%</span><div class="importance-track"><i style="width:6%"></i></div></article>
+              </div>
+              <footer class="lifecycle-panel-footer"><span>24 active importance rows</span></footer>
+            </section>
+
+            <section class="dashboard-panel command-panel lifecycle-panel">
+              <div class="panel-heading lifecycle-heading">
+                <div><span>Monitoring</span><h2>Drift Monitor</h2></div>
+                <strong>3 warnings</strong>
+              </div>
+              <div class="drift-list">
+                <article><div><strong>prediction_psi:p_home</strong><span>104 samples</span></div><span class="drift-score drift-score-warning">0.230</span><small>Delta 0.230</small></article>
+                <article><div><strong>feature_psi:style_matchup_diff</strong><span>104 samples</span></div><span class="drift-score drift-score-warning">0.310</span><small>Delta 0.310</small></article>
+                <article><div><strong>log_loss</strong><span>250 samples</span></div><span class="drift-score">0.720</span><small>Delta 0.015</small></article>
+                <article><div><strong>brier_score</strong><span>250 samples</span></div><span class="drift-score">0.410</span><small>Delta 0.009</small></article>
+                <article><div><strong>feature_ks:chemistry_matchup_diff</strong><span>104 samples</span></div><span class="drift-score">0.110</span><small>Delta 0.110</small></article>
+              </div>
+              <div class="lifecycle-warning-strip"><span>calibration_window_drift</span><span>prediction_distribution_drift</span><span>feature_distribution_drift</span></div>
+            </section>
+
+            <section class="dashboard-panel command-panel lifecycle-panel">
+              <div class="panel-heading lifecycle-heading">
+                <div><span>Monte Carlo</span><h2>Tournament Simulation</h2></div>
+                <strong>1,000 runs</strong>
+              </div>
+              <div class="simulation-list">
+                <article><div><strong>United States</strong><span>Rank 1 · 5.42 expected pts</span></div><span>72.0%</span><div class="simulation-track"><i style="width:72%"></i></div></article>
+                <article><div><strong>Brazil</strong><span>Rank 1 · 6.10 expected pts</span></div><span>69.4%</span><div class="simulation-track"><i style="width:69%"></i></div></article>
+                <article><div><strong>France</strong><span>Rank 2 · 5.66 expected pts</span></div><span>64.2%</span><div class="simulation-track"><i style="width:64%"></i></div></article>
+                <article><div><strong>Spain</strong><span>Rank 2 · 5.22 expected pts</span></div><span>61.7%</span><div class="simulation-track"><i style="width:62%"></i></div></article>
+                <article><div><strong>Mexico</strong><span>Rank 3 · 4.18 expected pts</span></div><span>47.5%</span><div class="simulation-track"><i style="width:48%"></i></div></article>
+              </div>
+              <footer class="lifecycle-panel-footer"><span>Top outcome United States advance 72.0%</span></footer>
+            </section>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

@@ -13,6 +13,7 @@ from app.domain.ids import slugify, stable_entity_id
 from app.features.lineups import FORMATION_SLOTS, SLOT_ELIGIBILITY, position_group_for
 from app.ingestion.adapters import SourcePayload
 from app.ingestion.sync import apply_source_payload, table_counts
+from app.ingestion.worldcup_rosters import OFFICIAL_WORLD_CUP_SQUADS
 from app.models import SourceSyncRun
 from app.predictions.elo import EloModel
 from wc26.data.ids import stable_hash
@@ -25,6 +26,8 @@ from wc26.data.stage7 import (
 
 WORLDCUP_SOURCE = "worldcup"
 WORLDCUP_2026_DOCUMENT = "worldcup_2026.json"
+FIFA_MATCH_CENTRE_LINEUPS_DOCUMENT = "fifa_match_centre_2026_lineups.json"
+FIFA_WORLD_CUP_SQUADS_DOCUMENT = "fifa_world_cup_2026_squads.json"
 FIXTURE_SYNC_KEY = "fixture_sync"
 FIXTURE_SYNC_TYPE = "fixtures"
 WORLDCUP_ADAPTER_NAME = "WorldCup2026FixtureAdapter"
@@ -72,6 +75,23 @@ POSITION_VALUE_MULTIPLIERS = {
     "AM": 1.08,
     "Winger": 1.12,
     "ST": 1.18,
+}
+FIFA_POSITION_GROUPS = {
+    0: "GK",
+    1: "CB",
+    2: "CM",
+    3: "ST",
+}
+FIFA_TEAM_NAME_ALIASES = {
+    "Bosnia and Herzegovina": "Bosnia & Herzegovina",
+    "Cabo Verde": "Cape Verde",
+    "Congo DR": "DR Congo",
+    "Côte d'Ivoire": "Ivory Coast",
+    "Czechia": "Czech Republic",
+    "IR Iran": "Iran",
+    "Korea Republic": "South Korea",
+    "Türkiye": "Turkey",
+    "USA": "United States",
 }
 
 
@@ -201,6 +221,26 @@ def default_worldcup_2026_raw_path() -> Path:
     )
 
 
+def default_fifa_match_centre_lineups_path() -> Path:
+    return (
+        Path(__file__).resolve().parents[4]
+        / "data"
+        / "support"
+        / "worldcup"
+        / FIFA_MATCH_CENTRE_LINEUPS_DOCUMENT
+    )
+
+
+def default_fifa_world_cup_squads_path() -> Path:
+    return (
+        Path(__file__).resolve().parents[4]
+        / "data"
+        / "support"
+        / "worldcup"
+        / FIFA_WORLD_CUP_SQUADS_DOCUMENT
+    )
+
+
 def default_stage7_raw_root(worldcup_raw_path: Path | None = None) -> Path:
     configured = os.getenv("WC26_STAGE7_RAW_ROOT")
     if configured:
@@ -237,6 +277,20 @@ def stage7_worldcup_payload(
         if include_training_data
         else {}
     )
+    training_team_match_stats = (
+        _team_match_stat_payloads(training_matches) if include_training_data else []
+    )
+    historical_team_rating_rows = (
+        _historical_team_rating_payloads(
+            training_matches,
+            training_cutoff=training_cutoff or DEFAULT_TRAINING_CUTOFF,
+        )
+        if include_training_data
+        else []
+    )
+    standings_rows = (
+        _standing_snapshot_payloads(training_matches) if include_training_data else []
+    )
     team_rating_rows = (
         _team_rating_payloads(
             fixture_matches=fixture_matches,
@@ -256,9 +310,11 @@ def stage7_worldcup_payload(
         player_values=player_payload.get("player_values", []),
         player_ratings=player_payload.get("player_ratings", []),
         player_match_stats=player_payload.get("player_match_stats", []),
+        team_match_stats=training_team_match_stats,
         lineups=player_payload.get("lineups", []),
         lineup_players=player_payload.get("lineup_players", []),
-        team_ratings=team_rating_rows,
+        team_ratings=historical_team_rating_rows + team_rating_rows,
+        standings_snapshots=standings_rows,
     )
 
 
@@ -370,7 +426,6 @@ def _worldcup_2026_fixture_matches(matches: list[dict[str, Any]]) -> list[dict[s
             for match in matches
             if match["competition_name"] == "FIFA World Cup"
             and match["season"] == "2026"
-            and match["status"] == "scheduled"
         ],
         key=lambda match: (str(match["match_date_utc"]), str(match["match_id"])),
     )
@@ -439,18 +494,37 @@ def _player_population_payload(
         )
         for match, side in history_sides
     )
+    fifa_match_lineups = _load_fifa_match_centre_lineups()
+    fifa_world_cup_squads_by_team_name = _load_fifa_world_cup_squads_by_team_name()
+    fifa_squads_by_team_name = _fifa_matchday_squads_by_team_name(fifa_match_lineups)
+    squad_entries_by_team_id = {
+        team_id: _squad_entries_for_team(
+            teams_by_id[team_id],
+            fifa_world_cup_squads_by_team_name,
+            fifa_squads_by_team_name,
+        )
+        for team_id in fixture_team_ids
+    }
 
     players: list[dict[str, object]] = []
     for source, _team_source_key, team_id in sorted(source_team_keys):
         team = teams_by_id[team_id]
-        for index, position in enumerate(SQUAD_POSITIONS, start=1):
+        squad_entries = squad_entries_by_team_id.get(
+            team_id,
+            _generated_squad_entries(str(team["canonical_name"])),
+        )
+        for index, entry in enumerate(squad_entries, start=1):
+            position = str(entry["position"])
+            player_id = _player_id_for_entry(team_id, index, entry)
+            player_source_id = _player_source_id_for_entry(team_id, index, entry)
             players.append(
                 {
-                    "id": _player_id(team_id, index),
+                    "id": player_id,
                     "source": source,
-                    "source_id": _player_source_id(team_id, index),
-                    "canonical_name": _player_name(str(team["canonical_name"]), position, index),
+                    "source_id": player_source_id,
+                    "canonical_name": str(entry["name"]),
                     "country_code": team.get("country_code"),
+                    "birth_date": entry.get("birth_date"),
                     "primary_position": position,
                     "position_group": position_group_for(position),
                 }
@@ -464,20 +538,36 @@ def _player_population_payload(
     for team_id in sorted(fixture_team_ids):
         source, team_source_key = fixture_source_key_by_team[team_id]
         rating = team_ratings.get(team_id, 1500.0)
-        for index, position in enumerate(SQUAD_POSITIONS, start=1):
-            player_id = _player_id(team_id, index)
-            market_value = _projected_market_value(rating, position, index)
+        team = teams_by_id[team_id]
+        squad_entries = squad_entries_by_team_id.get(
+            team_id,
+            _generated_squad_entries(str(team["canonical_name"])),
+        )
+        for index, entry in enumerate(squad_entries, start=1):
+            position = str(entry["position"])
+            player_id = _player_id_for_entry(team_id, index, entry)
+            player_source_id = _player_source_id_for_entry(team_id, index, entry)
+            market_value = (
+                float(entry["market_value"])
+                if entry.get("market_value") is not None
+                else _projected_market_value(rating, position, index)
+            )
             memberships.append(
                 {
-                    "id": stable_entity_id("membership", team_id, player_id, readable=player_id),
+                    "id": stable_entity_id(
+                        "membership",
+                        team_id,
+                        player_source_id,
+                        readable=player_source_id,
+                    ),
                     "source": source,
                     "team_source_id": team_source_key,
-                    "player_source_id": _player_source_id(team_id, index),
+                    "player_source_id": player_source_id,
                     "valid_from": "2024-01-01T00:00:00+00:00",
                     "valid_to": None,
                     "as_of_date": "2026-05-25T00:00:00+00:00",
                     "squad_status": "active",
-                    "shirt_number": index,
+                    "shirt_number": int(entry.get("shirt_number") or index),
                 }
             )
             player_values.append(
@@ -485,16 +575,16 @@ def _player_population_payload(
                     "id": stable_entity_id(
                         "player_value",
                         team_id,
-                        player_id,
+                        player_source_id,
                         PROJECTED_VALUE_AS_OF.isoformat(),
-                        readable=player_id,
+                        readable=player_source_id,
                     ),
                     "source": source,
                     "team_source_id": team_source_key,
-                    "player_source_id": _player_source_id(team_id, index),
+                    "player_source_id": player_source_id,
                     "as_of_date": PROJECTED_VALUE_AS_OF.isoformat(),
                     "market_value": market_value,
-                    "currency": "EUR",
+                    "currency": str(entry.get("currency") or "EUR"),
                 }
             )
             player_ratings.extend(
@@ -503,11 +593,15 @@ def _player_population_payload(
                     team_source_key=team_source_key,
                     team_id=team_id,
                     player_id=player_id,
-                    player_source_id=_player_source_id(team_id, index),
+                    player_source_id=player_source_id,
                     position=position,
                     roster_index=index,
                     team_rating=rating,
                     market_value=market_value,
+                    projected_xi_probability=entry.get("projected_xi_probability"),
+                    availability_status=entry.get("availability_status"),
+                    club_minutes_90d=entry.get("club_minutes_90d"),
+                    projection_source=entry.get("source"),
                 )
             )
 
@@ -521,7 +615,16 @@ def _player_population_payload(
         kickoff = _parse_datetime(match["match_date_utc"])
         as_of_date = (kickoff + timedelta(hours=3)).isoformat()
         formation = _formation_for(team_id, str(match["match_id"]))
-        selected_players = _selected_players_for_match(team_id, str(match["match_id"]), formation)
+        squad_entries = squad_entries_by_team_id.get(
+            team_id,
+            _generated_squad_entries(str(teams_by_id[team_id]["canonical_name"])),
+        )
+        selected_players = _selected_players_for_match(
+            team_id,
+            str(match["match_id"]),
+            formation,
+            roster_positions=_selection_positions_for_squad(squad_entries),
+        )
         lineup_id = stable_entity_id("lineup", str(match["match_id"]), team_id, readable=str(match["match_id"]))
         lineups.append(
             {
@@ -538,19 +641,21 @@ def _player_population_payload(
             selected_players,
             start=1,
         ):
-            player_id = _player_id(team_id, index)
+            entry = squad_entries[index - 1]
+            player_id = _player_id_for_entry(team_id, index, entry)
+            player_source_id = _player_source_id_for_entry(team_id, index, entry)
             stat_payload = {
                 "id": stable_entity_id(
                     "player_stat",
                     str(match["match_id"]),
                     team_id,
-                    player_id,
-                    readable=player_id,
+                    player_source_id,
+                    readable=player_source_id,
                 ),
                 "source": source,
                 "match_source_id": _payload_source_match_id(match),
                 "team_source_id": team_source_key,
-                "player_source_id": _player_source_id(team_id, index),
+                "player_source_id": player_source_id,
                 "as_of_date": as_of_date,
                 "position": assigned_position,
                 "position_group": position_group_for(assigned_position),
@@ -564,13 +669,13 @@ def _player_population_payload(
                         "id": stable_entity_id(
                             "lineup_player",
                             lineup_id,
-                            player_id,
-                            readable=player_id,
+                            player_source_id,
+                            readable=player_source_id,
                         ),
                         "source": source,
                         "lineup_id": lineup_id,
                         "team_source_id": team_source_key,
-                        "player_source_id": _player_source_id(team_id, index),
+                        "player_source_id": player_source_id,
                         "is_starter": True,
                         "position": assigned_position,
                         "position_group": position_group_for(assigned_position),
@@ -578,6 +683,14 @@ def _player_population_payload(
                         "minutes": minutes,
                     }
                 )
+
+    official_lineups, official_lineup_players = _fifa_fixture_lineup_payloads(
+        fixture_matches=fixture_matches,
+        fifa_match_lineups=fifa_match_lineups,
+        squad_entries_by_team_id=squad_entries_by_team_id,
+    )
+    lineups.extend(official_lineups)
+    lineup_players.extend(official_lineup_players)
 
     return {
         "players": players,
@@ -588,6 +701,378 @@ def _player_population_payload(
         "lineups": lineups,
         "lineup_players": lineup_players,
     }
+
+
+def _load_fifa_match_centre_lineups() -> list[dict[str, Any]]:
+    path = default_fifa_match_centre_lineups_path()
+    if not path.exists():
+        return []
+    document = json.loads(path.read_text(encoding="utf-8"))
+    matches = document.get("matches", [])
+    return [match for match in matches if isinstance(match, dict)]
+
+
+def _load_fifa_world_cup_squads_by_team_name() -> dict[str, list[dict[str, Any]]]:
+    path = default_fifa_world_cup_squads_path()
+    if not path.exists():
+        return {}
+    document = json.loads(path.read_text(encoding="utf-8"))
+    squads: dict[str, list[dict[str, Any]]] = {}
+    for team in document.get("teams", []):
+        if not isinstance(team, dict):
+            continue
+        team_name = str(team.get("team_name") or "")
+        players = team.get("players", [])
+        if not team_name or not isinstance(players, list):
+            continue
+        squad_source = str(team.get("squad_source") or "FIFA squad API")
+        entries = [
+            _fifa_world_cup_squad_player_entry(player, squad_source=squad_source)
+            for player in players
+            if isinstance(player, dict)
+        ]
+        if entries:
+            for lookup_name in _team_name_lookup_names(team_name):
+                squads[lookup_name] = _with_curated_squad_overrides(lookup_name, entries)
+    return squads
+
+
+def _fifa_matchday_squads_by_team_name(
+    fifa_match_lineups: list[dict[str, Any]],
+) -> dict[str, list[dict[str, Any]]]:
+    squads: dict[str, list[dict[str, Any]]] = {}
+    for match in fifa_match_lineups:
+        for side in ("home", "away"):
+            team = match.get(side, {})
+            if not isinstance(team, dict):
+                continue
+            team_name = str(team.get("team_name") or "")
+            players = team.get("players", [])
+            if not team_name or team_name in squads or not isinstance(players, list):
+                continue
+            entries = [_fifa_player_entry(player) for player in players]
+            for lookup_name in _team_name_lookup_names(team_name):
+                squads.setdefault(lookup_name, entries)
+    return squads
+
+
+def _squad_entries_for_team(
+    team: dict[str, Any],
+    fifa_world_cup_squads_by_team_name: dict[str, list[dict[str, Any]]],
+    fifa_squads_by_team_name: dict[str, list[dict[str, Any]]],
+) -> list[dict[str, Any]]:
+    team_name = str(team["canonical_name"])
+    fifa_world_cup_squad = fifa_world_cup_squads_by_team_name.get(team_name)
+    matchday_squad = fifa_squads_by_team_name.get(team_name)
+    if fifa_world_cup_squad:
+        return _with_matchday_squad_signals(fifa_world_cup_squad, matchday_squad)
+    if team_name in OFFICIAL_WORLD_CUP_SQUADS:
+        return OFFICIAL_WORLD_CUP_SQUADS[team_name]
+    if matchday_squad:
+        return matchday_squad
+    return _generated_squad_entries(team_name)
+
+
+def _generated_squad_entries(team_name: str) -> list[dict[str, Any]]:
+    return [
+        {
+            "name": _player_name(team_name, position, index),
+            "shirt_number": index,
+            "position": position,
+            "market_value": None,
+            "source": "stage7 deterministic projection",
+            "projected_xi_probability": max(0.08, min(0.88, 1.0 - (index - 1) * 0.04)),
+            "availability_status": "available",
+        }
+        for index, position in enumerate(SQUAD_POSITIONS, start=1)
+    ]
+
+
+def _selection_positions_for_squad(squad_entries: list[dict[str, Any]]) -> list[str]:
+    positions = [str(entry["position"]) for entry in squad_entries]
+    balanced = list(SQUAD_POSITIONS)
+    if len(squad_entries) > len(balanced):
+        balanced.extend(positions[len(balanced) :])
+    return balanced[: len(squad_entries)]
+
+
+def _fifa_player_entry(player: dict[str, Any]) -> dict[str, Any]:
+    status = str(player.get("status") or "")
+    return {
+        "fifa_player_id": str(player.get("fifa_player_id") or ""),
+        "name": _display_player_name(str(player.get("name") or "")),
+        "shirt_number": int(player.get("shirt_number") or 0),
+        "position": _fifa_position_group(player.get("position_code")),
+        "market_value": None,
+        "source": "FIFA match centre",
+        "projected_xi_probability": 0.88 if status == "starter" else 0.22,
+        "availability_status": "available",
+    }
+
+
+def _fifa_world_cup_squad_player_entry(
+    player: dict[str, Any],
+    *,
+    squad_source: str,
+) -> dict[str, Any]:
+    return {
+        "fifa_player_id": str(player.get("fifa_player_id") or ""),
+        "name": _display_player_name(str(player.get("name") or "")),
+        "shirt_number": int(player.get("shirt_number") or 0),
+        "position": _fifa_position_group(
+            player.get("real_position_code")
+            if player.get("real_position_code") is not None
+            else player.get("position_code")
+        ),
+        "market_value": None,
+        "currency": "EUR",
+        "source": squad_source,
+        "projected_xi_probability": None,
+        "availability_status": (
+            "available" if player.get("active_status") in {None, 1, "1"} else "unavailable"
+        ),
+        "birth_date": _date_part(player.get("birth_date")),
+        "height_cm": player.get("height_cm"),
+        "weight_kg": player.get("weight_kg"),
+    }
+
+
+def _with_curated_squad_overrides(
+    team_name: str,
+    squad_entries: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    overrides = {
+        _normalize_player_name(str(player.get("name") or "")): player
+        for player in OFFICIAL_WORLD_CUP_SQUADS.get(team_name, [])
+    }
+    if not overrides:
+        return squad_entries
+
+    rows: list[dict[str, Any]] = []
+    for entry in squad_entries:
+        override = overrides.get(_normalize_player_name(str(entry.get("name") or "")))
+        if not override:
+            rows.append(entry)
+            continue
+        merged = dict(entry)
+        for key in (
+            "position",
+            "market_value",
+            "currency",
+            "projected_xi_probability",
+            "availability_status",
+            "club_minutes_90d",
+        ):
+            if override.get(key) is not None:
+                merged[key] = override[key]
+        sources = [str(entry.get("source") or "FIFA squad API")]
+        if override.get("source"):
+            sources.append(str(override["source"]))
+        merged["source"] = "; ".join(dict.fromkeys(sources))
+        rows.append(merged)
+    return rows
+
+
+def _with_matchday_squad_signals(
+    squad_entries: list[dict[str, Any]],
+    matchday_squad: list[dict[str, Any]] | None,
+) -> list[dict[str, Any]]:
+    if not matchday_squad:
+        return squad_entries
+    by_fifa_id = {
+        str(player.get("fifa_player_id") or ""): player
+        for player in matchday_squad
+        if player.get("fifa_player_id")
+    }
+    by_name = {
+        _normalize_player_name(str(player.get("name") or "")): player
+        for player in matchday_squad
+    }
+    rows: list[dict[str, Any]] = []
+    for entry in squad_entries:
+        matchday_entry = by_fifa_id.get(str(entry.get("fifa_player_id") or "")) or by_name.get(
+            _normalize_player_name(str(entry.get("name") or ""))
+        )
+        if not matchday_entry:
+            rows.append(entry)
+            continue
+        merged = dict(entry)
+        for key in ("projected_xi_probability", "availability_status"):
+            if matchday_entry.get(key) is not None:
+                merged[key] = matchday_entry[key]
+        sources = [str(entry.get("source") or "FIFA squad API")]
+        if matchday_entry.get("source"):
+            sources.append(str(matchday_entry["source"]))
+        merged["source"] = "; ".join(dict.fromkeys(sources))
+        rows.append(merged)
+    return rows
+
+
+def _fifa_fixture_lineup_payloads(
+    *,
+    fixture_matches: list[dict[str, Any]],
+    fifa_match_lineups: list[dict[str, Any]],
+    squad_entries_by_team_id: dict[str, list[dict[str, Any]]],
+) -> tuple[list[dict[str, object]], list[dict[str, object]]]:
+    lineups: list[dict[str, object]] = []
+    lineup_players: list[dict[str, object]] = []
+    for fifa_match in fifa_match_lineups:
+        match = _fixture_match_for_fifa_match(fixture_matches, fifa_match)
+        if match is None:
+            continue
+        kickoff = _parse_datetime(fifa_match.get("date") or match["match_date_utc"])
+        as_of_date = (kickoff - timedelta(hours=1)).isoformat()
+        for side in ("home", "away"):
+            team = fifa_match.get(side, {})
+            if not isinstance(team, dict):
+                continue
+            starters = [
+                player
+                for player in team.get("players", [])
+                if isinstance(player, dict) and player.get("status") == "starter"
+            ]
+            if len(starters) != 11:
+                continue
+            team_id = str(match[f"{side}_team_id"])
+            team_source_key = str(match[f"{side}_team_source_name"])
+            lineup_id = stable_entity_id(
+                "lineup",
+                str(match["match_id"]),
+                team_id,
+                "fifa_match_centre",
+                readable=str(match["match_id"]),
+            )
+            lineups.append(
+                {
+                    "id": lineup_id,
+                    "source": str(match["source"]),
+                    "match_source_id": _payload_source_match_id(match),
+                    "team_source_id": team_source_key,
+                    "status": "confirmed",
+                    "formation": team.get("formation")
+                    or _formation_for(team_id, str(match["match_id"])),
+                    "as_of_date": as_of_date,
+                }
+            )
+            roster = squad_entries_by_team_id.get(team_id, [])
+            for sort_order, fifa_player in enumerate(starters, start=1):
+                roster_index = _roster_index_for_fifa_player(roster, fifa_player)
+                if roster_index is None:
+                    continue
+                roster_entry = roster[roster_index - 1]
+                player_id = _player_id_for_entry(team_id, roster_index, roster_entry)
+                player_source_id = _player_source_id_for_entry(
+                    team_id,
+                    roster_index,
+                    roster_entry,
+                )
+                assigned_position = _fifa_position_group(fifa_player.get("position_code"))
+                lineup_players.append(
+                    {
+                        "id": stable_entity_id(
+                            "lineup_player",
+                            lineup_id,
+                            player_source_id,
+                            "fifa_match_centre",
+                            readable=player_source_id,
+                        ),
+                        "source": str(match["source"]),
+                        "lineup_id": lineup_id,
+                        "team_source_id": team_source_key,
+                        "player_source_id": player_source_id,
+                        "is_starter": True,
+                        "position": assigned_position,
+                        "position_group": position_group_for(assigned_position),
+                        "sort_order": sort_order,
+                        "minutes": None,
+                    }
+                )
+    return lineups, lineup_players
+
+
+def _fixture_match_for_fifa_match(
+    fixture_matches: list[dict[str, Any]],
+    fifa_match: dict[str, Any],
+) -> dict[str, Any] | None:
+    home = fifa_match.get("home", {})
+    away = fifa_match.get("away", {})
+    if not isinstance(home, dict) or not isinstance(away, dict):
+        return None
+    home_name = _raw_team_name(home.get("team_name"))
+    away_name = _raw_team_name(away.get("team_name"))
+    date = str(fifa_match.get("date") or "")[:10]
+    for match in fixture_matches:
+        if (
+            str(match["home_team_source_name"]) == home_name
+            and str(match["away_team_source_name"]) == away_name
+            and str(match["match_date_utc"])[:10] == date
+        ):
+            return match
+    for match in fixture_matches:
+        if (
+            str(match["home_team_source_name"]) == home_name
+            and str(match["away_team_source_name"]) == away_name
+        ):
+            return match
+    return None
+
+
+def _roster_index_for_fifa_player(
+    roster: list[dict[str, Any]],
+    fifa_player: dict[str, Any],
+) -> int | None:
+    fifa_player_id = str(fifa_player.get("fifa_player_id") or "")
+    shirt_number = int(fifa_player.get("shirt_number") or 0)
+    name = _display_player_name(str(fifa_player.get("name") or ""))
+    for index, entry in enumerate(roster, start=1):
+        if fifa_player_id and str(entry.get("fifa_player_id") or "") == fifa_player_id:
+            return index
+    for index, entry in enumerate(roster, start=1):
+        if shirt_number and int(entry.get("shirt_number") or 0) == shirt_number:
+            return index
+    for index, entry in enumerate(roster, start=1):
+        if _normalize_player_name(str(entry.get("name") or "")) == _normalize_player_name(name):
+            return index
+    return None
+
+
+def _fifa_position_group(position_code: object) -> str:
+    try:
+        return FIFA_POSITION_GROUPS.get(int(position_code), "CM")
+    except (TypeError, ValueError):
+        return "CM"
+
+
+def _raw_team_name(name: object) -> str:
+    text = str(name or "")
+    return FIFA_TEAM_NAME_ALIASES.get(text, text)
+
+
+def _team_name_lookup_names(name: str) -> set[str]:
+    return {name, _raw_team_name(name)}
+
+
+def _display_player_name(name: str) -> str:
+    return " ".join(_display_name_word(word) for word in name.split())
+
+
+def _display_name_word(word: str) -> str:
+    if word.isupper():
+        return word.title()
+    if len(word) > 2 and word[:2] == "Mc" and word[2:].isupper():
+        return f"Mc{word[2:].title()}"
+    return word
+
+
+def _date_part(value: object) -> str | None:
+    if value is None:
+        return None
+    text = str(value)
+    return text[:10] if len(text) >= 10 else text
+
+
+def _normalize_player_name(name: str) -> str:
+    return " ".join(name.lower().split())
 
 
 def _team_rating_payloads(
@@ -620,6 +1105,244 @@ def _team_rating_payloads(
             }
         )
     return rows
+
+
+def _historical_team_rating_payloads(
+    training_matches: list[dict[str, Any]],
+    *,
+    training_cutoff: datetime,
+) -> list[dict[str, object]]:
+    cutoff = _ensure_utc(training_cutoff)
+    model = EloModel(default_rating=1500.0)
+    rows: list[dict[str, object]] = []
+    for match in _chronological_matches(training_matches):
+        kickoff = _parse_datetime(match["match_date_utc"])
+        if kickoff >= cutoff:
+            continue
+        target = match.get("target_wdl")
+        if target not in {"H", "D", "A"}:
+            continue
+        as_of_date = kickoff - timedelta(minutes=1)
+        for side in ("home", "away"):
+            team_id = str(match[f"{side}_team_id"])
+            team_source_key = str(match[f"{side}_team_source_name"])
+            rows.append(
+                {
+                    "id": stable_entity_id(
+                        "team_rating",
+                        team_id,
+                        "stage7_pre_match_elo",
+                        as_of_date.isoformat(),
+                        str(match["match_id"]),
+                        side,
+                        readable=team_id,
+                    ),
+                    "source": str(match["source"]),
+                    "team_source_id": team_source_key,
+                    "as_of_date": as_of_date.isoformat(),
+                    "rating_type": "stage7_pre_match_elo",
+                    "rating_value": round(model.rating_for(team_id), 6),
+                    "uncertainty": 85.0,
+                    "model_version": "stage7_elo_rollforward_v0",
+                    "metadata_json": {
+                        "match_id": str(match["match_id"]),
+                        "side": side,
+                        "leakage_guard": "rating captured before applying this match result",
+                    },
+                }
+            )
+        model.update_from_result(
+            home_team_id=str(match["home_team_id"]),
+            away_team_id=str(match["away_team_id"]),
+            target_wdl=str(target),
+            is_neutral_site=bool(match["is_neutral_site"]),
+        )
+    return rows
+
+
+def _team_match_stat_payloads(training_matches: list[dict[str, Any]]) -> list[dict[str, object]]:
+    rows: list[dict[str, object]] = []
+    for match in _chronological_matches(training_matches):
+        if match.get("target_wdl") not in {"H", "D", "A"}:
+            continue
+        kickoff = _parse_datetime(match["match_date_utc"])
+        as_of_date = kickoff + timedelta(hours=3)
+        home_score = int(match["home_score_ft"])
+        away_score = int(match["away_score_ft"])
+        for side, opponent_side, goals_for, goals_against in (
+            ("home", "away", home_score, away_score),
+            ("away", "home", away_score, home_score),
+        ):
+            team_id = str(match[f"{side}_team_id"])
+            team_source_key = str(match[f"{side}_team_source_name"])
+            opponent_team_id = str(match[f"{opponent_side}_team_id"])
+            profile = _score_proxy_team_match_stats(
+                team_id=team_id,
+                match_id=str(match["match_id"]),
+                goals_for=goals_for,
+                goals_against=goals_against,
+            )
+            rows.append(
+                {
+                    "id": stable_entity_id(
+                        "team_stat",
+                        str(match["match_id"]),
+                        team_id,
+                        "stage7_score_proxy",
+                        readable=str(match["match_id"]),
+                    ),
+                    "source": "stage7_score_proxy",
+                    "mapping_source": str(match["source"]),
+                    "match_source_id": _payload_source_match_id(match),
+                    "team_source_id": team_source_key,
+                    "as_of_date": as_of_date.isoformat(),
+                    **profile,
+                    "metadata_json": {
+                        "proxy_only": True,
+                        "source_match_id": str(match["source_match_id"]),
+                        "opponent_team_id": opponent_team_id,
+                        "goals_for": goals_for,
+                        "goals_against": goals_against,
+                        "leakage_guard": (
+                            "post-match row; training features must only use rows "
+                            "before prediction time"
+                        ),
+                    },
+                }
+            )
+    return rows
+
+
+def _score_proxy_team_match_stats(
+    *,
+    team_id: str,
+    match_id: str,
+    goals_for: int,
+    goals_against: int,
+) -> dict[str, float]:
+    salt = int(stable_hash(team_id, match_id, "team_stats"), 16)
+    open_play_bias = (salt % 7) * 0.04
+    possession = max(
+        35.0,
+        min(
+            65.0,
+            50.0 + (goals_for - goals_against) * 4.0 + ((salt // 7) % 7 - 3),
+        ),
+    )
+    shots = max(3.0, 7.0 + goals_for * 2.8 - goals_against * 0.7 + ((salt // 49) % 5))
+    shots_on_target = min(shots, max(1.0, goals_for + 1.0 + ((salt // 245) % 3)))
+    xg = max(0.15, goals_for * 0.72 + shots_on_target * 0.11 + open_play_bias)
+    set_piece_xg = max(0.02, min(xg * 0.42, 0.08 + ((salt // 735) % 5) * 0.05))
+    crosses = max(4.0, shots * 1.15 + ((salt // 3675) % 6))
+    long_balls = max(8.0, 18.0 - (possession - 50.0) * 0.18 + ((salt // 22050) % 8))
+    pressing_proxy = max(0.1, min(1.0, 0.46 + (possession - 50.0) / 120.0 + goals_for * 0.025))
+    fouls = max(4.0, 11.0 + goals_against * 1.2 - goals_for * 0.4 + ((salt // 154350) % 4))
+    return {
+        "shots": round(shots, 3),
+        "shots_on_target": round(shots_on_target, 3),
+        "xg": round(xg, 3),
+        "possession": round(possession, 3),
+        "crosses": round(crosses, 3),
+        "long_balls": round(long_balls, 3),
+        "set_piece_xg": round(set_piece_xg, 3),
+        "pressing_proxy": round(pressing_proxy, 3),
+        "fouls": round(fouls, 3),
+    }
+
+
+def _standing_snapshot_payloads(training_matches: list[dict[str, Any]]) -> list[dict[str, object]]:
+    rows: list[dict[str, object]] = []
+    records: dict[tuple[str, str, str], dict[str, int]] = defaultdict(
+        lambda: {
+            "played": 0,
+            "won": 0,
+            "drawn": 0,
+            "lost": 0,
+            "goals_for": 0,
+            "goals_against": 0,
+            "points": 0,
+        }
+    )
+    for match in _chronological_matches(training_matches):
+        if match.get("target_wdl") not in {"H", "D", "A"}:
+            continue
+        kickoff = _parse_datetime(match["match_date_utc"])
+        as_of_date = kickoff - timedelta(minutes=1)
+        competition_id = str(match["competition_id"])
+        season_id = str(match["season_id"])
+        target = str(match["target_wdl"])
+        for side in ("home", "away"):
+            team_id = str(match[f"{side}_team_id"])
+            team_source_key = str(match[f"{side}_team_source_name"])
+            record = records[(competition_id, season_id, team_id)]
+            rows.append(
+                {
+                    "id": stable_entity_id(
+                        "standing",
+                        competition_id,
+                        season_id,
+                        team_id,
+                        as_of_date.isoformat(),
+                        str(match["match_id"]),
+                        side,
+                        readable=team_id,
+                    ),
+                    "source": "stage7_standings_rollforward",
+                    "mapping_source": str(match["source"]),
+                    "competition_id": competition_id,
+                    "season_id": season_id,
+                    "team_source_id": team_source_key,
+                    "as_of_date": as_of_date.isoformat(),
+                    "stage": match.get("stage"),
+                    "round": match.get("round"),
+                    **record,
+                    "metadata_json": {
+                        "match_id": str(match["match_id"]),
+                        "side": side,
+                        "leakage_guard": "standing captured before applying this match result",
+                    },
+                }
+            )
+        _update_standing_record(
+            records[(competition_id, season_id, str(match["home_team_id"]))],
+            goals_for=int(match["home_score_ft"]),
+            goals_against=int(match["away_score_ft"]),
+            result={"H": "W", "D": "D", "A": "L"}[target],
+        )
+        _update_standing_record(
+            records[(competition_id, season_id, str(match["away_team_id"]))],
+            goals_for=int(match["away_score_ft"]),
+            goals_against=int(match["home_score_ft"]),
+            result={"H": "L", "D": "D", "A": "W"}[target],
+        )
+    return rows
+
+
+def _update_standing_record(
+    record: dict[str, int],
+    *,
+    goals_for: int,
+    goals_against: int,
+    result: str,
+) -> None:
+    record["played"] += 1
+    record["goals_for"] += goals_for
+    record["goals_against"] += goals_against
+    if result == "W":
+        record["won"] += 1
+        record["points"] += 3
+    elif result == "D":
+        record["drawn"] += 1
+        record["points"] += 1
+    else:
+        record["lost"] += 1
+
+
+def _chronological_matches(matches: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return sorted(
+        matches,
+        key=lambda row: (str(row["match_date_utc"]), str(row["match_id"])),
+    )
 
 
 def _team_ids_for_matches(matches: list[dict[str, Any]]) -> set[str]:
@@ -710,8 +1433,28 @@ def _player_id(team_id: str, index: int) -> str:
     return stable_entity_id("player", team_id, index, readable=f"{team_id}_p{index:02d}")
 
 
+def _player_id_for_entry(team_id: str, index: int, entry: dict[str, Any]) -> str:
+    fifa_player_id = str(entry.get("fifa_player_id") or "")
+    if fifa_player_id:
+        return stable_entity_id(
+            "player",
+            team_id,
+            "fifa",
+            fifa_player_id,
+            readable=f"{team_id}_fifa_{fifa_player_id}",
+        )
+    return _player_id(team_id, index)
+
+
 def _player_source_id(team_id: str, index: int) -> str:
     return f"{team_id}_p{index:02d}"
+
+
+def _player_source_id_for_entry(team_id: str, index: int, entry: dict[str, Any]) -> str:
+    fifa_player_id = str(entry.get("fifa_player_id") or "")
+    if fifa_player_id:
+        return f"{team_id}_fifa_{fifa_player_id}"
+    return _player_source_id(team_id, index)
 
 
 def _player_name(team_name: str, position: str, index: int) -> str:
@@ -725,6 +1468,10 @@ def _projected_market_value(rating: float, position: str, index: int) -> float:
     return round(8_000_000.0 * rating_component * depth_component * position_component, 2)
 
 
+def _bounded_float(value: object, *, minimum: float, maximum: float) -> float:
+    return max(minimum, min(maximum, float(value)))
+
+
 def _player_rating_payloads(
     *,
     source: str,
@@ -736,9 +1483,17 @@ def _player_rating_payloads(
     roster_index: int,
     team_rating: float,
     market_value: float,
+    projected_xi_probability: object | None = None,
+    availability_status: object | None = None,
+    club_minutes_90d: object | None = None,
+    projection_source: object | None = None,
 ) -> list[dict[str, object]]:
     value_index = min(100.0, max(1.0, market_value / 300_000.0))
-    starter_likelihood = max(0.05, min(0.92, 1.0 - (roster_index - 1) * 0.04))
+    starter_likelihood = (
+        _bounded_float(projected_xi_probability, minimum=0.0, maximum=1.0)
+        if projected_xi_probability is not None
+        else max(0.05, min(0.92, 1.0 - (roster_index - 1) * 0.04))
+    )
     attacking_bias = {
         "GK": 0.02,
         "CB": 0.08,
@@ -776,7 +1531,14 @@ def _player_rating_payloads(
             "metadata_json": {
                 "team_id": team_id,
                 "position_group": position_group_for(position),
-                "source": "stage7 deterministic projection",
+                "projected_xi_probability": round(starter_likelihood, 6),
+                "availability_status": str(availability_status or "available"),
+                "source": str(projection_source or "stage7 deterministic projection"),
+                **(
+                    {"club_minutes_90d": int(club_minutes_90d)}
+                    if club_minutes_90d is not None
+                    else {}
+                ),
             },
         }
         for rating_type, rating_value in ratings.items()
@@ -815,13 +1577,16 @@ def _selected_players_for_match(
     team_id: str,
     match_id: str,
     formation: str,
+    *,
+    roster_positions: list[str] | None = None,
 ) -> list[tuple[int, str, int, bool]]:
+    positions = roster_positions or SQUAD_POSITIONS
     used: set[int] = set()
     selected: list[tuple[int, str, int, bool]] = []
     for slot in FORMATION_SLOTS[formation]:
         candidates = [
             index
-            for index, position in enumerate(SQUAD_POSITIONS, start=1)
+            for index, position in enumerate(positions, start=1)
             if index not in used and position_group_for(position) in SLOT_ELIGIBILITY[slot]
         ]
         candidates.sort(key=lambda index: stable_hash(team_id, match_id, slot, index))
@@ -829,10 +1594,10 @@ def _selected_players_for_match(
         used.add(choice)
         selected.append((choice, slot, 90, True))
 
-    substitutes = [index for index in range(1, len(SQUAD_POSITIONS) + 1) if index not in used]
+    substitutes = [index for index in range(1, len(positions) + 1) if index not in used]
     substitutes.sort(key=lambda index: stable_hash(team_id, match_id, "sub", index))
     for substitute in substitutes[:5]:
-        selected.append((substitute, SQUAD_POSITIONS[substitute - 1], 18, False))
+        selected.append((substitute, positions[substitute - 1], 18, False))
     return selected
 
 
