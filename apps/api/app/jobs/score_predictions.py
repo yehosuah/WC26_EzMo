@@ -7,8 +7,14 @@ from typing import Iterable
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.api.publication_evidence import populate_publication_evidence
 from app.domain.ids import stable_entity_id
-from app.models import Match, MatchPrediction, ModelMetric, PredictionComponent
+from app.models import Match, MatchPrediction, ModelMetric, PredictionComponent, PredictionRun
+from app.predictions.service import (
+    DEFAULT_SNAPSHOT_FLUSH_BATCH_SIZE,
+    run_prediction_snapshots as _run_prediction_snapshots,
+)
+from app.schemas import PublicationEvidenceGenerationResponse
 from wc26.evaluation.metrics import (
     ProbabilityTriplet,
     log_loss,
@@ -32,6 +38,51 @@ class MetricObservation:
     log_loss: float
     brier_score: float
     ranked_probability_score: float
+
+
+def run_live_prediction_snapshots(
+    db: Session,
+    *,
+    predicted_at: datetime | None = None,
+    flush_batch_size: int | None = DEFAULT_SNAPSHOT_FLUSH_BATCH_SIZE,
+) -> PredictionRun:
+    return run_prediction_snapshots(
+        db,
+        predicted_at=predicted_at,
+        run_kind="live",
+        flush_batch_size=flush_batch_size,
+    )
+
+
+def run_prediction_snapshots(
+    db: Session,
+    *,
+    predicted_at: datetime | None = None,
+    run_kind: str = "live",
+    flush_batch_size: int | None = DEFAULT_SNAPSHOT_FLUSH_BATCH_SIZE,
+) -> PredictionRun:
+    run = _run_prediction_snapshots(
+        db,
+        predicted_at=predicted_at,
+        run_kind=run_kind,
+        flush_batch_size=flush_batch_size,
+    )
+    ensure_publication_evidence_for_run(db, run=run)
+    return run
+
+
+def ensure_publication_evidence_for_run(
+    db: Session,
+    *,
+    run: PredictionRun,
+    generated_at: datetime | None = None,
+) -> PublicationEvidenceGenerationResponse | None:
+    if run.run_kind != "live" or run.status != "completed":
+        return None
+    response = populate_publication_evidence(db, run=run, generated_at=generated_at)
+    db.commit()
+    db.refresh(run)
+    return response
 
 
 def score_completed_predictions(
@@ -135,8 +186,9 @@ def _persist_metric_aggregates(
         ]
         if not model_observations:
             continue
-        window_start = min(observation.predicted_at for observation in model_observations)
-        window_end = max(observation.predicted_at for observation in model_observations)
+        predicted_times = [_ensure_utc(observation.predicted_at) for observation in model_observations]
+        window_start = min(predicted_times)
+        window_end = max(predicted_times)
         for metric_name in ("log_loss", "brier_score", "ranked_probability_score"):
             metric_value = sum(
                 getattr(observation, metric_name) for observation in model_observations

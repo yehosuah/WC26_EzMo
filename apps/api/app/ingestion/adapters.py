@@ -91,6 +91,8 @@ SOURCE_TYPES = {
     "soccerdata_clubelo": "ratings",
     "football_data_org": "fixtures",
     "api_football_free": "fixtures",
+    "official_player_availability_provider": "availability",
+    "official_lineup_provider": "lineups",
     "kaggle_public": "imports",
     "manual_public_import": "imports",
 }

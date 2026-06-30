@@ -58,6 +58,8 @@ export type DataQualityWarning = {
   player_id?: string | null;
 };
 
+export type HealthStatus = "healthy" | "warning" | "stale" | "broken";
+
 export type LineupStarter = {
   player_id: string;
   player_name: string;
@@ -181,6 +183,10 @@ export type MatchPredictionDetail = {
   is_calibrated: boolean;
   status: string;
   components: PredictionComponent[];
+  publication_readiness: "ready_to_publish" | "publish_with_caveats" | "screen_grade" | "blocked";
+  warnings: DataQualityWarning[];
+  why_uncertain: string[];
+  what_would_change_this: string[];
 };
 
 export type PredictionSnapshotSummary = {
@@ -254,6 +260,86 @@ export type ModelWarning = {
   message: string;
   metric_name?: string | null;
   metric_value?: number | null;
+};
+
+export type EvidenceStatus = "present" | "generated" | "missing" | "stale" | "blocking";
+
+export type ModelPromotionGate = {
+  code: string;
+  status: "passed" | "warning" | "blocked";
+  message: string;
+  metric_name?: string | null;
+  metric_value?: number | null;
+  threshold?: number | null;
+  decision_impact: string;
+};
+
+export type ModelPromotionGatesResponse = {
+  generated_at: string;
+  status: "passed" | "warning" | "blocked";
+  summary: {
+    gates_passed: number;
+    gates_warning: number;
+    gates_blocked: number;
+    required_log_loss_lift_pct: number;
+    best_model_key: string | null;
+  };
+  gates: ModelPromotionGate[];
+  warnings: ModelWarning[];
+};
+
+export type EvidenceOpenItem = {
+  code: string;
+  description: string;
+  owner?: string | null;
+  deadline?: string | null;
+  readiness_impact?: string | null;
+  status: string;
+  evidence_label?: string;
+};
+
+export type ModelPublicationMemoResponse = {
+  memo_id: string;
+  run_id: string;
+  generated_at: string;
+  evidence_status: EvidenceStatus;
+  recommendation: "publish" | "publish_with_caveats" | "screen_grade_only" | "block";
+  decision_hinge: string;
+  source_scope: Record<string, unknown>;
+  model_scope: Record<string, unknown>;
+  material_outputs: Record<string, unknown>;
+  open_items: EvidenceOpenItem[];
+};
+
+export type PredictionAuditPackResponse = {
+  audit_pack_id: string;
+  run_id: string;
+  generated_at: string;
+  evidence_status: EvidenceStatus;
+  readiness_label: "ready_to_publish" | "publish_with_caveats" | "screen_grade" | "blocked";
+  calculation_integrity: Record<string, unknown>;
+  source_integrity: Record<string, unknown>;
+  decision_readiness: Record<string, unknown>;
+  issues: Array<{
+    code: string;
+    severity: "info" | "warning" | "critical";
+    category: string;
+    finding: string;
+    decision_impact: string;
+    status: string;
+  }>;
+  unresolved_critical_issue_count: number;
+};
+
+export type ModelThesisTrackerResponse = {
+  generated_at: string;
+  evidence_status: EvidenceStatus;
+  summary: {
+    required_components: string[];
+    covered_components: string[];
+    missing_components: string[];
+    kill_criteria_breaches: number;
+  };
 };
 
 export type ModelPerformanceResponse = {
@@ -367,6 +453,19 @@ export type ModelPredictionCoverage = {
   coverage_rate: number;
 };
 
+export type ModelConfidenceCounts = {
+  low: number;
+  medium: number;
+  high: number;
+};
+
+export type ModelPredictionDistribution = {
+  scheduled_prediction_count: number;
+  average_top_probability: number | null;
+  confidence_counts: ModelConfidenceCounts;
+  duplicate_current_prediction_count: number;
+};
+
 export type ModelCalibrationMismatch = {
   is_mismatch: boolean;
   latest_run_calibration: string | null;
@@ -395,6 +494,7 @@ export type ModelCommandCenterResponse = {
   } | null;
   latest_run: ModelRunRow | null;
   prediction_coverage: ModelPredictionCoverage;
+  prediction_distribution: ModelPredictionDistribution;
   calibration_mismatch: ModelCalibrationMismatch;
   disagreements: ModelDisagreementRow[];
   stale_inputs: ModelStaleInputRow[];
@@ -647,7 +747,7 @@ export type TournamentDataQualityResponse = {
     slug: string;
     name: string;
   };
-  health_status: "healthy" | "warning" | "stale" | "broken";
+  health_status: HealthStatus;
   fixture_coverage: number;
   result_coverage: number;
   prediction_coverage: number;
@@ -656,6 +756,93 @@ export type TournamentDataQualityResponse = {
   feature_snapshot_coverage: number;
   data_completeness: number;
   warnings: DataQualityWarning[];
+};
+
+export type DataHealthSummary = {
+  fixtures_total: number;
+  scheduled_matches: number;
+  completed_matches: number;
+  predictions_total: number;
+  missing_predictions: number;
+  unscored_predictions: number;
+  unmatched_teams: number;
+  unmatched_players: number;
+  open_issues: number;
+};
+
+export type DataHealthSourceStatus = {
+  source_key: string;
+  source_type: string;
+  status: HealthStatus;
+  last_success_at: string | null;
+  last_attempt_at: string | null;
+  records_seen: number;
+  message: string;
+};
+
+export type DataHealthJobStatus = {
+  job_key: string;
+  status: HealthStatus;
+  last_success_at: string | null;
+  last_attempt_at: string | null;
+  message: string;
+};
+
+export type DataHealthResponse = {
+  generated_at: string;
+  health_status: HealthStatus;
+  summary: DataHealthSummary;
+  source_statuses: DataHealthSourceStatus[];
+  job_statuses: DataHealthJobStatus[];
+  checks: DataQualityWarning[];
+};
+
+export type SourceHealthSummary = {
+  total: number;
+  healthy: number;
+  warning: number;
+  stale: number;
+  broken: number;
+  blocking_problem_count?: number;
+  caveat_count?: number;
+};
+
+export type SourceHealthRow = DataHealthSourceStatus & {
+  last_failure_at: string | null;
+  readiness_required?: boolean;
+  readiness_blocking?: boolean;
+  readiness_impact?: "blocking" | "optional_caveat" | "none";
+  readiness_reason?: string;
+};
+
+export type SourceHealthResponse = {
+  generated_at: string;
+  health_status: HealthStatus;
+  summary: SourceHealthSummary;
+  sources: SourceHealthRow[];
+};
+
+export type OpsReadinessCheck = {
+  code: string;
+  status: "passed" | "blocked";
+  message: string;
+  count?: number;
+  cleaned_count?: number;
+};
+
+export type OpsReadinessResponse = {
+  generated_at: string;
+  status: "ready" | "blocked";
+  checks: OpsReadinessCheck[];
+  summary: {
+    duplicate_current_predictions: number;
+    duplicate_current_predictions_cleaned?: number;
+    stale_started_jobs: number;
+    calibration_mismatch: boolean;
+    source_health_problems: number;
+    source_health_caveats?: number;
+    source_health_status: HealthStatus;
+  };
 };
 
 export type TournamentTeamPathRow = {
@@ -1041,6 +1228,10 @@ export async function fetchModelSummary(): Promise<ModelCommandCenterResponse> {
   return apiGet<ModelCommandCenterResponse>("/api/model/summary");
 }
 
+export async function fetchModelPromotionGates(): Promise<ModelPromotionGatesResponse> {
+  return apiGet<ModelPromotionGatesResponse>("/api/model/promotion-gates");
+}
+
 export async function fetchModelArtifacts(): Promise<ModelArtifactsResponse> {
   return apiGet<ModelArtifactsResponse>("/api/model/artifacts");
 }
@@ -1055,6 +1246,18 @@ export async function fetchModelDrift(): Promise<ModelDriftResponse> {
 
 export async function fetchModelRunDetail(runId: string): Promise<ModelRunDetailResponse> {
   return apiGet<ModelRunDetailResponse>(`/api/model/runs/${runId}`);
+}
+
+export async function fetchPublicationMemo(runId: string): Promise<ModelPublicationMemoResponse> {
+  return apiGet<ModelPublicationMemoResponse>(`/api/publications/${runId}/memo`);
+}
+
+export async function fetchPredictionAuditPack(runId: string): Promise<PredictionAuditPackResponse> {
+  return apiGet<PredictionAuditPackResponse>(`/api/publications/${runId}/audit-pack`);
+}
+
+export async function fetchModelThesisTracker(): Promise<ModelThesisTrackerResponse> {
+  return apiGet<ModelThesisTrackerResponse>("/api/model/thesis-tracker");
 }
 
 export async function fetchReports(): Promise<ReportsResponse> {
@@ -1079,6 +1282,18 @@ export async function fetchTeamSquad(teamId: string): Promise<TeamSquadResponse>
 
 export async function fetchApiHealth(): Promise<ApiHealthResponse> {
   return apiGet<ApiHealthResponse>("/health");
+}
+
+export async function fetchDataHealth(): Promise<DataHealthResponse> {
+  return apiGet<DataHealthResponse>("/api/data-health");
+}
+
+export async function fetchSourceHealth(): Promise<SourceHealthResponse> {
+  return apiGet<SourceHealthResponse>("/api/sources/health");
+}
+
+export async function fetchOpsReadiness(): Promise<OpsReadinessResponse> {
+  return apiGet<OpsReadinessResponse>("/api/ops/readiness");
 }
 
 export async function fetchJobs(): Promise<JobsResponse> {

@@ -8,7 +8,13 @@ import {
   fetchModelArtifacts,
   fetchModelDrift,
   fetchModelFeatureImportance,
+  fetchModelPerformance,
+  fetchModelPromotionGates,
   fetchModelSummary,
+  fetchModelThesisTracker,
+  fetchPredictionAuditPack,
+  fetchPublicationMemo,
+  fetchSourceHealth,
   fetchTournamentSimulation,
   type ModelArtifactRow,
   type ModelArtifactsResponse,
@@ -18,8 +24,15 @@ import {
   type ModelDriftResponse,
   type ModelFeatureImportanceResponse,
   type ModelFeatureImportanceRow,
+  type ModelPerformanceResponse,
+  type ModelPromotionGate,
+  type ModelPromotionGatesResponse,
+  type ModelPublicationMemoResponse,
   type ModelStaleInputRow,
+  type ModelThesisTrackerResponse,
   type ModelWarning,
+  type PredictionAuditPackResponse,
+  type SourceHealthResponse,
   type TournamentSimulationResponse,
   type TournamentTeamPathRow
 } from "@/lib/api";
@@ -47,6 +60,12 @@ type LifecycleData = {
   artifacts: ModelArtifactsResponse;
   featureImportance: ModelFeatureImportanceResponse;
   drift: ModelDriftResponse;
+  performance: ModelPerformanceResponse;
+  promotionGates: ModelPromotionGatesResponse;
+  publicationMemo: ModelPublicationMemoResponse | null;
+  auditPack: PredictionAuditPackResponse | null;
+  thesisTracker: ModelThesisTrackerResponse;
+  sourceHealth: SourceHealthResponse;
   simulation: TournamentSimulationResponse | null;
 };
 
@@ -62,6 +81,26 @@ function statusClass(status: string): string {
     return "status status-broken";
   }
   return `status status-${normalized}`;
+}
+
+function gateStatusClass(status: ModelPromotionGate["status"]): string {
+  if (status === "passed") {
+    return "status status-healthy";
+  }
+  if (status === "warning") {
+    return "status status-warning";
+  }
+  return "status status-broken";
+}
+
+function evidenceStatusClass(status: string): string {
+  if (["present", "generated", "ready_to_publish", "publish", "publish_with_caveats"].includes(status)) {
+    return "status status-healthy";
+  }
+  if (["stale", "screen_grade", "screen_grade_only"].includes(status)) {
+    return "status status-warning";
+  }
+  return "status status-broken";
 }
 
 function shortVersion(value: string | null): string {
@@ -273,6 +312,169 @@ function topSimulationOutcome(rows: TournamentTeamPathRow[]): string {
   return `${top.team.name} advance ${formatPercent(top.advance_group)}`;
 }
 
+function sourceHealthSummaryLabel(sourceHealth: SourceHealthResponse): string {
+  const summary = sourceHealth.summary;
+  return `${summary.healthy} healthy / ${summary.warning} warning / ${summary.stale} stale / ${summary.broken} broken`;
+}
+
+function confidenceMixLabel(counts: ModelCommandCenterResponse["prediction_distribution"]["confidence_counts"]): string {
+  return `low ${formatInteger(counts.low)} / med ${formatInteger(counts.medium)} / high ${formatInteger(counts.high)}`;
+}
+
+function SourceHealthPanel({ sourceHealth }: { sourceHealth: SourceHealthResponse }): ReactElement {
+  const visible = sourceHealth.sources.slice(0, 5);
+  return (
+    <section className="dashboard-panel command-panel lifecycle-panel">
+      <div className="panel-heading lifecycle-heading">
+        <div>
+          <span>Provider feeds</span>
+          <h2>Source Health</h2>
+        </div>
+        <span className={statusClass(sourceHealth.health_status)}>
+          {sourceHealth.health_status} overall
+        </span>
+      </div>
+      <div className="data-health-list">
+        {visible.length === 0 ? <div className="state state-compact">No source health rows available.</div> : null}
+        {visible.map((source) => (
+          <article key={source.source_key}>
+            <div>
+              <strong>{source.source_key}</strong>
+              <span>
+                {source.source_type} · {formatInteger(source.records_seen)} records
+              </span>
+              <span>{source.message}</span>
+            </div>
+            <span className={statusClass(source.status)}>{source.status}</span>
+          </article>
+        ))}
+      </div>
+      <footer className="lifecycle-panel-footer">
+        <span>{sourceHealthSummaryLabel(sourceHealth)}</span>
+      </footer>
+    </section>
+  );
+}
+
+function PromotionGatesPanel({ gates }: { gates: ModelPromotionGatesResponse }): ReactElement {
+  const baselineGate = gates.gates.find((gate) => gate.code === "baseline_log_loss_lift");
+  return (
+    <section className="dashboard-panel command-panel lifecycle-panel">
+      <div className="panel-heading lifecycle-heading">
+        <div>
+          <span>Promotion gates</span>
+          <h2>Promotion Gates</h2>
+        </div>
+        <span className={gateStatusClass(gates.status === "passed" ? "passed" : gates.status)}>
+          {baselineLabel(gates.status)}
+        </span>
+      </div>
+      <section className="quality-grid">
+        <article>
+          <span>Passed</span>
+          <strong>{formatInteger(gates.summary.gates_passed)}</strong>
+        </article>
+        <article>
+          <span>Warning</span>
+          <strong>{formatInteger(gates.summary.gates_warning)}</strong>
+        </article>
+        <article>
+          <span>Blocked</span>
+          <strong>{formatInteger(gates.summary.gates_blocked)}</strong>
+        </article>
+        <article>
+          <span>Required Elo lift</span>
+          <strong>{gates.summary.required_log_loss_lift_pct.toFixed(1)}%</strong>
+        </article>
+      </section>
+      <p className="section-copy">
+        {formatInteger(gates.summary.gates_passed)} passed / {formatInteger(gates.summary.gates_warning)} warning /{" "}
+        {formatInteger(gates.summary.gates_blocked)} blocked · best model {gates.summary.best_model_key ?? "n/a"}
+      </p>
+      {baselineGate?.status === "blocked" ? (
+        <div className="ops-note ops-note-warning command-mismatch">
+          <strong>Active model underperforms baseline</strong>
+          <span>{baselineGate.message}</span>
+          <small>{baselineGate.decision_impact}</small>
+        </div>
+      ) : null}
+      <div className="data-health-list">
+        {gates.gates.map((gate) => (
+          <article key={gate.code}>
+            <div>
+              <strong>{baselineLabel(gate.code)}</strong>
+              <span>{gate.message}</span>
+              <span>{gate.decision_impact}</span>
+            </div>
+            <span className={gateStatusClass(gate.status)}>{gate.status}</span>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function PublicationEvidencePanel({
+  memo,
+  auditPack,
+  thesisTracker
+}: {
+  memo: ModelPublicationMemoResponse | null;
+  auditPack: PredictionAuditPackResponse | null;
+  thesisTracker: ModelThesisTrackerResponse;
+}): ReactElement {
+  return (
+    <section className="dashboard-panel command-panel lifecycle-panel">
+      <div className="panel-heading lifecycle-heading">
+        <div>
+          <span>Evidence</span>
+          <h2>Publication Evidence</h2>
+        </div>
+        <strong>{thesisTracker.evidence_status}</strong>
+      </div>
+      <div className="data-health-list">
+        <article>
+          <div>
+            <strong>Latest publication memo</strong>
+            <span>{memo ? memo.decision_hinge : "No latest run for publication memo lookup."}</span>
+            <span>{memo ? `recommendation ${baselineLabel(memo.recommendation)}` : "recommendation n/a"}</span>
+          </div>
+          <span className={evidenceStatusClass(memo?.evidence_status ?? "missing")}>
+            {memo?.evidence_status ?? "missing"}
+          </span>
+        </article>
+        <article>
+          <div>
+            <strong>Prediction audit pack</strong>
+            <span>
+              {auditPack
+                ? `${formatInteger(auditPack.unresolved_critical_issue_count)} unresolved critical issue(s)`
+                : "No latest run for audit-pack lookup."}
+            </span>
+            <span>{auditPack ? `readiness ${baselineLabel(auditPack.readiness_label)}` : "readiness n/a"}</span>
+          </div>
+          <span className={evidenceStatusClass(auditPack?.evidence_status ?? "missing")}>
+            {auditPack?.evidence_status ?? "missing"}
+          </span>
+        </article>
+        <article>
+          <div>
+            <strong>Model thesis tracker</strong>
+            <span>
+              {formatInteger(thesisTracker.summary.covered_components.length)} covered /{" "}
+              {formatInteger(thesisTracker.summary.missing_components.length)} missing components
+            </span>
+            <span>{formatInteger(thesisTracker.summary.kill_criteria_breaches)} kill criteria breach(es)</span>
+          </div>
+          <span className={evidenceStatusClass(thesisTracker.evidence_status)}>
+            {thesisTracker.evidence_status}
+          </span>
+        </article>
+      </div>
+    </section>
+  );
+}
+
 function WarningsPanel({ warnings }: { warnings: ModelWarning[] }): ReactElement {
   return (
     <section className="dashboard-panel command-panel command-panel-tight">
@@ -284,8 +486,8 @@ function WarningsPanel({ warnings }: { warnings: ModelWarning[] }): ReactElement
       </div>
       <div className="command-alert-list">
         {warnings.length === 0 ? <div className="state state-compact">Tournament slate is clean</div> : null}
-        {warnings.map((warning) => (
-          <article className={`command-alert command-alert-${warning.severity}`} key={warning.code}>
+        {warnings.map((warning, index) => (
+          <article className={`command-alert command-alert-${warning.severity}`} key={`${warning.code}-${index}`}>
             <strong>{warning.code.replaceAll("_", " ")}</strong>
             <span>{warning.message}</span>
           </article>
@@ -387,16 +589,45 @@ export function ModelCommandCenter(): ReactElement {
         return;
       }
       setData(summary);
-      const [artifacts, featureImportance, drift, simulation] = await Promise.all([
+      const latestRunId = summary.latest_run?.run_id ?? null;
+      const [
+        artifacts,
+        featureImportance,
+        drift,
+        performance,
+        promotionGates,
+        publicationMemo,
+        auditPack,
+        thesisTracker,
+        sourceHealth,
+        simulation
+      ] = await Promise.all([
         fetchModelArtifacts(),
         fetchModelFeatureImportance(),
         fetchModelDrift(),
+        fetchModelPerformance(),
+        fetchModelPromotionGates(),
+        latestRunId ? fetchPublicationMemo(latestRunId) : Promise.resolve(null),
+        latestRunId ? fetchPredictionAuditPack(latestRunId) : Promise.resolve(null),
+        fetchModelThesisTracker(),
+        fetchSourceHealth(),
         summary.tournament
           ? fetchTournamentSimulation(summary.tournament.id, 1000)
           : Promise.resolve(null)
       ]);
       if (alive) {
-        setLifecycle({ artifacts, featureImportance, drift, simulation });
+        setLifecycle({
+          artifacts,
+          featureImportance,
+          drift,
+          performance,
+          promotionGates,
+          publicationMemo,
+          auditPack,
+          thesisTracker,
+          sourceHealth,
+          simulation
+        });
       }
     }
     loadCommandCenter()
@@ -432,8 +663,13 @@ export function ModelCommandCenter(): ReactElement {
 
   const latestRun = data.latest_run;
   const coverage = data.prediction_coverage;
+  const distribution = data.prediction_distribution;
   const mismatch = data.calibration_mismatch;
   const activeArtifact = lifecycle ? latestPromotedArtifact(lifecycle.artifacts.artifacts) : null;
+  const actionWarnings = [
+    ...data.warnings,
+    ...(lifecycle?.performance.warnings ?? [])
+  ];
 
   return (
     <main className="model-shell dashboard-shell command-center command-center-v2">
@@ -469,7 +705,7 @@ export function ModelCommandCenter(): ReactElement {
         <div>
           <span>Current tournament slate</span>
           <strong>{formatPercent(coverage.coverage_rate)}</strong>
-          <small>{formatInteger(coverage.missing_scheduled)} missing scheduled fixtures</small>
+          <small>{formatInteger(distribution.scheduled_prediction_count)} current predictions</small>
         </div>
         <div>
           <span>Calibration mismatch</span>
@@ -489,7 +725,14 @@ export function ModelCommandCenter(): ReactElement {
             <ArtifactRegistryPanel artifacts={lifecycle.artifacts.artifacts} />
             <FeatureImportancePanel features={lifecycle.featureImportance.features} />
             <DriftMonitorPanel drift={lifecycle.drift} />
+            <PromotionGatesPanel gates={lifecycle.promotionGates} />
+            <PublicationEvidencePanel
+              memo={lifecycle.publicationMemo}
+              auditPack={lifecycle.auditPack}
+              thesisTracker={lifecycle.thesisTracker}
+            />
             <TournamentSimulationPanel simulation={lifecycle.simulation} />
+            <SourceHealthPanel sourceHealth={lifecycle.sourceHealth} />
           </>
         ) : (
           <section className="dashboard-panel command-panel lifecycle-panel lifecycle-loading">
@@ -513,7 +756,7 @@ export function ModelCommandCenter(): ReactElement {
         <DisagreementsTable rows={data.disagreements} />
         <div className="command-side-stack">
           <StaleInputsTable rows={data.stale_inputs} />
-          <WarningsPanel warnings={data.warnings} />
+          <WarningsPanel warnings={actionWarnings} />
         </div>
       </section>
 
@@ -529,6 +772,18 @@ export function ModelCommandCenter(): ReactElement {
         <div>
           <span>Calibration version</span>
           <strong>{latestRun?.calibration_version ?? "n/a"}</strong>
+        </div>
+        <div>
+          <span>Avg top probability</span>
+          <strong>{distribution.average_top_probability === null ? "n/a" : formatPercent(distribution.average_top_probability)}</strong>
+        </div>
+        <div>
+          <span>Confidence mix</span>
+          <strong>{confidenceMixLabel(distribution.confidence_counts)}</strong>
+        </div>
+        <div>
+          <span>Duplicate current rows</span>
+          <strong>{formatInteger(distribution.duplicate_current_prediction_count)}</strong>
         </div>
         <div>
           <span>Started</span>

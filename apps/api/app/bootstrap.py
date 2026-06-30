@@ -9,8 +9,8 @@ from sqlalchemy.orm import Session
 from app.ingestion.worldcup import seed_worldcup_2026
 from app.jobs.backfill import backfill_historical_scored_predictions
 from app.jobs.recalibrate import fit_rolling_calibrator
+from app.jobs.score_predictions import run_prediction_snapshots
 from app.models import Competition, LineupFeatureSnapshot, Match, MatchFeatureSnapshot
-from app.predictions.service import run_prediction_snapshots
 
 
 @dataclass(frozen=True)

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Iterable, Literal, Optional
 
 from sqlalchemy import or_, select
@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from app.models import (
     Lineup,
     Match,
+    PlayerAvailabilitySnapshot,
     Player,
     PlayerMatchStat,
     PlayerRating,
@@ -94,6 +95,9 @@ POSITION_BUCKETS = {
     "Winger": "attack",
     "ST": "attack",
 }
+
+AVAILABILITY_SNAPSHOT_FRESHNESS_HOURS = 6
+AVAILABILITY_SNAPSHOT_FUTURE_TOLERANCE_SECONDS = 900
 
 
 @dataclass(frozen=True)
@@ -257,9 +261,46 @@ def latest_player_ratings(
     return latest
 
 
+def latest_player_availability_snapshots(
+    db: Session,
+    *,
+    match_id: str | None,
+    team_id: str,
+    player_ids: Iterable[str],
+    prediction_time_utc: datetime,
+) -> dict[str, PlayerAvailabilitySnapshot]:
+    ids = list(player_ids)
+    if match_id is None or not ids:
+        return {}
+    prediction_time = ensure_utc(prediction_time_utc)
+    oldest_allowed = prediction_time - timedelta(hours=AVAILABILITY_SNAPSHOT_FRESHNESS_HOURS)
+    newest_allowed = prediction_time + timedelta(seconds=AVAILABILITY_SNAPSHOT_FUTURE_TOLERANCE_SECONDS)
+    rows = db.scalars(
+        select(PlayerAvailabilitySnapshot)
+        .where(
+            PlayerAvailabilitySnapshot.match_id == match_id,
+            PlayerAvailabilitySnapshot.team_id == team_id,
+            PlayerAvailabilitySnapshot.player_id.in_(ids),
+            PlayerAvailabilitySnapshot.as_of >= oldest_allowed,
+            PlayerAvailabilitySnapshot.as_of <= newest_allowed,
+        )
+        .order_by(
+            PlayerAvailabilitySnapshot.player_id.asc(),
+            PlayerAvailabilitySnapshot.as_of.desc(),
+            PlayerAvailabilitySnapshot.imported_at.desc(),
+            PlayerAvailabilitySnapshot.id.desc(),
+        )
+    ).all()
+    latest: dict[str, PlayerAvailabilitySnapshot] = {}
+    for snapshot in rows:
+        latest.setdefault(snapshot.player_id, snapshot)
+    return latest
+
+
 def build_player_candidates(
     db: Session,
     *,
+    match: Match | None = None,
     team_id: str,
     prediction_time_utc: datetime,
 ) -> list[PlayerCandidate]:
@@ -290,6 +331,13 @@ def build_player_candidates(
     )
     ratings = latest_player_ratings(
         db,
+        team_id=team_id,
+        player_ids=player_ids,
+        prediction_time_utc=prediction_time_utc,
+    )
+    availability_snapshots = latest_player_availability_snapshots(
+        db,
+        match_id=match.id if match is not None else None,
         team_id=team_id,
         player_ids=player_ids,
         prediction_time_utc=prediction_time_utc,
@@ -352,8 +400,12 @@ def build_player_candidates(
         )
         value = values.get(player_id)
         rating = ratings.get(player_id)
+        availability_snapshot = availability_snapshots.get(player_id)
         projected_probability = _projected_xi_probability(rating)
-        availability_status = _availability_status(rating)
+        availability_status = (
+            _snapshot_availability_status(availability_snapshot)
+            or _availability_status(rating)
+        )
         start_score = _availability_multiplier(availability_status) * (
             (
                 0.55 * projected_probability
@@ -428,6 +480,7 @@ def build_team_lineup(
 
     candidates = build_player_candidates(
         db,
+        match=match,
         team_id=team_id,
         prediction_time_utc=prediction_time_utc,
     )
@@ -593,11 +646,19 @@ def _eligible_confirmed_lineup(
             player_ids=player_ids,
             prediction_time_utc=prediction_time_utc,
         )
+        availability_snapshots = latest_player_availability_snapshots(
+            db,
+            match_id=match.id,
+            team_id=team_id,
+            player_ids=player_ids,
+            prediction_time_utc=prediction_time_utc,
+        )
         starters: list[LineupStarter] = []
         for lineup_player in lineup_players:
             player = players[lineup_player.player_id]
             value = values.get(player.id)
             rating = ratings.get(player.id)
+            availability_snapshot = availability_snapshots.get(player.id)
             starters.append(
                 LineupStarter(
                     player_id=player.id,
@@ -620,7 +681,10 @@ def _eligible_confirmed_lineup(
                     player_rating_uncertainty=rating.uncertainty if rating else None,
                     player_rating_source=rating.source if rating else None,
                     projected_xi_probability=_projected_xi_probability(rating),
-                    availability_status=_availability_status(rating),
+                    availability_status=(
+                        _snapshot_availability_status(availability_snapshot)
+                        or _availability_status(rating)
+                    ),
                     club_minutes_90d=_club_minutes_90d(rating),
                 )
             )
@@ -841,6 +905,14 @@ def _availability_status(rating: PlayerRating | None) -> str | None:
             return "suspended"
         return None
     return str(status).strip().lower().replace(" ", "_")
+
+
+def _snapshot_availability_status(
+    snapshot: PlayerAvailabilitySnapshot | None,
+) -> str | None:
+    if snapshot is None:
+        return None
+    return str(snapshot.status).strip().lower().replace(" ", "_")
 
 
 def _availability_multiplier(status: str | None) -> float:

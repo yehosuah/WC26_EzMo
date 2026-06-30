@@ -29,6 +29,10 @@ from app.training.contracts import (
     numeric_feature_value,
     validate_training_rows,
 )
+from app.training.lightgbm_quarantine import (
+    LightGBMQuarantineDecision,
+    decide_lightgbm_quarantine,
+)
 from wc26.evaluation.metrics import (
     ProbabilityTriplet,
     log_loss,
@@ -138,8 +142,31 @@ def train_candidate_model(
         },
         created_at=as_of,
     )
+    feature_blender_predictions = feature_blender_predictions_by_match_id(
+        db,
+        as_of=as_of,
+        limit=limit,
+        feature_blender_payload=feature_blender_payload,
+    )
 
     lightgbm_payload = build_lightgbm_payload(rows)
+    in_sample_quarantine = lightgbm_quarantine_decision(
+        rows,
+        lightgbm_payload,
+        feature_blender_predictions_by_match_id=feature_blender_predictions,
+    )
+    cv_quarantine = walk_forward_lightgbm_quarantine_decision(
+        rows,
+        min_train_samples=min_train_samples,
+        min_eval_samples=min_eval_samples,
+        fold_size=fold_size,
+    )
+    lightgbm_quarantine = (
+        cv_quarantine
+        if cv_quarantine.quarantined
+        else in_sample_quarantine
+    )
+    lightgbm_quarantine_metadata = lightgbm_quarantine.to_metadata()
     lightgbm_artifact_payload = {
         "artifact_type": "lightgbm_model",
         "package_version": PACKAGE_VERSION,
@@ -148,6 +175,8 @@ def train_candidate_model(
         "required_columns": list(TRAINING_FEATURE_NAMES),
         "model": lightgbm_payload.to_json(),
     }
+    if lightgbm_quarantine_metadata is not None:
+        lightgbm_artifact_payload["quarantine"] = lightgbm_quarantine_metadata
     lightgbm_path, lightgbm_checksum = write_json_artifact(
         model_key="lightgbm_multiclass",
         model_version=candidate_version,
@@ -164,6 +193,11 @@ def train_candidate_model(
         metadata={
             "candidate_version": candidate_version,
             "backend": lightgbm_payload.backend,
+            **(
+                {"quarantine": lightgbm_quarantine_metadata}
+                if lightgbm_quarantine_metadata is not None
+                else {}
+            ),
         },
         created_at=as_of,
     )
@@ -237,16 +271,14 @@ def train_candidate_model(
         created_at=as_of,
     )
 
-    feature_blender_predictions = feature_blender_predictions_by_match_id(
-        db,
-        as_of=as_of,
-        limit=limit,
-        feature_blender_payload=feature_blender_payload,
-    )
-    blender_weight = select_blender_v2_lightgbm_weight(
-        rows,
-        lightgbm_payload,
-        feature_blender_predictions_by_match_id=feature_blender_predictions,
+    blender_weight = (
+        0.0
+        if lightgbm_quarantine.quarantined
+        else select_blender_v2_lightgbm_weight(
+            rows,
+            lightgbm_payload,
+            feature_blender_predictions_by_match_id=feature_blender_predictions,
+        )
     )
     blender_v2_payload = {
         "artifact_type": "blender_v2_model",
@@ -263,6 +295,11 @@ def train_candidate_model(
             "candidate_weights": list(ENSEMBLE_WEIGHT_GRID),
             "selected_lightgbm_weight": blender_weight,
             "selected_feature_blender_weight": round(1.0 - blender_weight, 6),
+            **(
+                {"lightgbm_quarantine": lightgbm_quarantine_metadata}
+                if lightgbm_quarantine_metadata is not None
+                else {}
+            ),
         },
         "calibration_artifact_id": calibration_artifact.id,
         "child_artifact_ids": {
@@ -272,6 +309,8 @@ def train_candidate_model(
         },
         "dataset_contract": validation.__dict__,
     }
+    if lightgbm_quarantine_metadata is not None:
+        blender_v2_payload["lightgbm_quarantine"] = lightgbm_quarantine_metadata
     blender_path, blender_checksum = write_json_artifact(
         model_key="blender_v2",
         model_version=candidate_version,
@@ -292,6 +331,11 @@ def train_candidate_model(
             "lightgbm_artifact_id": lightgbm_artifact.id,
             "calibration_artifact_id": calibration_artifact.id,
             "poisson_dixon_coles_artifact_id": poisson_artifact.id,
+            **(
+                {"lightgbm_quarantine": lightgbm_quarantine_metadata}
+                if lightgbm_quarantine_metadata is not None
+                else {}
+            ),
         },
         created_at=as_of,
     )
@@ -304,6 +348,7 @@ def train_candidate_model(
         min_train_samples=min_train_samples,
         min_eval_samples=min_eval_samples,
         fold_size=fold_size,
+        lightgbm_weight=blender_weight,
     )
     db.commit()
     return CandidateTrainingResult(
@@ -563,6 +608,13 @@ def select_blender_v2_lightgbm_weight(
     valid_rows = [row for row in rows if row.target_wdl in CLASS_ORDER]
     if len(valid_rows) < 2:
         return 0.5
+    quarantine = lightgbm_quarantine_decision(
+        valid_rows,
+        lightgbm_payload,
+        feature_blender_predictions_by_match_id=feature_blender_predictions_by_match_id,
+    )
+    if quarantine.quarantined:
+        return 0.0
     fallback_feature_prediction = empirical_class_prior_prediction(valid_rows)
     feature_predictions = feature_blender_predictions_by_match_id or {}
     scored_weights: list[tuple[float, float]] = []
@@ -627,6 +679,72 @@ def empirical_class_prior_prediction(rows: Sequence[TrainingFeatureRow]) -> Prob
     )
 
 
+def lightgbm_quarantine_decision(
+    rows: Sequence[TrainingFeatureRow],
+    lightgbm_payload: SimpleMulticlassPayload,
+    *,
+    feature_blender_predictions_by_match_id: Mapping[
+        str,
+        ProbabilityTriplet | Sequence[float],
+    ]
+    | None = None,
+) -> LightGBMQuarantineDecision:
+    valid_rows = [row for row in rows if row.target_wdl in CLASS_ORDER]
+    if len(valid_rows) < 2:
+        return decide_lightgbm_quarantine(lightgbm_log_loss=None)
+    payload_json = lightgbm_payload.to_json()
+    fallback_feature_prediction = empirical_class_prior_prediction(valid_rows)
+    feature_predictions = feature_blender_predictions_by_match_id or {}
+    lightgbm_losses: list[float] = []
+    conservative_losses: list[float] = []
+    feature_blender_losses: list[float] = []
+    for row in valid_rows:
+        lightgbm_probabilities = predict_lightgbm_payload(payload_json, row.features)
+        feature_probabilities = coerce_probability_triplet(
+            feature_predictions.get(row.match_id),
+            fallback=fallback_feature_prediction,
+        )
+        conservative = ProbabilityTriplet(0.34, 0.32, 0.34)
+        lightgbm_losses.append(log_loss(lightgbm_probabilities, row.target_wdl))  # type: ignore[arg-type]
+        conservative_losses.append(log_loss(conservative, row.target_wdl))  # type: ignore[arg-type]
+        feature_blender_losses.append(log_loss(feature_probabilities, row.target_wdl))  # type: ignore[arg-type]
+    return decide_lightgbm_quarantine(
+        lightgbm_log_loss=_mean(lightgbm_losses),
+        conservative_log_loss=_mean(conservative_losses),
+        feature_blender_log_loss=_mean(feature_blender_losses),
+    )
+
+
+def walk_forward_lightgbm_quarantine_decision(
+    rows: Sequence[TrainingFeatureRow],
+    *,
+    min_train_samples: int,
+    min_eval_samples: int,
+    fold_size: int,
+) -> LightGBMQuarantineDecision:
+    lightgbm_observations: list[tuple[ProbabilityTriplet, str]] = []
+    conservative_observations: list[tuple[ProbabilityTriplet, str]] = []
+    for train_rows, eval_rows in walk_forward_folds(
+        rows,
+        min_train_samples=min_train_samples,
+        min_eval_samples=min_eval_samples,
+        fold_size=fold_size,
+    ):
+        fold_payload = build_lightgbm_payload(train_rows).to_json()
+        for row in eval_rows:
+            conservative = ProbabilityTriplet(0.34, 0.32, 0.34)
+            lightgbm_observations.append(
+                (predict_lightgbm_payload(fold_payload, row.features), row.target_wdl)
+            )
+            conservative_observations.append((conservative, row.target_wdl))
+    if not lightgbm_observations:
+        return decide_lightgbm_quarantine(lightgbm_log_loss=0.0)
+    return decide_lightgbm_quarantine(
+        lightgbm_log_loss=_metrics(lightgbm_observations)["log_loss"],
+        conservative_log_loss=_metrics(conservative_observations)["log_loss"],
+    )
+
+
 def coerce_probability_triplet(
     raw: ProbabilityTriplet | Sequence[float] | None,
     *,
@@ -687,6 +805,7 @@ def _persist_training_metrics(
     min_train_samples: int = 500,
     min_eval_samples: int = 500,
     fold_size: int = 500,
+    lightgbm_weight: float = 1.0,
 ) -> None:
     if not rows:
         return
@@ -716,7 +835,16 @@ def _persist_training_metrics(
             observations["poisson_dixon_coles_only"].append((conservative, row.target_wdl))
             observations["feature_blender_v1"].append((conservative, row.target_wdl))
             observations["lightgbm_multiclass"].append((lightgbm_probabilities, row.target_wdl))
-            observations["blender_v2"].append((lightgbm_probabilities, row.target_wdl))
+            observations["blender_v2"].append(
+                (
+                    blend_metric_probabilities(
+                        conservative,
+                        lightgbm_probabilities,
+                        lightgbm_weight=lightgbm_weight,
+                    ),
+                    row.target_wdl,
+                )
+            )
     if not observations["blender_v2"]:
         return
     window_start = min(row.kickoff_at for row in rows)

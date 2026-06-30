@@ -32,24 +32,41 @@ router = APIRouter(tags=["data-health"])
 
 HealthStatus = str
 
+READINESS_REQUIRED_SOURCE_KEYS = {
+    "fixture_sync",
+    "result_sync",
+    "lineup_sync",
+    "player_value_sync",
+    "elo_sync",
+}
+
+DEGRADED_SOURCE_STATUSES = {"warning", "stale", "broken"}
+
 
 @router.get("/data-health", response_model=DataHealthResponse)
 def get_data_health(db: Session = Depends(get_db)) -> DataHealthResponse:
+    return build_data_health_response(db, persist_alerts=True)
+
+
+@router.get("/sources/health")
+def get_sources_health(db: Session = Depends(get_db)) -> dict[str, object]:
+    return source_health_payload(db)
+
+
+def build_data_health_response(
+    db: Session,
+    *,
+    persist_alerts: bool = False,
+) -> DataHealthResponse:
     generated_at = datetime.now(timezone.utc)
-    scheduled_matches = db.scalars(
-        select(Match).where(Match.status == "scheduled").order_by(Match.kickoff_at.asc())
-    ).all()
-    completed_matches = db.scalars(select(Match).where(Match.status == "final")).all()
-    predictions = db.scalars(select(MatchPrediction)).all()
-    predicted_match_ids = {prediction.match_id for prediction in predictions}
-    missing_predictions = sum(1 for match in scheduled_matches if match.id not in predicted_match_ids)
-    unscored_predictions = sum(
-        1
-        for prediction in predictions
-        if prediction.match.status == "final"
-        and prediction.match.target_wdl is not None
-        and prediction.result_wdl is None
-    )
+    fixtures_total = count_rows(db, Match)
+    scheduled_matches = count_matches_by_status(db, "scheduled")
+    completed_matches = count_matches_by_status(db, "final")
+    predictions_total = count_rows(db, MatchPrediction)
+    predicted_scheduled_matches = count_predicted_matches_by_status(db, "scheduled")
+    missing_predictions = max(0, scheduled_matches - predicted_scheduled_matches)
+    unscored_predictions = count_unscored_final_predictions(db)
+    latest_prediction_at = latest_prediction_timestamp(db)
     open_issues = db.scalar(
         select(func.count())
         .select_from(DataQualityIssue)
@@ -72,10 +89,10 @@ def get_data_health(db: Session = Depends(get_db)) -> DataHealthResponse:
         )
     ) or 0
     summary = DataHealthSummary(
-        fixtures_total=count_rows(db, Match),
-        scheduled_matches=len(scheduled_matches),
-        completed_matches=len(completed_matches),
-        predictions_total=len(predictions),
+        fixtures_total=fixtures_total,
+        scheduled_matches=scheduled_matches,
+        completed_matches=completed_matches,
+        predictions_total=predictions_total,
         missing_predictions=missing_predictions,
         unscored_predictions=unscored_predictions,
         unmatched_teams=unmatched_teams,
@@ -141,8 +158,8 @@ def get_data_health(db: Session = Depends(get_db)) -> DataHealthResponse:
         DataHealthJobStatus(
             job_key="prediction_jobs",
             status="healthy" if summary.missing_predictions == 0 else "warning",
-            last_success_at=latest_prediction_time(predictions),
-            last_attempt_at=latest_prediction_time(predictions),
+            last_success_at=latest_prediction_at,
+            last_attempt_at=latest_prediction_at,
             message=(
                 "Scheduled matches have stored prediction snapshots."
                 if summary.missing_predictions == 0
@@ -151,21 +168,22 @@ def get_data_health(db: Session = Depends(get_db)) -> DataHealthResponse:
         ),
         DataHealthJobStatus(
             job_key="calibration_jobs",
-            status="healthy" if latest_calibration_run(db) is not None else "warning",
-            last_success_at=latest_calibration_run(db).completed_at
-            if latest_calibration_run(db) is not None
+            status="healthy" if (latest_calibration := latest_calibration_run(db)) is not None else "warning",
+            last_success_at=latest_calibration.completed_at
+            if latest_calibration is not None
             else None,
-            last_attempt_at=latest_calibration_run(db).started_at
-            if latest_calibration_run(db) is not None
+            last_attempt_at=latest_calibration.started_at
+            if latest_calibration is not None
             else None,
             message=(
                 "A calibration run is stored."
-                if latest_calibration_run(db) is not None
+                if latest_calibration is not None
                 else "No calibration job run is stored yet."
             ),
         ),
     ]
-    persist_data_health_alerts(db, source_statuses=source_statuses, checks=checks)
+    if persist_alerts:
+        persist_data_health_alerts(db, source_statuses=source_statuses, checks=checks)
     return DataHealthResponse(
         generated_at=generated_at,
         health_status=overall_health(checks, source_statuses, job_statuses),
@@ -174,6 +192,97 @@ def get_data_health(db: Session = Depends(get_db)) -> DataHealthResponse:
         job_statuses=job_statuses,
         checks=checks,
     )
+
+
+def source_health_payload(db: Session) -> dict[str, object]:
+    health = build_data_health_response(db, persist_alerts=False)
+    sources = [source_health_row(source) for source in health.source_statuses]
+    statuses = [str(source["status"]) for source in sources]
+    blocking_problem_count = sum(
+        1 for source in sources if source["readiness_blocking"] is True
+    )
+    caveat_count = sum(1 for source in sources if source["readiness_impact"] == "optional_caveat")
+    summary = {
+        "total": len(sources),
+        "healthy": statuses.count("healthy"),
+        "warning": statuses.count("warning"),
+        "stale": statuses.count("stale"),
+        "broken": statuses.count("broken"),
+        "blocking_problem_count": blocking_problem_count,
+        "caveat_count": caveat_count,
+    }
+    return {
+        "generated_at": health.generated_at,
+        "health_status": source_health_status(statuses),
+        "summary": summary,
+        "sources": sources,
+    }
+
+
+def source_health_row(source: DataHealthSourceStatus) -> dict[str, object]:
+    readiness = source_readiness_metadata(source)
+    return {
+        "source_key": source.source_key,
+        "source_type": source.source_type,
+        "status": source.status,
+        "last_success_at": source.last_success_at,
+        "last_attempt_at": source.last_attempt_at,
+        "last_failure_at": source.last_attempt_at if source.status == "broken" else None,
+        "records_seen": source.records_seen,
+        "message": source.message,
+        **readiness,
+    }
+
+
+def source_health_status(statuses: list[str]) -> HealthStatus:
+    if "broken" in statuses:
+        return "broken"
+    if "warning" in statuses:
+        return "warning"
+    if "stale" in statuses:
+        return "stale"
+    return "healthy"
+
+
+def source_readiness_metadata(source: DataHealthSourceStatus) -> dict[str, object]:
+    is_degraded = source.status in DEGRADED_SOURCE_STATUSES
+    is_required = source.source_key in READINESS_REQUIRED_SOURCE_KEYS
+    if is_required:
+        return {
+            "readiness_required": True,
+            "readiness_blocking": is_degraded,
+            "readiness_impact": "blocking" if is_degraded else "none",
+            "readiness_reason": (
+                "Core normalized tournament/model source is degraded."
+                if is_degraded
+                else "Core normalized tournament/model source is available."
+            ),
+        }
+
+    provider = provider_registry().get(source.source_key)
+    if provider is not None:
+        return {
+            "readiness_required": False,
+            "readiness_blocking": False,
+            "readiness_impact": "optional_caveat" if is_degraded else "none",
+            "readiness_reason": (
+                "Public or optional integration source is reported as a visible caveat; "
+                "it is not a publication-readiness blocker until promoted to a core source."
+                if is_degraded
+                else "Public or optional integration source is available."
+            ),
+        }
+
+    return {
+        "readiness_required": False,
+        "readiness_blocking": False,
+        "readiness_impact": "optional_caveat" if is_degraded else "none",
+        "readiness_reason": (
+            "Unclassified source is visible as a caveat and does not block readiness."
+            if is_degraded
+            else "Unclassified source is available."
+        ),
+    }
 
 
 def persist_data_health_alerts(
@@ -243,6 +352,50 @@ def persist_data_health_alerts(
 
 def count_rows(db: Session, model: type[object]) -> int:
     return db.scalar(select(func.count()).select_from(model)) or 0
+
+
+def count_matches_by_status(db: Session, status: str) -> int:
+    return (
+        db.scalar(
+            select(func.count())
+            .select_from(Match)
+            .where(Match.status == status)
+        )
+        or 0
+    )
+
+
+def count_predicted_matches_by_status(db: Session, status: str) -> int:
+    return (
+        db.scalar(
+            select(func.count(func.distinct(MatchPrediction.match_id)))
+            .select_from(MatchPrediction)
+            .join(Match, Match.id == MatchPrediction.match_id)
+            .where(Match.status == status)
+        )
+        or 0
+    )
+
+
+def count_unscored_final_predictions(db: Session) -> int:
+    return (
+        db.scalar(
+            select(func.count())
+            .select_from(MatchPrediction)
+            .join(Match, Match.id == MatchPrediction.match_id)
+            .where(
+                Match.status == "final",
+                Match.target_wdl.is_not(None),
+                MatchPrediction.result_wdl.is_(None),
+            )
+        )
+        or 0
+    )
+
+
+def latest_prediction_timestamp(db: Session) -> datetime | None:
+    predicted_at = db.scalar(select(func.max(MatchPrediction.predicted_at)))
+    return ensure_utc(predicted_at) if predicted_at is not None else None
 
 
 def latest_sync_run(db: Session, source_key: str) -> SourceSyncRun | None:
@@ -327,6 +480,7 @@ def freshness_sla_hours(*, source_key: str, source_type: str) -> float | None:
     if source_key in by_key:
         return by_key[source_key]
     by_type = {
+        "availability": 6.0,
         "fixtures": 72.0,
         "results": 24.0,
         "lineups": 24.0,
@@ -339,7 +493,7 @@ def freshness_sla_hours(*, source_key: str, source_type: str) -> float | None:
 def latest_prediction_time(predictions: list[MatchPrediction]) -> datetime | None:
     if not predictions:
         return None
-    return max(prediction.predicted_at for prediction in predictions)
+    return max(ensure_utc(prediction.predicted_at) for prediction in predictions)
 
 
 def latest_calibration_run(db: Session) -> CalibrationRun | None:

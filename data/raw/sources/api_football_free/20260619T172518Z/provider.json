@@ -1,0 +1,19 @@
+{
+  "category": "fixtures",
+  "coverage": {
+    "fixtures": "free_plan",
+    "injuries": "free_plan_if_available",
+    "lineups": "free_plan_if_available"
+  },
+  "default_enabled": false,
+  "env_vars": [
+    "API_FOOTBALL_KEY"
+  ],
+  "fragile": false,
+  "provider": "API-Football",
+  "refresh_interval": "6h",
+  "registry_version": "public_free_sources_v0",
+  "requires_key": true,
+  "source_key": "api_football_free",
+  "source_url": "https://www.api-football.com/"
+}

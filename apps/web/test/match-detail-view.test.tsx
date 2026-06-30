@@ -256,6 +256,22 @@ const predictionPayload = {
         validated_lift: { status: "pending_walk_forward" }
       }
     }
+  ],
+  publication_readiness: "publish_with_caveats",
+  warnings: [
+    {
+      severity: "warning",
+      code: "lineup_snapshot_missing",
+      message: "Prediction can publish, but lineup inputs are not confirmed.",
+      team_id: null,
+      player_id: null
+    }
+  ],
+  why_uncertain: [
+    "Lineup certainty is below the publication threshold."
+  ],
+  what_would_change_this: [
+    "Confirmed lineups or fresh player availability would move the forecast."
   ]
 };
 
@@ -346,6 +362,14 @@ describe("MatchDetailView", () => {
     expect(screen.getAllByText("Home win").length).toBeGreaterThan(0);
     expect(screen.getAllByText("wdl_snapshot_v0").length).toBeGreaterThan(0);
     expect(screen.getAllByText("uncalibrated_v0").length).toBeGreaterThan(0);
+    expect(screen.getByText("Prediction Readiness")).toBeInTheDocument();
+    expect(screen.getByText("publish with caveats")).toBeInTheDocument();
+    expect(screen.getByText(/lineup_snapshot_missing/)).toBeInTheDocument();
+    expect(screen.getByText("Prediction can publish, but lineup inputs are not confirmed.")).toBeInTheDocument();
+    expect(screen.getByText("Why uncertain")).toBeInTheDocument();
+    expect(screen.getByText("Lineup certainty is below the publication threshold.")).toBeInTheDocument();
+    expect(screen.getByText("What would change this")).toBeInTheDocument();
+    expect(screen.getByText("Confirmed lineups or fresh player availability would move the forecast.")).toBeInTheDocument();
     expect(screen.getByText("Elo baseline")).toBeInTheDocument();
     expect(screen.getByText("Poisson score model")).toBeInTheDocument();
     expect(screen.getByText("Chemistry")).toBeInTheDocument();

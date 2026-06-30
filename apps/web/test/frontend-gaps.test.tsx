@@ -106,6 +106,107 @@ const dataQualityPayload = {
   ]
 };
 
+const backendDataHealthPayload = {
+  generated_at: "2026-06-23T12:01:00Z",
+  health_status: "warning",
+  summary: {
+    fixtures_total: 6,
+    scheduled_matches: 3,
+    completed_matches: 3,
+    predictions_total: 2,
+    missing_predictions: 1,
+    unscored_predictions: 1,
+    unmatched_teams: 0,
+    unmatched_players: 2,
+    open_issues: 3
+  },
+  source_statuses: [
+    {
+      source_key: "fixture_sync",
+      source_type: "fixtures",
+      status: "healthy",
+      last_success_at: "2026-06-23T11:55:00Z",
+      last_attempt_at: "2026-06-23T11:55:00Z",
+      records_seen: 6,
+      message: "Normalized fixture/result rows are present."
+    },
+    {
+      source_key: "player_value_sync",
+      source_type: "player_values",
+      status: "warning",
+      last_success_at: null,
+      last_attempt_at: "2026-06-23T11:40:00Z",
+      records_seen: 0,
+      message: "Player values have not been refreshed."
+    }
+  ],
+  job_statuses: [
+    {
+      job_key: "prediction_jobs",
+      status: "warning",
+      last_success_at: "2026-06-23T10:00:00Z",
+      last_attempt_at: "2026-06-23T10:00:00Z",
+      message: "One or more scheduled matches are missing prediction snapshots."
+    },
+    {
+      job_key: "calibration_jobs",
+      status: "healthy",
+      last_success_at: "2026-06-23T09:00:00Z",
+      last_attempt_at: "2026-06-23T09:00:00Z",
+      message: "A calibration run is stored."
+    }
+  ],
+  checks: [
+    {
+      severity: "warning",
+      code: "missing_predictions",
+      message: "Scheduled fixtures are missing prediction snapshots.",
+      team_id: null,
+      player_id: null
+    }
+  ]
+};
+
+const opsReadinessPayload = {
+  generated_at: "2026-06-23T12:01:30Z",
+  status: "blocked",
+  checks: [
+    {
+      code: "duplicate_current_predictions",
+      status: "passed",
+      message: "Current predictions are unique per match and type.",
+      count: 0,
+      cleaned_count: 1
+    },
+    {
+      code: "stale_started_jobs",
+      status: "blocked",
+      message: "1 queued, started, or retry job(s) are older than the TTL.",
+      count: 1
+    },
+    {
+      code: "calibration_mismatch",
+      status: "blocked",
+      message: "Current tournament slate is uncalibrated while a trained calibration is available."
+    },
+    {
+      code: "source_health",
+      status: "passed",
+      message: "All readiness-blocking sources are healthy; 2 optional source caveat(s) are visible.",
+      count: 0
+    }
+  ],
+  summary: {
+    duplicate_current_predictions: 0,
+    duplicate_current_predictions_cleaned: 1,
+    stale_started_jobs: 1,
+    calibration_mismatch: true,
+    source_health_problems: 0,
+    source_health_caveats: 2,
+    source_health_status: "warning"
+  }
+};
+
 const modelRunsPayload = {
   generated_at: "2026-06-23T12:02:00Z",
   runs: [
@@ -214,9 +315,15 @@ describe("frontend gap views", () => {
   });
 
   it("/data-health summarizes API health and tournament data-quality coverage", async () => {
+    const requestedUrls: string[] = [];
     vi.spyOn(global, "fetch").mockImplementation((input: RequestInfo | URL) => {
       const url = String(input);
-      const payload = url.endsWith("/health")
+      requestedUrls.push(url);
+      const payload = url.includes("/api/ops/readiness")
+        ? opsReadinessPayload
+        : url.includes("/api/data-health")
+        ? backendDataHealthPayload
+        : url.endsWith("/health")
         ? { status: "ok" }
         : url.endsWith("/api/tournaments")
           ? tournamentsPayload
@@ -231,10 +338,24 @@ describe("frontend gap views", () => {
     render(<DataHealthView />);
 
     expect(await screen.findByText("API health")).toBeInTheDocument();
+    expect(requestedUrls.some((url) => url.includes("/api/data-health"))).toBe(true);
+    expect(requestedUrls.some((url) => url.includes("/api/ops/readiness"))).toBe(true);
     expect(screen.getByText("ok")).toBeInTheDocument();
     expect(screen.getByText("Demo WC26")).toBeInTheDocument();
     expect(screen.getByText("Fixture coverage")).toBeInTheDocument();
     expect(screen.getByText("missing_scored_predictions")).toBeInTheDocument();
+    expect(screen.getByText("Backend Data Health")).toBeInTheDocument();
+    expect(screen.getByText("Provider & source health")).toBeInTheDocument();
+    expect(screen.getByText("Job health")).toBeInTheDocument();
+    expect(screen.getByText("fixture_sync")).toBeInTheDocument();
+    expect(screen.getByText("player_value_sync")).toBeInTheDocument();
+    expect(screen.getByText("prediction_jobs")).toBeInTheDocument();
+    expect(screen.getByText("calibration_jobs")).toBeInTheDocument();
+    expect(screen.getByText("Scheduled fixtures are missing prediction snapshots.")).toBeInTheDocument();
+    expect(screen.getByText("Ops Readiness")).toBeInTheDocument();
+    expect(screen.getByText("Blocking source failures")).toBeInTheDocument();
+    expect(screen.getByText("Optional source caveats")).toBeInTheDocument();
+    expect(screen.getByText("All readiness-blocking sources are healthy; 2 optional source caveat(s) are visible.")).toBeInTheDocument();
   });
 
   it("/data-health can focus on a failed endpoint from an error breadcrumb", async () => {
@@ -246,6 +367,20 @@ describe("frontend gap views", () => {
           ok: true,
           status: 200,
           json: async () => ({ status: "ok" })
+        } as Response);
+      }
+      if (url.includes("/api/data-health")) {
+        return Promise.resolve({
+          ok: true,
+          status: 200,
+          json: async () => backendDataHealthPayload
+        } as Response);
+      }
+      if (url.includes("/api/ops/readiness")) {
+        return Promise.resolve({
+          ok: true,
+          status: 200,
+          json: async () => opsReadinessPayload
         } as Response);
       }
       if (url.endsWith("/api/tournaments")) {

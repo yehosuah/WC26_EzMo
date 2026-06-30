@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from fastapi.testclient import TestClient
@@ -9,10 +11,10 @@ from sqlalchemy.orm import Session
 
 from app.features.training_dataset import TRAINING_FEATURE_NAMES, TRAINING_FEATURE_VERSION, TrainingFeatureRow
 from app.ingestion.seed_demo import seed_demo_data
-from app.models import Match, MatchFeatureSnapshot, MatchPrediction, ModelAlert, ModelArtifact, ModelMetric, SourceSyncRun
+from app.models import CalibrationRun, Match, MatchFeatureSnapshot, MatchPrediction, ModelAlert, ModelArtifact, ModelMetric, SourceSyncRun
 from app.predictions.poisson import PoissonScoreModel
 from app.predictions.service import run_prediction_snapshots
-from app.training.contracts import CLASS_ORDER
+from app.training.contracts import CLASS_ORDER, REQUIRED_SOURCE_FLAGS
 from app.training.evaluate_candidate import evaluate_candidate_model
 from app.training.promote_candidate import promote_candidate_model
 from app.training.train_candidate import (
@@ -21,6 +23,7 @@ from app.training.train_candidate import (
     build_lightgbm_payload,
     predict_lightgbm_payload,
     select_blender_v2_lightgbm_weight,
+    train_candidate_model,
 )
 
 
@@ -158,6 +161,143 @@ def test_blender_v2_weight_is_selected_by_validation_grid() -> None:
     assert bad_lightgbm_weight <= 0.2
 
 
+def test_blender_v2_weight_quarantines_catastrophic_lightgbm_against_conservative_baseline() -> None:
+    rows = [
+        _training_row(index, target="H", elo_diff=0.0)
+        for index in range(24)
+    ]
+    feature_blender_predictions = {
+        row.match_id: (0.05, 0.05, 0.90)
+        for row in rows
+    }
+    base_features = {feature_name: 0.0 for feature_name in TRAINING_FEATURE_NAMES}
+    catastrophic_lightgbm_payload = SimpleMulticlassPayload(
+        class_priors={"H": 0.10, "D": 0.10, "A": 0.80},
+        global_means=base_features,
+        class_centroids={
+            "H": base_features,
+            "D": base_features,
+            "A": base_features,
+        },
+        feature_importances={"elo_rating_diff": 1.0},
+        backend="unit_test_constant_catastrophic",
+    )
+
+    weight = select_blender_v2_lightgbm_weight(
+        rows,
+        catastrophic_lightgbm_payload,
+        feature_blender_predictions_by_match_id=feature_blender_predictions,
+    )
+
+    assert weight == 0.0
+
+
+def test_candidate_training_records_lightgbm_quarantine_metadata(
+    db_session: Session,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    as_of = datetime(2026, 6, 15, 12, tzinfo=timezone.utc)
+    rows = [
+        _valid_training_row(index, target="H", elo_diff=0.0)
+        for index in range(24)
+    ]
+    base_features = {feature_name: 0.0 for feature_name in TRAINING_FEATURE_NAMES}
+    catastrophic_lightgbm_payload = SimpleMulticlassPayload(
+        class_priors={"H": 0.10, "D": 0.10, "A": 0.80},
+        global_means=base_features,
+        class_centroids={
+            "H": base_features,
+            "D": base_features,
+            "A": base_features,
+        },
+        feature_importances={"elo_rating_diff": 1.0},
+        backend="unit_test_constant_catastrophic",
+    )
+    db_session.add(
+        CalibrationRun(
+            id="lightgbm_quarantine_calibration",
+            calibration_version="lightgbm_quarantine_calibration",
+            started_at=as_of,
+            completed_at=as_of,
+            status="completed",
+            window_size=24,
+            min_samples=1,
+            sample_count=24,
+            warning=None,
+            parameters_json={
+                "final_model": {},
+                "promoted_feature_groups": [],
+                "candidate_metrics": {},
+                "validation_lifts": {},
+            },
+        )
+    )
+    db_session.commit()
+    captured_payloads: dict[str, dict[str, object]] = {}
+
+    def fake_write_json_artifact(
+        *,
+        model_key: str,
+        model_version: str,
+        artifact_type: str,
+        payload: dict[str, object],
+    ) -> tuple[Path, str]:
+        del model_key, model_version
+        captured_payloads[artifact_type] = dict(payload)
+        return Path(f"/tmp/{artifact_type}.json"), f"sha256:{artifact_type}"
+
+    monkeypatch.setattr(
+        "app.training.train_candidate.build_training_feature_rows",
+        lambda *args, **kwargs: rows,
+    )
+    monkeypatch.setattr(
+        "app.training.train_candidate.evaluate_and_promote_feature_blender",
+        lambda *args, **kwargs: SimpleNamespace(
+            calibration_run_id="lightgbm_quarantine_calibration",
+            warning=None,
+        ),
+    )
+    monkeypatch.setattr(
+        "app.training.train_candidate.build_lightgbm_payload",
+        lambda *args, **kwargs: catastrophic_lightgbm_payload,
+    )
+    monkeypatch.setattr(
+        "app.training.train_candidate.feature_blender_predictions_by_match_id",
+        lambda *args, **kwargs: {
+            row.match_id: (0.05, 0.05, 0.90)
+            for row in rows
+        },
+    )
+    monkeypatch.setattr(
+        "app.training.train_candidate.write_json_artifact",
+        fake_write_json_artifact,
+    )
+    monkeypatch.setattr(
+        "app.training.train_candidate._persist_training_metrics",
+        lambda *args, **kwargs: None,
+    )
+
+    result = train_candidate_model(
+        db_session,
+        as_of=as_of,
+        min_train_samples=2,
+        min_eval_samples=2,
+        fold_size=4,
+    )
+
+    artifact = db_session.scalars(
+        select(ModelArtifact).where(
+            ModelArtifact.model_key == "blender_v2",
+            ModelArtifact.model_version == result.candidate_version,
+        )
+    ).one()
+    quarantine = artifact.metadata_json.get("lightgbm_quarantine")
+    assert captured_payloads["blender_v2_model"]["lightgbm_weight"] == 0.0
+    assert isinstance(quarantine, dict)
+    assert quarantine["reason"] == "lightgbm_log_loss_catastrophic"
+    assert captured_payloads["blender_v2_model"]["lightgbm_quarantine"] == quarantine
+
+
 def test_candidate_evaluation_and_promotion_block_worse_than_promoted_baseline(
     db_session: Session,
 ) -> None:
@@ -203,6 +343,82 @@ def test_candidate_evaluation_and_promotion_block_worse_than_promoted_baseline(
     candidate = db_session.get(ModelArtifact, "artifact_candidate_bad")
     assert candidate is not None
     assert candidate.status == "candidate"
+
+
+def test_candidate_promotion_blocks_catastrophic_lightgbm_child_metric(
+    db_session: Session,
+) -> None:
+    window_start = datetime.now(timezone.utc) - timedelta(days=14)
+    window_end = datetime.now(timezone.utc) - timedelta(days=1)
+    db_session.add(
+        ModelArtifact(
+            id="artifact_baseline_promoted_for_lightgbm_quarantine",
+            model_key="blender_v2",
+            model_version="baseline_before_lightgbm_quarantine",
+            artifact_type="blender_v2_model",
+            path="/tmp/baseline.json",
+            created_at=window_start,
+            status="promoted",
+            metadata_json={},
+        )
+    )
+    db_session.add(
+        ModelArtifact(
+            id="artifact_candidate_lightgbm_quarantine",
+            model_key="blender_v2",
+            model_version="candidate_lightgbm_quarantine",
+            artifact_type="blender_v2_model",
+            path="/tmp/candidate.json",
+            created_at=window_end,
+            status="candidate",
+            metadata_json={},
+        )
+    )
+    _add_metric_rows(
+        db_session,
+        model_version="baseline_before_lightgbm_quarantine",
+        log_loss=0.80,
+        brier=0.42,
+        rps=0.36,
+        window_start=window_start,
+        window_end=window_end,
+    )
+    _add_metric_rows(
+        db_session,
+        model_version="candidate_lightgbm_quarantine",
+        log_loss=0.60,
+        brier=0.32,
+        rps=0.26,
+        window_start=window_start,
+        window_end=window_end,
+    )
+    _add_metric_rows(
+        db_session,
+        model_key="lightgbm_multiclass",
+        model_version="candidate_lightgbm_quarantine",
+        log_loss=2.3204,
+        brier=0.70,
+        rps=0.55,
+        window_start=window_start,
+        window_end=window_end,
+    )
+    db_session.commit()
+
+    evaluation = evaluate_candidate_model(
+        db_session,
+        candidate_version="candidate_lightgbm_quarantine",
+    )
+    promotion = promote_candidate_model(
+        db_session,
+        candidate_version="candidate_lightgbm_quarantine",
+    )
+
+    assert evaluation.status == "failed_gates"
+    assert evaluation.warning is not None
+    assert "lightgbm_quarantine" in evaluation.warning
+    assert promotion.status == "blocked_promotion_gates"
+    assert promotion.warning is not None
+    assert "lightgbm_quarantine" in promotion.warning
 
 
 def test_candidate_promotion_requires_material_improvement_and_enough_samples(
@@ -426,9 +642,23 @@ def _training_row(index: int, *, target: str, elo_diff: float) -> TrainingFeatur
     )
 
 
+def _valid_training_row(index: int, *, target: str, elo_diff: float) -> TrainingFeatureRow:
+    row = _training_row(index, target=target, elo_diff=elo_diff)
+    return TrainingFeatureRow(
+        match_id=row.match_id,
+        kickoff_at=row.kickoff_at,
+        prediction_time_utc=row.prediction_time_utc,
+        target_wdl=row.target_wdl,
+        feature_version=row.feature_version,
+        features=row.features,
+        sources={source_key: "test" for source_key in REQUIRED_SOURCE_FLAGS},
+    )
+
+
 def _add_metric_rows(
     db_session: Session,
     *,
+    model_key: str = "blender_v2",
     model_version: str,
     log_loss: float,
     brier: float,
@@ -446,8 +676,8 @@ def _add_metric_rows(
     }.items():
         db_session.add(
             ModelMetric(
-                id=f"metric_{model_version}_{metric_name}_{window_start.date()}",
-                model_key="blender_v2",
+                id=f"metric_{model_key}_{model_version}_{metric_name}_{window_start.date()}",
+                model_key=model_key,
                 model_version=model_version,
                 calibration_version=model_version,
                 metric_name=metric_name,

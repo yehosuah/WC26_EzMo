@@ -7,6 +7,69 @@ import pytest
 from app.ingestion import source_refresh
 
 
+class JsonResponse:
+    def __init__(self, payload: dict[str, object]) -> None:
+        self.payload = payload
+
+    def __enter__(self) -> "JsonResponse":
+        return self
+
+    def __exit__(self, *args: object) -> None:
+        return None
+
+    def read(self) -> bytes:
+        return json.dumps(self.payload).encode("utf-8")
+
+
+def test_fetch_json_retries_with_backoff_before_success() -> None:
+    attempts = []
+    sleeps: list[float] = []
+
+    def opener(request, timeout: int):
+        attempts.append((request.full_url, timeout))
+        if len(attempts) < 3:
+            raise TimeoutError("temporary ESPN outage")
+        return JsonResponse({"ok": True})
+
+    payload = source_refresh.fetch_json(
+        "https://example.test/scoreboard",
+        attempts=3,
+        base_delay_seconds=0.25,
+        opener=opener,
+        sleep=sleeps.append,
+    )
+
+    assert payload == {"ok": True}
+    assert attempts == [
+        ("https://example.test/scoreboard", 30),
+        ("https://example.test/scoreboard", 30),
+        ("https://example.test/scoreboard", 30),
+    ]
+    assert sleeps == [0.25, 0.5]
+
+
+def test_fetch_json_raises_last_error_after_retry_budget() -> None:
+    attempts = 0
+    sleeps: list[float] = []
+
+    def opener(request, timeout: int):
+        nonlocal attempts
+        attempts += 1
+        raise TimeoutError(f"temporary ESPN outage {attempts}")
+
+    with pytest.raises(TimeoutError, match="outage 2"):
+        source_refresh.fetch_json(
+            "https://example.test/scoreboard",
+            attempts=2,
+            base_delay_seconds=0.1,
+            opener=opener,
+            sleep=sleeps.append,
+        )
+
+    assert attempts == 2
+    assert sleeps == [0.1]
+
+
 def test_merge_espn_worldcup_results_updates_completed_scores(tmp_path, monkeypatch) -> None:
     raw_path = tmp_path / "worldcup_2026.json"
     raw_path.write_text(

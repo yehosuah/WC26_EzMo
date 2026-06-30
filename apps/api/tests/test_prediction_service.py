@@ -20,7 +20,14 @@ from app.models import (
 )
 from app.domain.ids import stable_entity_id
 from app.predictions.probabilities import WdlProbabilities
-from app.predictions.service import blend_probabilities_fixed, ensure_utc, run_prediction_snapshots
+from app.predictions.service import (
+    blend_probabilities_fixed,
+    cleanup_duplicate_current_predictions,
+    ensure_utc,
+    run_prediction_snapshots,
+)
+from app.training.artifacts import PACKAGE_VERSION, register_artifact, write_json_artifact
+from app.training.contracts import CLASS_ORDER, TRAINING_FEATURE_NAMES
 
 
 def assert_valid_probability_triplet(prediction: MatchPrediction) -> None:
@@ -232,6 +239,175 @@ def test_prediction_service_creates_new_snapshot_without_mutating_locked_predict
         select(MatchPrediction).where(MatchPrediction.match_id == first_values[1])
     ).all()
     assert len(snapshots_for_match) == 2
+
+
+def test_prediction_service_supersedes_previous_current_snapshots(
+    db_session: Session,
+) -> None:
+    seed_demo_data(db_session)
+    run_prediction_snapshots(
+        db_session,
+        predicted_at=datetime(2026, 6, 10, 12, tzinfo=timezone.utc),
+    )
+    run_prediction_snapshots(
+        db_session,
+        predicted_at=datetime(2026, 6, 11, 12, tzinfo=timezone.utc),
+    )
+
+    rows = db_session.scalars(select(MatchPrediction)).all()
+    current_by_match: dict[str, list[MatchPrediction]] = {}
+    for row in rows:
+        if row.prediction_type == "pre_match" and row.status == "current":
+            current_by_match.setdefault(row.match_id, []).append(row)
+
+    assert rows
+    assert all(len(values) == 1 for values in current_by_match.values())
+    assert {row.status for row in rows} >= {"current", "superseded"}
+
+
+def test_live_prediction_run_supersedes_current_rows_omitted_from_new_slate(
+    db_session: Session,
+) -> None:
+    seed_demo_data(db_session)
+    first_run_at = datetime(2026, 6, 10, 12, tzinfo=timezone.utc)
+    first_run = run_prediction_snapshots(db_session, predicted_at=first_run_at)
+    first_match = db_session.scalars(
+        select(Match)
+        .where(Match.status == "scheduled", Match.kickoff_at > first_run_at)
+        .order_by(Match.kickoff_at.asc(), Match.id.asc())
+    ).first()
+    assert first_match is not None
+    stale_prediction = db_session.scalars(
+        select(MatchPrediction).where(
+            MatchPrediction.prediction_run_id == first_run.id,
+            MatchPrediction.match_id == first_match.id,
+            MatchPrediction.status == "current",
+        )
+    ).one()
+
+    later_run_at = ensure_utc(first_match.kickoff_at) + datetime.resolution
+    later_run = run_prediction_snapshots(db_session, predicted_at=later_run_at)
+
+    stale_prediction = db_session.get(MatchPrediction, stale_prediction.id)
+    assert stale_prediction is not None
+    later_current = db_session.scalars(
+        select(MatchPrediction).where(
+            MatchPrediction.prediction_run_id == later_run.id,
+            MatchPrediction.match_id == first_match.id,
+            MatchPrediction.status == "current",
+        )
+    ).all()
+    all_current_match_ids = set(
+        db_session.scalars(
+            select(MatchPrediction.match_id).where(
+                MatchPrediction.status == "current",
+                MatchPrediction.prediction_type == "pre_match",
+            )
+        ).all()
+    )
+
+    assert stale_prediction.status == "superseded"
+    assert later_current == []
+    assert first_match.id not in all_current_match_ids
+
+
+def test_prediction_service_cleanup_duplicate_current_snapshots_is_idempotent(
+    db_session: Session,
+) -> None:
+    seed_demo_data(db_session)
+    run_prediction_snapshots(
+        db_session,
+        predicted_at=datetime(2026, 6, 10, 12, tzinfo=timezone.utc),
+    )
+    prediction = db_session.scalars(
+        select(MatchPrediction)
+        .where(MatchPrediction.status == "current")
+        .order_by(MatchPrediction.id.asc())
+    ).first()
+    assert prediction is not None
+
+    older_duplicate = MatchPrediction(
+        id=f"{prediction.id}-older",
+        match_id=prediction.match_id,
+        prediction_run_id=prediction.prediction_run_id,
+        model_version=prediction.model_version,
+        feature_version=prediction.feature_version,
+        calibration_version=prediction.calibration_version,
+        predicted_at=prediction.predicted_at - datetime.resolution,
+        prediction_type=prediction.prediction_type,
+        raw_p_home=prediction.raw_p_home,
+        raw_p_draw=prediction.raw_p_draw,
+        raw_p_away=prediction.raw_p_away,
+        p_home=prediction.p_home,
+        p_draw=prediction.p_draw,
+        p_away=prediction.p_away,
+        predicted_class=prediction.predicted_class,
+        confidence=prediction.confidence,
+        entropy=prediction.entropy,
+        is_calibrated=prediction.is_calibrated,
+        status="current",
+    )
+    latest_duplicate = MatchPrediction(
+        id=f"{prediction.id}-latest",
+        match_id=prediction.match_id,
+        prediction_run_id=prediction.prediction_run_id,
+        model_version=prediction.model_version,
+        feature_version=prediction.feature_version,
+        calibration_version=prediction.calibration_version,
+        predicted_at=prediction.predicted_at + datetime.resolution,
+        prediction_type=prediction.prediction_type,
+        raw_p_home=prediction.raw_p_home,
+        raw_p_draw=prediction.raw_p_draw,
+        raw_p_away=prediction.raw_p_away,
+        p_home=prediction.p_home,
+        p_draw=prediction.p_draw,
+        p_away=prediction.p_away,
+        predicted_class=prediction.predicted_class,
+        confidence=prediction.confidence,
+        entropy=prediction.entropy,
+        is_calibrated=prediction.is_calibrated,
+        status="current",
+    )
+    historical_backtest_duplicate = MatchPrediction(
+        id=f"{prediction.id}-backtest",
+        match_id=prediction.match_id,
+        prediction_run_id=prediction.prediction_run_id,
+        model_version=prediction.model_version,
+        feature_version=prediction.feature_version,
+        calibration_version=prediction.calibration_version,
+        predicted_at=prediction.predicted_at + datetime.resolution,
+        prediction_type="historical_backtest",
+        raw_p_home=prediction.raw_p_home,
+        raw_p_draw=prediction.raw_p_draw,
+        raw_p_away=prediction.raw_p_away,
+        p_home=prediction.p_home,
+        p_draw=prediction.p_draw,
+        p_away=prediction.p_away,
+        predicted_class=prediction.predicted_class,
+        confidence=prediction.confidence,
+        entropy=prediction.entropy,
+        is_calibrated=prediction.is_calibrated,
+        status="current",
+    )
+    db_session.add_all([older_duplicate, latest_duplicate, historical_backtest_duplicate])
+    db_session.flush()
+
+    changed = cleanup_duplicate_current_predictions(db_session)
+    db_session.flush()
+
+    assert changed == 2
+    rows = db_session.scalars(
+        select(MatchPrediction)
+        .where(
+            MatchPrediction.match_id == prediction.match_id,
+            MatchPrediction.prediction_type == prediction.prediction_type,
+        )
+        .order_by(MatchPrediction.predicted_at.asc(), MatchPrediction.id.asc())
+    ).all()
+    assert [row.status for row in rows] == ["superseded", "superseded", "current"]
+    assert rows[-1].id == latest_duplicate.id
+    assert historical_backtest_duplicate.status == "current"
+    assert cleanup_duplicate_current_predictions(db_session) == 0
 
 
 def test_prediction_service_adds_external_consensus_as_benchmark_only_component(
@@ -465,3 +641,113 @@ def test_prediction_service_applies_learned_feature_blender_artifact(db_session:
         and calibrated_prediction.raw_p_draw == baseline_prediction.raw_p_draw
         and calibrated_prediction.raw_p_away == baseline_prediction.raw_p_away
     )
+
+
+def test_prediction_service_prefers_latest_eligible_rolling_calibration_over_artifact(
+    db_session: Session,
+    monkeypatch,
+    tmp_path,
+) -> None:
+    monkeypatch.setenv("WC26_MODEL_ARTIFACT_ROOT", str(tmp_path / "artifacts"))
+    seed_demo_data(db_session)
+    predicted_at = datetime(2026, 6, 10, 12, tzinfo=timezone.utc)
+    _register_promoted_blender_artifacts(
+        db_session,
+        model_version="blender_v2_20260609_120000",
+        created_at=datetime(2026, 6, 9, 12, tzinfo=timezone.utc),
+    )
+    db_session.add(
+        CalibrationRun(
+            id="calibration_latest_eligible_rolling",
+            calibration_version="cal_20260610_110000",
+            started_at=datetime(2026, 6, 10, 11, tzinfo=timezone.utc),
+            completed_at=datetime(2026, 6, 10, 11, tzinfo=timezone.utc),
+            status="completed",
+            window_size=3000,
+            min_samples=500,
+            sample_count=3000,
+            warning=None,
+            parameters_json={"biases": [4.0, -2.0, -2.0]},
+        )
+    )
+    db_session.commit()
+
+    run = run_prediction_snapshots(db_session, predicted_at=predicted_at)
+
+    assert run.model_version == "blender_v2_20260609_120000"
+    assert run.calibration_version == "cal_20260610_110000"
+    assert run.metadata_json["calibration"]["version"] == "cal_20260610_110000"
+    assert run.metadata_json["calibration"]["artifact_status"] == "loaded"
+    predictions = db_session.scalars(
+        select(MatchPrediction).where(MatchPrediction.prediction_run_id == run.id)
+    ).all()
+    assert predictions
+    assert {prediction.calibration_version for prediction in predictions} == {
+        "cal_20260610_110000"
+    }
+    assert all(prediction.is_calibrated for prediction in predictions)
+    assert all(prediction.p_home > prediction.raw_p_home for prediction in predictions)
+
+
+def _register_promoted_blender_artifacts(
+    db_session: Session,
+    *,
+    model_version: str,
+    created_at: datetime,
+) -> None:
+    blender_payload = {
+        "artifact_type": "blender_v2_model",
+        "package_version": PACKAGE_VERSION,
+        "feature_version": TRAINING_FEATURE_VERSION,
+        "class_order": list(CLASS_ORDER),
+        "required_columns": list(TRAINING_FEATURE_NAMES),
+        "lightgbm_weight": 0.0,
+        "feature_blender_weight": 1.0,
+        "feature_blender": {},
+        "lightgbm": {},
+    }
+    blender_path, blender_checksum = write_json_artifact(
+        model_key="blender_v2",
+        model_version=model_version,
+        artifact_type="blender_v2_model",
+        payload=blender_payload,
+    )
+    blender_artifact = register_artifact(
+        db_session,
+        model_key="blender_v2",
+        model_version=model_version,
+        artifact_type="blender_v2_model",
+        path=blender_path,
+        checksum=blender_checksum,
+        status="promoted",
+        created_at=created_at,
+    )
+    blender_artifact.promoted_at = created_at
+
+    calibration_payload = {
+        "artifact_type": "temperature_calibration",
+        "package_version": PACKAGE_VERSION,
+        "feature_version": TRAINING_FEATURE_VERSION,
+        "class_order": list(CLASS_ORDER),
+        "temperature": 1.0,
+        "method": "temperature",
+        "sample_count": 1000,
+    }
+    calibration_path, calibration_checksum = write_json_artifact(
+        model_key="temperature_calibration",
+        model_version=model_version,
+        artifact_type="temperature_calibration",
+        payload=calibration_payload,
+    )
+    calibration_artifact = register_artifact(
+        db_session,
+        model_key="temperature_calibration",
+        model_version=model_version,
+        artifact_type="temperature_calibration",
+        path=calibration_path,
+        checksum=calibration_checksum,
+        status="promoted",
+        required_columns=(),
+        created_at=created_at,
+    )
+    calibration_artifact.promoted_at = created_at

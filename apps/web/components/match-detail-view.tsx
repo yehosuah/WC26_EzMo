@@ -64,6 +64,20 @@ function predictionClassLabel(value: "H" | "D" | "A"): string {
   }[value];
 }
 
+function readinessLabel(value: MatchPredictionDetail["publication_readiness"]): string {
+  return value.replaceAll("_", " ");
+}
+
+function readinessStatusClass(value: MatchPredictionDetail["publication_readiness"]): string {
+  if (value === "ready_to_publish") {
+    return "status status-healthy";
+  }
+  if (value === "blocked") {
+    return "status status-broken";
+  }
+  return "status status-warning";
+}
+
 function componentLabel(component: PredictionComponent): string {
   return {
     elo: "Elo baseline",
@@ -391,6 +405,58 @@ function ProbabilityMovementSection({
   );
 }
 
+function PredictionReadinessSection({
+  prediction
+}: {
+  prediction: MatchPredictionDetail;
+}): ReactElement {
+  const whyUncertain = prediction.why_uncertain;
+  const whatWouldChange = prediction.what_would_change_this;
+  return (
+    <section className="lineup-section" aria-label="Prediction readiness">
+      <header className="section-heading">
+        <div>
+          <p className="section-label">Publication gate</p>
+          <h2>Prediction Readiness</h2>
+        </div>
+        <span className={readinessStatusClass(prediction.publication_readiness)}>
+          {readinessLabel(prediction.publication_readiness)}
+        </span>
+      </header>
+
+      <section className="detail-grid lineup-feature-grid">
+        <FeatureCell label="Readiness" value={readinessLabel(prediction.publication_readiness)} />
+        <FeatureCell label="Warnings" value={String(prediction.warnings.length)} />
+        <FeatureCell label="Uncertainty notes" value={String(whyUncertain.length)} />
+        <FeatureCell label="Change triggers" value={String(whatWouldChange.length)} />
+      </section>
+
+      <WarningList warnings={prediction.warnings} label="Prediction readiness warnings" />
+
+      {whyUncertain.length > 0 || whatWouldChange.length > 0 ? (
+        <section className="warning-list" aria-label="Prediction readiness caveats">
+          {whyUncertain.length > 0 ? (
+            <article>
+              <strong>Why uncertain</strong>
+              {whyUncertain.map((item) => (
+                <span key={item}>{item}</span>
+              ))}
+            </article>
+          ) : null}
+          {whatWouldChange.length > 0 ? (
+            <article>
+              <strong>What would change this</strong>
+              {whatWouldChange.map((item) => (
+                <span key={item}>{item}</span>
+              ))}
+            </article>
+          ) : null}
+        </section>
+      ) : null}
+    </section>
+  );
+}
+
 function TournamentContextSection({ match }: { match: MatchDetail }): ReactElement {
   return (
     <section className="lineup-section" aria-label="Tournament context">
@@ -675,6 +741,7 @@ export function MatchDetailView({ matchId }: { matchId: string }): ReactElement 
             </div>
           </section>
 
+          <PredictionReadinessSection prediction={prediction} />
           <section className="component-grid" aria-label="Prediction components">
             {prediction.components.map((component) => (
               <article className="component-card" key={component.id}>

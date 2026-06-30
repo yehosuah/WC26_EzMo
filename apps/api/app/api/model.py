@@ -7,12 +7,11 @@ from pathlib import Path
 from typing import Iterable
 
 from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.db import get_db
 from app.models import (
-    CalibrationRun,
     Competition,
     LineupFeatureSnapshot,
     Match,
@@ -22,7 +21,11 @@ from app.models import (
     ModelMetric,
     PredictionRun,
 )
-from app.predictions.service import ELO_WEIGHT, POISSON_WEIGHT
+from app.predictions.service import (
+    ELO_WEIGHT,
+    POISSON_WEIGHT,
+    latest_eligible_calibration_run,
+)
 from app.schemas import (
     CalibrationBucketView,
     ConfidenceBucketView,
@@ -41,6 +44,7 @@ from app.schemas import (
     ModelFeatureImportanceRow,
     ModelPerformanceResponse,
     ModelPerformanceSummary,
+    ModelPredictionDistribution,
     ModelPredictionCoverage,
     ModelRunDetailResponse,
     ModelRunPredictionRow,
@@ -79,6 +83,9 @@ PROBABILITY_CLASS_LABELS = {
     "A": "away",
 }
 
+MAX_DASHBOARD_SCORING_ROWS = 5000
+MAX_DRIFT_ROWS = 1000
+
 
 @router.get("/model/summary", response_model=ModelCommandCenterResponse)
 def get_model_summary(db: Session = Depends(get_db)) -> ModelCommandCenterResponse:
@@ -95,6 +102,12 @@ def get_model_summary(db: Session = Depends(get_db)) -> ModelCommandCenterRespon
                 predicted_scheduled=0,
                 missing_scheduled=0,
                 coverage_rate=0.0,
+            ),
+            prediction_distribution=ModelPredictionDistribution(
+                scheduled_prediction_count=0,
+                average_top_probability=None,
+                confidence_counts={"low": 0, "medium": 0, "high": 0},
+                duplicate_current_prediction_count=0,
             ),
             calibration_mismatch=calibration_mismatch(latest_run, db),
             disagreements=[],
@@ -118,12 +131,14 @@ def get_model_summary(db: Session = Depends(get_db)) -> ModelCommandCenterRespon
     )
     mismatch = calibration_mismatch(latest_run, db)
     coverage = prediction_coverage(scheduled_matches, latest_predictions)
+    distribution = prediction_distribution(scheduled_matches, latest_predictions, db)
     warnings = summary_warnings(coverage, mismatch, stale_inputs)
     return ModelCommandCenterResponse(
         generated_at=generated_at,
         tournament=competition_ref(competition),
         latest_run=model_run_row(latest_run) if latest_run is not None else None,
         prediction_coverage=coverage,
+        prediction_distribution=distribution,
         calibration_mismatch=mismatch,
         disagreements=current_slate_disagreements(list(latest_predictions.values()), limit=8),
         stale_inputs=stale_inputs[:12],
@@ -197,11 +212,13 @@ def get_model_performance(db: Session = Depends(get_db)) -> ModelPerformanceResp
     generated_at = datetime.now(timezone.utc)
     comparison = metric_comparison(db)
     best_model_key = _best_model_key(comparison)
-    warnings = model_warnings(db)
+    scored_count = scored_prediction_count(db)
+    warnings = model_warnings(db, scored_count=scored_count)
+    warnings.extend(baseline_performance_warnings(comparison, best_model_key))
     return ModelPerformanceResponse(
         generated_at=generated_at,
         summary=ModelPerformanceSummary(
-            scored_predictions=len(scored_predictions(db)),
+            scored_predictions=scored_count,
             best_model_key=best_model_key,
             warnings_count=len(warnings),
         ),
@@ -296,11 +313,12 @@ def calibration_drift_warnings(metrics: list[ModelMetric]) -> list[ModelWarning]
 
 
 def prediction_distribution_drift(db: Session) -> tuple[list[ModelDriftMetric], list[ModelWarning]]:
-    predictions = db.scalars(
+    predictions = list(reversed(db.scalars(
         select(MatchPrediction)
         .where(MatchPrediction.prediction_type != "historical_backtest")
-        .order_by(MatchPrediction.predicted_at.asc(), MatchPrediction.id.asc())
-    ).all()
+        .order_by(MatchPrediction.predicted_at.desc(), MatchPrediction.id.desc())
+        .limit(MAX_DRIFT_ROWS)
+    ).all()))
     previous, latest = split_monitoring_windows(predictions)
     rows: list[ModelDriftMetric] = []
     warnings: list[ModelWarning] = []
@@ -345,12 +363,13 @@ def prediction_distribution_drift(db: Session) -> tuple[list[ModelDriftMetric], 
 
 
 def feature_distribution_drift(db: Session) -> tuple[list[ModelDriftMetric], list[ModelWarning]]:
-    snapshots = db.scalars(
+    snapshots = list(reversed(db.scalars(
         select(MatchFeatureSnapshot).order_by(
-            MatchFeatureSnapshot.prediction_time_utc.asc(),
-            MatchFeatureSnapshot.id.asc(),
+            MatchFeatureSnapshot.prediction_time_utc.desc(),
+            MatchFeatureSnapshot.id.desc(),
         )
-    ).all()
+        .limit(MAX_DRIFT_ROWS)
+    ).all()))
     previous, latest = split_monitoring_windows(snapshots)
     rows: list[ModelDriftMetric] = []
     warnings: list[ModelWarning] = []
@@ -800,24 +819,39 @@ def model_run_prediction_row(prediction: MatchPrediction) -> ModelRunPredictionR
 
 def scored_predictions(db: Session) -> list[MatchPrediction]:
     return db.scalars(
-        select(MatchPrediction)
-        .where(
-            MatchPrediction.prediction_type != "historical_backtest",
-            MatchPrediction.result_wdl.is_not(None),
-            MatchPrediction.log_loss.is_not(None),
-            MatchPrediction.brier_score.is_not(None),
-            MatchPrediction.ranked_probability_score.is_not(None),
-        )
+        scored_prediction_query()
         .order_by(MatchPrediction.predicted_at.desc(), MatchPrediction.id.asc())
+        .limit(MAX_DASHBOARD_SCORING_ROWS)
     ).all()
+
+
+def scored_prediction_query():
+    return select(MatchPrediction).where(
+        MatchPrediction.prediction_type != "historical_backtest",
+        MatchPrediction.result_wdl.is_not(None),
+        MatchPrediction.log_loss.is_not(None),
+        MatchPrediction.brier_score.is_not(None),
+        MatchPrediction.ranked_probability_score.is_not(None),
+    )
+
+
+def scored_prediction_count(db: Session) -> int:
+    return int(
+        db.scalar(
+            select(func.count()).select_from(scored_prediction_query().subquery())
+        )
+        or 0
+    )
 
 
 def metric_comparison(db: Session) -> list[MetricComparisonRow]:
     metrics = db.scalars(
         select(ModelMetric).order_by(
             ModelMetric.model_key.asc(),
-            ModelMetric.metric_name.asc(),
             ModelMetric.computed_at.desc(),
+            ModelMetric.window_end.desc(),
+            ModelMetric.metric_name.asc(),
+            ModelMetric.id.asc(),
         )
     ).all()
     rows: list[MetricComparisonRow] = []
@@ -834,16 +868,20 @@ def metric_comparison(db: Session) -> list[MetricComparisonRow]:
         model_metrics = [metric for metric in metrics if metric.model_key == model_key]
         if not model_metrics:
             continue
+        latest_by_name: dict[str, ModelMetric] = {}
+        for metric in model_metrics:
+            latest_by_name.setdefault(metric.metric_name, metric)
+        comparison_metric = latest_by_name.get("log_loss") or model_metrics[0]
         rows.append(
             MetricComparisonRow(
                 model_key=model_key,
                 label=MODEL_LABELS.get(model_key, model_key),
-                model_version=model_metrics[-1].model_version,
-                calibration_version=model_metrics[-1].calibration_version,
-                sample_count=max(metric.sample_count for metric in model_metrics),
+                model_version=comparison_metric.model_version,
+                calibration_version=comparison_metric.calibration_version,
+                sample_count=max(metric.sample_count for metric in latest_by_name.values()),
                 metrics={
                     metric.metric_name: metric.metric_value
-                    for metric in model_metrics
+                    for metric in latest_by_name.values()
                 },
             )
         )
@@ -872,12 +910,13 @@ def rolling_metrics(db: Session) -> list[RollingMetricRow]:
 
 
 def prediction_calls(db: Session, *, best: bool, limit: int = 5) -> list[PredictionCall]:
-    predictions = scored_predictions(db)
-    predictions.sort(
-        key=lambda prediction: prediction.log_loss if prediction.log_loss is not None else 999.0,
-        reverse=not best,
-    )
-    return [_prediction_call(prediction) for prediction in predictions[:limit]]
+    order = MatchPrediction.log_loss.asc() if best else MatchPrediction.log_loss.desc()
+    predictions = db.scalars(
+        scored_prediction_query()
+        .order_by(order, MatchPrediction.predicted_at.desc(), MatchPrediction.id.asc())
+        .limit(limit)
+    ).all()
+    return [_prediction_call(prediction) for prediction in predictions]
 
 
 def calibration_records(
@@ -893,17 +932,18 @@ def calibration_records(
     ]
 
 
-def model_warnings(db: Session) -> list[ModelWarning]:
+def model_warnings(db: Session, *, scored_count: int | None = None) -> list[ModelWarning]:
+    scored_count = scored_prediction_count(db) if scored_count is None else scored_count
     predictions = scored_predictions(db)
     warnings: list[ModelWarning] = []
-    if len(predictions) < 20:
+    if scored_count < 20:
         warnings.append(
             ModelWarning(
                 severity="warning",
                 code="small_sample",
                 message="Calibration sample is small; treat bucket diagnostics as directional.",
                 metric_name="scored_predictions",
-                metric_value=float(len(predictions)),
+                metric_value=float(scored_count),
             )
         )
     records = calibration_records(predictions)
@@ -927,6 +967,35 @@ def model_warnings(db: Session) -> list[ModelWarning]:
             )
         )
     return warnings
+
+
+def baseline_performance_warnings(
+    comparison: list[MetricComparisonRow],
+    best_model_key: str | None,
+) -> list[ModelWarning]:
+    if best_model_key != "elo_only":
+        return []
+    rows = {row.model_key: row for row in comparison}
+    active_row = rows.get("active_model")
+    elo_row = rows.get("elo_only")
+    if active_row is None or elo_row is None:
+        return []
+    active_log_loss = active_row.metrics.get("log_loss")
+    elo_log_loss = elo_row.metrics.get("log_loss")
+    if active_log_loss is None or elo_log_loss is None or active_log_loss <= elo_log_loss:
+        return []
+    return [
+        ModelWarning(
+            severity="warning",
+            code="active_underperforms_baseline",
+            message=(
+                "Active advanced model underperforms Elo baseline on latest log loss "
+                "and should not be treated as healthy without caveats."
+            ),
+            metric_name="log_loss",
+            metric_value=active_log_loss,
+        )
+    ]
 
 
 def _prediction_call(prediction: MatchPrediction) -> PredictionCall:
@@ -1020,10 +1089,13 @@ def latest_predictions_by_match(
     match_ids = [match.id for match in matches]
     if not match_ids:
         return {}
-    predictions = db.scalars(
+    current_predictions = db.scalars(
         select(MatchPrediction)
         .where(MatchPrediction.match_id.in_(match_ids))
-        .where(MatchPrediction.prediction_type != "historical_backtest")
+        .where(
+            MatchPrediction.prediction_type != "historical_backtest",
+            MatchPrediction.status == "current",
+        )
         .order_by(
             MatchPrediction.match_id.asc(),
             MatchPrediction.predicted_at.desc(),
@@ -1031,7 +1103,22 @@ def latest_predictions_by_match(
         )
     ).all()
     latest: dict[str, MatchPrediction] = {}
-    for prediction in predictions:
+    for prediction in current_predictions:
+        latest.setdefault(prediction.match_id, prediction)
+    missing_match_ids = [match_id for match_id in match_ids if match_id not in latest]
+    if not missing_match_ids:
+        return latest
+    fallback_predictions = db.scalars(
+        select(MatchPrediction)
+        .where(MatchPrediction.match_id.in_(missing_match_ids))
+        .where(MatchPrediction.prediction_type != "historical_backtest")
+        .order_by(
+            MatchPrediction.match_id.asc(),
+            MatchPrediction.predicted_at.desc(),
+            MatchPrediction.id.desc(),
+        )
+    ).all()
+    for prediction in fallback_predictions:
         latest.setdefault(prediction.match_id, prediction)
     return latest
 
@@ -1051,24 +1138,86 @@ def prediction_coverage(
     )
 
 
+def prediction_distribution(
+    scheduled_matches: list[Match],
+    latest_predictions: dict[str, MatchPrediction],
+    db: Session,
+) -> ModelPredictionDistribution:
+    predictions = [
+        latest_predictions[match.id]
+        for match in scheduled_matches
+        if match.id in latest_predictions
+    ]
+    top_probabilities = [
+        max(prediction.p_home, prediction.p_draw, prediction.p_away)
+        for prediction in predictions
+    ]
+    confidence_counts = {"low": 0, "medium": 0, "high": 0}
+    for prediction in predictions:
+        if prediction.confidence in confidence_counts:
+            confidence_counts[prediction.confidence] += 1
+    return ModelPredictionDistribution(
+        scheduled_prediction_count=len(predictions),
+        average_top_probability=(
+            round(sum(top_probabilities) / len(top_probabilities), 6)
+            if top_probabilities
+            else None
+        ),
+        confidence_counts=confidence_counts,
+        duplicate_current_prediction_count=duplicate_current_prediction_count(
+            db,
+            match_ids=[match.id for match in scheduled_matches],
+        ),
+    )
+
+
+def duplicate_current_prediction_count(db: Session, *, match_ids: list[str]) -> int:
+    if not match_ids:
+        return 0
+    grouped = (
+        select(
+            MatchPrediction.match_id.label("match_id"),
+            MatchPrediction.prediction_type.label("prediction_type"),
+            func.count().label("current_count"),
+        )
+        .where(
+            MatchPrediction.match_id.in_(match_ids),
+            MatchPrediction.status == "current",
+            MatchPrediction.prediction_type != "historical_backtest",
+        )
+        .group_by(MatchPrediction.match_id, MatchPrediction.prediction_type)
+        .having(func.count() > 1)
+        .subquery()
+    )
+    counts = db.scalars(select(grouped.c.current_count)).all()
+    return sum(int(count) - 1 for count in counts)
+
+
 def calibration_mismatch(
     latest_run: PredictionRun | None,
     db: Session,
 ) -> ModelCalibrationMismatch:
-    latest_trained = db.scalars(
-        select(CalibrationRun)
-        .where(
-            CalibrationRun.status == "completed",
-            CalibrationRun.completed_at.is_not(None),
-            CalibrationRun.warning.is_(None),
-            CalibrationRun.calibration_version != "uncalibrated_v0",
-        )
-        .order_by(CalibrationRun.completed_at.desc(), CalibrationRun.id.desc())
-    ).first()
+    latest_trained = latest_eligible_calibration_run(db)
     run_calibration = latest_run.calibration_version if latest_run is not None else None
     trained_calibration = (
         latest_trained.calibration_version if latest_trained is not None else None
     )
+    if latest_run is None:
+        return ModelCalibrationMismatch(
+            is_mismatch=True,
+            latest_run_calibration=None,
+            latest_trained_calibration=trained_calibration,
+            severity="critical",
+            message="No prediction run is available for the current World Cup 2026 slate.",
+        )
+    if trained_calibration is None:
+        return ModelCalibrationMismatch(
+            is_mismatch=True,
+            latest_run_calibration=run_calibration,
+            latest_trained_calibration=None,
+            severity="critical",
+            message="No trained calibration is available; publication readiness is blocked.",
+        )
     is_mismatch = (
         run_calibration is not None
         and trained_calibration is not None
@@ -1079,15 +1228,13 @@ def calibration_mismatch(
             is_mismatch=True,
             latest_run_calibration=run_calibration,
             latest_trained_calibration=trained_calibration,
-            severity="warning",
-            message="Current tournament slate is uncalibrated while a trained calibration is available.",
+            severity="critical",
+            message=(
+                "Current tournament slate uses stale calibration while a newer trained "
+                "calibration is available; publication readiness is blocked."
+            ),
         )
-    if latest_run is None:
-        message = "No prediction run is available for the current World Cup 2026 slate."
-    elif trained_calibration is None:
-        message = "No trained calibration is available; current predictions use the run calibration."
-    else:
-        message = "Current tournament predictions use the latest trained calibration."
+    message = "Current tournament predictions use the latest trained calibration."
     return ModelCalibrationMismatch(
         is_mismatch=False,
         latest_run_calibration=run_calibration,

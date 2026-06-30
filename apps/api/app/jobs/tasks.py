@@ -17,9 +17,8 @@ from app.ingestion.dynamic_ratings import build_dynamic_team_ratings
 from app.jobs.feature_blender import evaluate_and_promote_feature_blender
 from app.jobs.monitoring import run_model_monitoring_checks
 from app.jobs.recalibrate import fit_rolling_calibrator
-from app.jobs.score_predictions import score_completed_predictions
+from app.jobs.score_predictions import score_completed_predictions, run_prediction_snapshots
 from app.jobs.tournament_state import refresh_live_tournament_state
-from app.predictions.service import run_prediction_snapshots
 from app.training.build_dataset import build_training_dataset_artifact
 from app.training.evaluate_candidate import evaluate_candidate_model
 from app.training.promote_candidate import promote_candidate_model, rollback_model_artifact

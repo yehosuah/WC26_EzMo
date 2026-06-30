@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from math import exp, isfinite, log
 from typing import Iterable, Mapping, Sequence
 
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from app.domain.ids import stable_entity_id
@@ -114,6 +114,42 @@ class ActivePredictionArtifact:
         return self.payload is not None and self.status in {"loaded", "loaded_previous"}
 
 
+def publication_calibration_version(
+    *,
+    active_calibration: ActiveCalibration,
+    active_artifact: ActivePredictionArtifact,
+) -> str:
+    if active_calibration.is_trained:
+        return active_calibration.calibration_version
+    if active_artifact.calibration_payload is not None:
+        return active_artifact.calibration_version
+    return active_calibration.calibration_version
+
+
+def publication_calibration_is_trained(
+    *,
+    active_calibration: ActiveCalibration,
+    active_artifact: ActivePredictionArtifact,
+) -> bool:
+    return active_calibration.is_trained or active_artifact.calibration_payload is not None
+
+
+def publication_calibration_artifact_type(
+    *,
+    active_calibration: ActiveCalibration,
+    active_artifact: ActivePredictionArtifact,
+) -> str:
+    if active_calibration.is_trained:
+        return (
+            FEATURE_BLENDER_ARTIFACT
+            if active_calibration.feature_blend_model is not None
+            else "rolling_bias"
+        )
+    if active_artifact.calibration_payload is not None:
+        return "temperature_calibration"
+    return "legacy_bias"
+
+
 def run_prediction_snapshots(
     db: Session,
     *,
@@ -127,10 +163,9 @@ def run_prediction_snapshots(
     active_artifact = load_active_prediction_artifact(db, predicted_at=predicted_at)
     active_calibration = load_active_calibration(db, predicted_at=predicted_at)
     run_model_version = active_artifact.model_version if active_artifact.is_loaded else MODEL_VERSION
-    run_calibration_version = (
-        active_artifact.calibration_version
-        if active_artifact.calibration_payload is not None
-        else active_calibration.calibration_version
+    run_calibration_version = publication_calibration_version(
+        active_calibration=active_calibration,
+        active_artifact=active_artifact,
     )
     run = PredictionRun(
         id=stable_entity_id(
@@ -204,11 +239,20 @@ def run_prediction_snapshots(
             db.expunge_all()
             run = _reload_prediction_run(db, run_id)
 
+    omitted_current_predictions_superseded = 0
+    if run_kind == "live":
+        omitted_current_predictions_superseded = supersede_current_predictions_outside_live_scope(
+            db,
+            live_match_ids=upcoming_match_ids,
+            prediction_type=PREDICTION_TYPE,
+        )
+
     run.status = "completed"
     run.completed_at = predicted_at
     run.metadata_json = {
         "completed_matches_used": completed_match_count,
         "matches_predicted": matches_predicted,
+        "omitted_current_predictions_superseded": omitted_current_predictions_superseded,
         "blend_weights": {
             "elo": ELO_WEIGHT,
             "poisson_score_model": POISSON_WEIGHT,
@@ -220,12 +264,16 @@ def run_prediction_snapshots(
         },
         "calibration": {
             "version": run_calibration_version,
-            "is_trained": active_calibration.is_trained or active_artifact.calibration_payload is not None,
+            "is_trained": publication_calibration_is_trained(
+                active_calibration=active_calibration,
+                active_artifact=active_artifact,
+            ),
             "biases": list(active_calibration.biases),
             "promoted_feature_groups": list(active_calibration.promoted_feature_groups),
-            "artifact_type": FEATURE_BLENDER_ARTIFACT
-            if active_calibration.feature_blend_model is not None
-            else "legacy_bias",
+            "artifact_type": publication_calibration_artifact_type(
+                active_calibration=active_calibration,
+                active_artifact=active_artifact,
+            ),
             "artifact_status": active_artifact.calibration_status,
         },
         "artifact": {
@@ -272,6 +320,74 @@ def _reload_prediction_run(db: Session, run_id: str) -> PredictionRun:
     if run is None:
         raise RuntimeError(f"Prediction run disappeared during snapshot generation: {run_id}")
     return run
+
+
+def supersede_current_predictions(
+    db: Session,
+    *,
+    match_id: str,
+    prediction_type: str,
+    keep_prediction_id: str | None = None,
+) -> int:
+    statement = (
+        update(MatchPrediction)
+        .where(
+            MatchPrediction.match_id == match_id,
+            MatchPrediction.prediction_type == prediction_type,
+            MatchPrediction.status == "current",
+        )
+        .values(status="superseded")
+    )
+    if keep_prediction_id is not None:
+        statement = statement.where(MatchPrediction.id != keep_prediction_id)
+    result = db.execute(statement.execution_options(synchronize_session="fetch"))
+    return int(result.rowcount or 0)
+
+
+def supersede_current_predictions_outside_live_scope(
+    db: Session,
+    *,
+    live_match_ids: list[str],
+    prediction_type: str,
+) -> int:
+    statement = (
+        update(MatchPrediction)
+        .where(
+            MatchPrediction.status == "current",
+            MatchPrediction.prediction_type == prediction_type,
+            MatchPrediction.match_id.not_in(live_match_ids),
+        )
+        .values(status="superseded")
+    )
+    result = db.execute(statement.execution_options(synchronize_session="fetch"))
+    return int(result.rowcount or 0)
+
+
+def cleanup_duplicate_current_predictions(db: Session) -> int:
+    """Supersede legacy duplicate current rows, keeping the newest row per match/type."""
+    rows = db.scalars(
+        select(MatchPrediction)
+        .where(
+            MatchPrediction.status == "current",
+            MatchPrediction.prediction_type != "historical_backtest",
+        )
+        .order_by(
+            MatchPrediction.match_id.asc(),
+            MatchPrediction.prediction_type.asc(),
+            MatchPrediction.predicted_at.desc(),
+            MatchPrediction.id.desc(),
+        )
+    ).all()
+    seen: set[tuple[str, str]] = set()
+    changed = 0
+    for row in rows:
+        key = (row.match_id, row.prediction_type)
+        if key not in seen:
+            seen.add(key)
+            continue
+        row.status = "superseded"
+        changed += 1
+    return changed
 
 
 def _load_prediction_features(
@@ -379,10 +495,7 @@ def store_match_prediction(
             feature_values=feature_values,
         )
     )
-    final_probabilities = active_calibration.apply(
-        tournament_context_probabilities,
-        feature_values=feature_values,
-    )
+    model_probabilities = tournament_context_probabilities
     artifact_component_probabilities: dict[str, WdlProbabilities] = {}
     if active_artifact.payload is not None:
         artifact_result = apply_blender_v2_artifact(
@@ -391,12 +504,19 @@ def store_match_prediction(
             feature_values=feature_values or {},
         )
         artifact_component_probabilities = artifact_result["components"]
-        final_probabilities = artifact_result["probabilities"]
-        if active_artifact.calibration_payload is not None:
-            final_probabilities = apply_temperature_artifact(
-                final_probabilities,
-                active_artifact.calibration_payload,
-            )
+        model_probabilities = artifact_result["probabilities"]
+    if active_calibration.is_trained:
+        final_probabilities = active_calibration.apply(
+            model_probabilities,
+            feature_values=feature_values,
+        )
+    elif active_artifact.calibration_payload is not None:
+        final_probabilities = apply_temperature_artifact(
+            model_probabilities,
+            active_artifact.calibration_payload,
+        )
+    else:
+        final_probabilities = model_probabilities
     consensus = latest_external_consensus(db, match_id=match.id, predicted_at=predicted_at)
     prediction = mutable_draft_prediction(db, match=match, predicted_at=predicted_at)
     if prediction is None:
@@ -429,7 +549,17 @@ def store_match_prediction(
     prediction.predicted_class = predicted_class_for(final_probabilities)
     prediction.confidence = confidence_for(final_probabilities)
     prediction.entropy = entropy_for(final_probabilities)
-    prediction.is_calibrated = active_calibration.is_trained
+    prediction.is_calibrated = publication_calibration_is_trained(
+        active_calibration=active_calibration,
+        active_artifact=active_artifact,
+    )
+    if prediction_type != "historical_backtest":
+        supersede_current_predictions(
+            db,
+            match_id=match.id,
+            prediction_type=prediction_type,
+            keep_prediction_id=prediction.id,
+        )
     prediction.status = "current"
     prediction.result_wdl = None
     prediction.log_loss = None
@@ -475,6 +605,7 @@ def store_match_prediction(
         stage5_data=stage5_data,
         computed_at=predicted_at,
     )
+    prediction.predicted_at = ensure_utc(prediction.predicted_at)
     return prediction
 
 
@@ -483,35 +614,51 @@ def load_active_calibration(
     *,
     predicted_at: datetime,
 ) -> ActiveCalibration:
+    run = latest_eligible_calibration_run(db, predicted_at=predicted_at)
+    if run is not None:
+        return _active_calibration_from_run(run)
+    return ActiveCalibration(calibration_version=CALIBRATION_VERSION)
+
+
+def latest_eligible_calibration_run(
+    db: Session,
+    *,
+    predicted_at: datetime | None = None,
+) -> CalibrationRun | None:
+    statement = select(CalibrationRun).where(
+        CalibrationRun.status == "completed",
+        CalibrationRun.completed_at.is_not(None),
+        CalibrationRun.warning.is_(None),
+        CalibrationRun.calibration_version != CALIBRATION_VERSION,
+    )
+    if predicted_at is not None:
+        statement = statement.where(CalibrationRun.completed_at <= predicted_at)
     runs = db.scalars(
-        select(CalibrationRun)
-        .where(
-            CalibrationRun.status == "completed",
-            CalibrationRun.completed_at.is_not(None),
-            CalibrationRun.completed_at <= predicted_at,
-        )
-        .order_by(CalibrationRun.completed_at.desc(), CalibrationRun.id.desc())
+        statement.order_by(CalibrationRun.completed_at.desc(), CalibrationRun.id.desc())
     ).all()
     for run in runs:
-        if run.warning is not None or run.calibration_version == CALIBRATION_VERSION:
-            continue
-        feature_blend_model = _load_feature_blend_model(run.parameters_json)
-        if feature_blend_model is not None:
-            return ActiveCalibration(
-                calibration_version=run.calibration_version,
-                feature_blend_model=feature_blend_model,
-                promoted_feature_groups=feature_blend_model.promoted_feature_groups,
-                is_trained=True,
-            )
-        raw_biases = run.parameters_json.get("biases")
-        if not isinstance(raw_biases, list) or len(raw_biases) != 3:
-            continue
+        if _active_calibration_from_run(run).is_trained:
+            return run
+    return None
+
+
+def _active_calibration_from_run(run: CalibrationRun) -> ActiveCalibration:
+    feature_blend_model = _load_feature_blend_model(run.parameters_json)
+    if feature_blend_model is not None:
         return ActiveCalibration(
             calibration_version=run.calibration_version,
-            biases=tuple(float(value) for value in raw_biases),  # type: ignore[arg-type]
+            feature_blend_model=feature_blend_model,
+            promoted_feature_groups=feature_blend_model.promoted_feature_groups,
             is_trained=True,
         )
-    return ActiveCalibration(calibration_version=CALIBRATION_VERSION)
+    biases = _coerce_float_sequence(run.parameters_json.get("biases"), length=3)
+    if biases is None:
+        return ActiveCalibration(calibration_version=run.calibration_version)
+    return ActiveCalibration(
+        calibration_version=run.calibration_version,
+        biases=(biases[0], biases[1], biases[2]),
+        is_trained=True,
+    )
 
 
 def _apply_feature_blend(

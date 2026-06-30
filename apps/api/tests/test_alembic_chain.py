@@ -11,11 +11,13 @@ def test_alembic_revision_chain_resolves_to_single_head() -> None:
 
     script = ScriptDirectory.from_config(config)
 
-    assert script.get_current_head() == "0009_model_lifecycle_hardening"
+    assert script.get_current_head() == "0011_player_availability"
     assert {revision.revision for revision in script.walk_revisions()} >= {
         "0005_stage5",
         "0006_backend_db_gap_surfaces",
         "0007_job_history",
         "0008_public_source_expansion",
         "0009_model_lifecycle_hardening",
+        "0010_current_guardrails",
+        "0011_player_availability",
     }

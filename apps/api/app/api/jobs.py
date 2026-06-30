@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 
 from app.celery_app import celery_app
 from app.db import get_db
-from app.jobs.history import RERUN_ACTIONS, record_task_enqueued
+from app.jobs.history import RERUN_ACTIONS, cleanup_stale_started_jobs, record_task_enqueued
 from app.models import JobRun
 from app.schemas import JobRerunAction, JobRerunResponse, JobRunRow, JobSummary, JobsResponse
 
@@ -91,6 +91,9 @@ def get_jobs(
     db: Session = Depends(get_db),
 ) -> JobsResponse:
     generated_at = datetime.now(timezone.utc)
+    cleaned = cleanup_stale_started_jobs(db, now=generated_at)
+    if cleaned:
+        db.commit()
     rows = db.scalars(select(JobRun).order_by(JobRun.enqueued_at.desc()).limit(limit)).all()
     actions_enabled = local_reruns_enabled(request)
     return JobsResponse(

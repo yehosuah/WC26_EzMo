@@ -2,11 +2,14 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from celery import signals
 from fastapi.encoders import jsonable_encoder
+from sqlalchemy import case, func, select
+from sqlalchemy.dialects.postgresql import insert as postgresql_insert
+from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.orm import Session
 
 from app.db import SessionLocal
@@ -167,6 +170,8 @@ RERUN_ACTIONS = {
     if definition.rerunnable and definition.action_key is not None
 }
 
+STALE_JOB_STATUSES = {"queued", "started", "retry"}
+
 
 def now_utc() -> datetime:
     return datetime.now(timezone.utc)
@@ -205,6 +210,56 @@ def _duration_ms(started_at: datetime | None, completed_at: datetime) -> int | N
     if completed_at.tzinfo is None and started_at.tzinfo is not None:
         completed_at = completed_at.replace(tzinfo=timezone.utc)
     return max(0, int((completed_at - started_at).total_seconds() * 1000))
+
+
+def _stale_job_runs(
+    db: Session,
+    *,
+    now: datetime,
+    ttl_minutes: int,
+) -> list[JobRun]:
+    cutoff = now - timedelta(minutes=ttl_minutes)
+    return db.scalars(
+        select(JobRun)
+        .where(JobRun.status.in_(STALE_JOB_STATUSES))
+        .where(
+            ((JobRun.started_at.is_not(None)) & (JobRun.started_at < cutoff))
+            | ((JobRun.started_at.is_(None)) & (JobRun.enqueued_at < cutoff))
+        )
+        .order_by(JobRun.enqueued_at.asc(), JobRun.task_id.asc())
+    ).all()
+
+
+def count_stale_started_jobs(
+    db: Session,
+    *,
+    now: datetime | None = None,
+    ttl_minutes: int = 30,
+) -> int:
+    return len(_stale_job_runs(db, now=now or now_utc(), ttl_minutes=ttl_minutes))
+
+
+def cleanup_stale_started_jobs(
+    db: Session,
+    *,
+    now: datetime | None = None,
+    ttl_minutes: int = 30,
+) -> int:
+    completed_at = now or now_utc()
+    rows = _stale_job_runs(db, now=completed_at, ttl_minutes=ttl_minutes)
+    for run in rows:
+        previous_status = run.status
+        started_at = run.started_at or run.enqueued_at
+        run.status = "failed"
+        run.completed_at = completed_at
+        run.duration_ms = _duration_ms(started_at, completed_at)
+        run.error_message = (
+            f"Marked failed because job was stale after {ttl_minutes} minutes "
+            f"in {previous_status} status."
+        )
+    if rows:
+        db.flush()
+    return len(rows)
 
 
 def _ensure_job_run(
@@ -249,21 +304,69 @@ def record_task_enqueued(
     now: datetime | None = None,
 ) -> JobRun:
     task_now = now or now_utc()
+    definition = definition_for_task(task_name)
+    row_values = {
+        "task_id": task_id,
+        "task_name": task_name,
+        "action_key": action_key if action_key is not None else definition.action_key if definition else None,
+        "label": label if label is not None else definition.label if definition else task_name,
+        "status": "queued",
+        "enqueued_at": task_now,
+        "args_json": _json_value(list(args or [])),
+        "kwargs_json": _json_dict(kwargs or {}),
+        "result_json": {},
+        "triggered_by": triggered_by,
+    }
 
     def write(session: Session) -> JobRun:
-        run = _ensure_job_run(
-            session,
-            task_id,
-            task_name,
-            action_key=action_key,
-            label=label,
-            now=task_now,
+        bind = session.get_bind()
+        dialect_name = bind.dialect.name if bind is not None else ""
+        insert_factory = {
+            "postgresql": postgresql_insert,
+            "sqlite": sqlite_insert,
+        }.get(dialect_name)
+        if insert_factory is None:
+            run = _ensure_job_run(
+                session,
+                task_id,
+                task_name,
+                action_key=action_key,
+                label=label,
+                now=task_now,
+            )
+            run.enqueued_at = task_now
+            run.args_json = row_values["args_json"]
+            run.kwargs_json = row_values["kwargs_json"]
+            run.triggered_by = triggered_by
+            return run
+
+        table = JobRun.__table__
+        statement = insert_factory(table).values(**row_values)
+        excluded = statement.excluded
+        statement = statement.on_conflict_do_update(
+            index_elements=[table.c.task_id],
+            set_={
+                "task_name": excluded.task_name,
+                "action_key": excluded.action_key,
+                "label": excluded.label,
+                "status": case(
+                    (table.c.status == "queued", excluded.status),
+                    else_=table.c.status,
+                ),
+                "enqueued_at": excluded.enqueued_at,
+                "args_json": excluded.args_json,
+                "kwargs_json": excluded.kwargs_json,
+                "triggered_by": excluded.triggered_by,
+            },
         )
-        run.status = "queued"
-        run.enqueued_at = task_now
-        run.args_json = _json_value(list(args or []))
-        run.kwargs_json = _json_dict(kwargs or {})
-        run.triggered_by = triggered_by
+        session.execute(statement)
+        run = session.get(JobRun, task_id)
+        if run is None:
+            session.flush()
+            run = session.get(JobRun, task_id)
+        if run is None:
+            raise RuntimeError(f"Could not record job run for task {task_id}")
+        session.refresh(run)
         return run
 
     return _with_session(db, write)
@@ -279,13 +382,65 @@ def record_task_started(
     now: datetime | None = None,
 ) -> JobRun:
     task_now = now or now_utc()
+    definition = definition_for_task(task_name)
+    row_values = {
+        "task_id": task_id,
+        "task_name": task_name,
+        "action_key": definition.action_key if definition else None,
+        "label": definition.label if definition else task_name,
+        "status": "started",
+        "enqueued_at": task_now,
+        "started_at": task_now,
+        "args_json": _json_value(list(args or [])),
+        "kwargs_json": _json_dict(kwargs or {}),
+        "result_json": {},
+        "triggered_by": "celery",
+    }
 
     def write(session: Session) -> JobRun:
-        run = _ensure_job_run(session, task_id, task_name, now=task_now)
-        run.status = "started"
-        run.started_at = task_now
-        run.args_json = _json_value(list(args or []))
-        run.kwargs_json = _json_dict(kwargs or {})
+        bind = session.get_bind()
+        dialect_name = bind.dialect.name if bind is not None else ""
+        insert_factory = {
+            "postgresql": postgresql_insert,
+            "sqlite": sqlite_insert,
+        }.get(dialect_name)
+        if insert_factory is None:
+            run = _ensure_job_run(session, task_id, task_name, now=task_now)
+            if run.status in {"queued", "started", "retry"}:
+                run.status = "started"
+            if run.started_at is None:
+                run.started_at = task_now
+            run.args_json = row_values["args_json"]
+            run.kwargs_json = row_values["kwargs_json"]
+            return run
+
+        table = JobRun.__table__
+        statement = insert_factory(table).values(**row_values)
+        excluded = statement.excluded
+        statement = statement.on_conflict_do_update(
+            index_elements=[table.c.task_id],
+            set_={
+                "task_name": excluded.task_name,
+                "action_key": func.coalesce(table.c.action_key, excluded.action_key),
+                "label": table.c.label,
+                "status": case(
+                    (table.c.status.in_(["queued", "started", "retry"]), excluded.status),
+                    else_=table.c.status,
+                ),
+                "started_at": func.coalesce(table.c.started_at, excluded.started_at),
+                "args_json": excluded.args_json,
+                "kwargs_json": excluded.kwargs_json,
+                "triggered_by": table.c.triggered_by,
+            },
+        )
+        session.execute(statement)
+        run = session.get(JobRun, task_id)
+        if run is None:
+            session.flush()
+            run = session.get(JobRun, task_id)
+        if run is None:
+            raise RuntimeError(f"Could not record job run for task {task_id}")
+        session.refresh(run)
         return run
 
     return _with_session(db, write)

@@ -16,7 +16,7 @@ from app.ingestion.public_sources import (
 )
 from app.ingestion.seed_demo import seed_demo_data
 from app.ingestion.sync import run_source_sync
-from app.models import PlayerMatchStat, SourceSyncRun, TeamRating
+from app.models import Lineup, PlayerAvailabilitySnapshot, PlayerMatchStat, SourceSyncRun, TeamRating
 
 
 def test_public_source_registry_describes_default_optional_and_fragile_sources() -> None:
@@ -35,6 +35,7 @@ def test_public_source_registry_describes_default_optional_and_fragile_sources()
         "soccerdata_clubelo",
         "football_data_org",
         "api_football_free",
+        "official_lineup_provider",
         "kaggle_public",
         "manual_public_import",
     } <= set(registry)
@@ -42,6 +43,15 @@ def test_public_source_registry_describes_default_optional_and_fragile_sources()
     assert registry["football_data_org"].requires_key is True
     assert registry["soccerdata_fbref"].fragile is True
     assert registry["statsbomb_open"].coverage["xg"] == "event-derived"
+    official_lineups = registry["official_lineup_provider"]
+    assert official_lineups.source_type == "lineups"
+    assert official_lineups.requires_key is True
+    assert official_lineups.default_enabled is False
+    assert official_lineups.coverage["official_xi"] == "official_starting_xi"
+    assert official_lineups.coverage["bench"] == "official_bench"
+    assert official_lineups.coverage["formation"] == "official_formation"
+    assert official_lineups.coverage["publish_time"] == "official_publish_time"
+    assert official_lineups.coverage["update_time"] == "official_update_time"
 
 
 def test_public_source_cache_root_uses_env_override(monkeypatch, tmp_path: Path) -> None:
@@ -61,6 +71,90 @@ def test_optional_free_source_without_key_records_skipped_status(
     assert run.status == "skipped_missing_key"
     assert run.records_seen == 0
     assert run.metadata_json["requires_key"] is True
+
+
+def test_keyed_lineup_availability_source_is_skipped_until_client_exists(
+    db_session: Session,
+    monkeypatch,
+) -> None:
+    monkeypatch.setenv("API_FOOTBALL_KEY", "test-key")
+
+    run = run_source_sync(db_session, "api_football_free")
+
+    assert run.status == "skipped_not_implemented"
+    assert run.records_seen == 0
+    assert "provider client is not implemented" in str(run.error_message)
+    assert run.metadata_json["requires_key"] is True
+    assert run.metadata_json["coverage"]["lineups"] == "free_plan_if_available"
+
+
+def test_official_lineup_provider_missing_key_skips_without_fake_lineups(
+    db_session: Session,
+    monkeypatch,
+) -> None:
+    monkeypatch.delenv("WC26_OFFICIAL_LINEUP_PROVIDER", raising=False)
+
+    run = run_source_sync(db_session, "official_lineup_provider")
+
+    assert run.status == "skipped_missing_key"
+    assert run.source_type == "lineups"
+    assert run.records_seen == 0
+    assert run.records_created == 0
+    assert run.metadata_json["requires_key"] is True
+    assert run.metadata_json["coverage"]["official_xi"] == "official_starting_xi"
+    assert db_session.query(Lineup).count() == 0
+
+
+def test_official_lineup_provider_with_key_skips_until_client_exists_without_fake_lineups(
+    db_session: Session,
+    monkeypatch,
+) -> None:
+    monkeypatch.setenv("WC26_OFFICIAL_LINEUP_PROVIDER", "test-provider")
+
+    run = run_source_sync(db_session, "official_lineup_provider")
+
+    assert run.status == "skipped_not_implemented"
+    assert run.source_type == "lineups"
+    assert run.records_seen == 0
+    assert run.records_created == 0
+    assert "provider client is not implemented" in str(run.error_message)
+    assert run.metadata_json["requires_key"] is True
+    assert run.metadata_json["coverage"]["bench"] == "official_bench"
+    assert db_session.query(Lineup).count() == 0
+
+
+def test_official_availability_provider_missing_key_skips_without_fake_snapshots(
+    db_session: Session,
+    monkeypatch,
+) -> None:
+    monkeypatch.delenv("WC26_OFFICIAL_AVAILABILITY_PROVIDER", raising=False)
+
+    run = run_source_sync(db_session, "official_player_availability_provider")
+
+    assert run.status == "skipped_missing_key"
+    assert run.source_type == "availability"
+    assert run.records_seen == 0
+    assert run.records_created == 0
+    assert run.metadata_json["requires_key"] is True
+    assert run.metadata_json["coverage"]["injuries"] == "official_or_contracted_provider_feed"
+    assert db_session.query(PlayerAvailabilitySnapshot).count() == 0
+
+
+def test_official_availability_provider_with_key_skips_without_fake_snapshots(
+    db_session: Session,
+    monkeypatch,
+) -> None:
+    monkeypatch.setenv("WC26_OFFICIAL_AVAILABILITY_PROVIDER", "test-provider")
+
+    run = run_source_sync(db_session, "official_player_availability_provider")
+
+    assert run.status == "skipped_not_implemented"
+    assert run.source_type == "availability"
+    assert run.records_seen == 0
+    assert run.records_created == 0
+    assert "provider client is not implemented" in str(run.error_message)
+    assert run.metadata_json["coverage"]["status"] == "availability_snapshot_import"
+    assert db_session.query(PlayerAvailabilitySnapshot).count() == 0
 
 
 def test_data_health_reports_optional_skips_as_warning_not_broken(

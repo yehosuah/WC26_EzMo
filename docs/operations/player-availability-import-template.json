@@ -1,0 +1,29 @@
+{
+  "source": "manual_matchday_availability",
+  "source_type": "manual",
+  "provider": "REPLACE_WITH_PROVIDER_OR_APPROVED_MANUAL_IMPORT_OWNER",
+  "as_of": "2026-06-19T18:00:00Z",
+  "caveats": [
+    "REPLACE_WITH_IMPORT_LEVEL_CAVEAT_OR_REMOVE"
+  ],
+  "rows": [
+    {
+      "player_id": "REPLACE_WITH_CANONICAL_PLAYER_ID",
+      "team_id": "REPLACE_WITH_CANONICAL_TEAM_ID",
+      "status": "available",
+      "reason": "REPLACE_WITH_PROVIDER_OR_APPROVED_MANUAL_REASON",
+      "severity": null,
+      "expected_return_at": null,
+      "source_record_id": "REPLACE_WITH_STABLE_SOURCE_RECORD_ID",
+      "confidence": 0.93,
+      "caveats": [
+        "REPLACE_WITH_ROW_LEVEL_CAVEAT_OR_REMOVE"
+      ],
+      "metadata": {
+        "operator": "REPLACE_WITH_OPERATOR_OR_PROVIDER",
+        "raw_status": "REPLACE_WITH_RAW_SOURCE_STATUS",
+        "evidence_url": "REPLACE_WITH_URL_OR_INTERNAL_EVIDENCE_POINTER"
+      }
+    }
+  ]
+}

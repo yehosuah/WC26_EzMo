@@ -6,6 +6,12 @@ from math import exp, factorial, isfinite, log, sqrt
 from typing import Iterable
 
 from app.models import Match
+from app.predictions.draw_calibration import (
+    DrawCalibrationDiagnostics,
+    DrawCalibrationSample,
+    build_draw_calibration_diagnostics,
+    draw_log_loss,
+)
 from app.predictions.probabilities import WdlProbabilities, normalize_probability_triplet
 
 
@@ -28,6 +34,9 @@ class PoissonScoreModel:
     max_rho: float = 0.30
     team_stats: dict[str, TeamGoalStats] = field(default_factory=dict)
     global_goal_rate: float = 1.25
+    draw_calibration: DrawCalibrationDiagnostics = field(
+        default_factory=DrawCalibrationDiagnostics
+    )
 
     def fit(self, matches: Iterable[Match], *, as_of: datetime | None = None) -> None:
         completed_matches = [
@@ -90,6 +99,7 @@ class PoissonScoreModel:
             "rho": self.rho,
             "time_decay_half_life_days": self.time_decay_half_life_days,
             "max_goals": self.max_goals,
+            "draw_calibration": self.draw_calibration.as_dict(),
             "score_matrix": matrix,
             "top_scorelines": self.top_scorelines(matrix),
         }
@@ -113,10 +123,16 @@ class PoissonScoreModel:
             stats.goals_against + self.prior_matches * self.global_goal_rate
         ) / (stats.matches + self.prior_matches)
 
-    def probabilities_from_lambdas(self, lambda_home: float, lambda_away: float) -> WdlProbabilities:
+    def probabilities_from_lambdas(
+        self,
+        lambda_home: float,
+        lambda_away: float,
+        *,
+        rho: float | None = None,
+    ) -> WdlProbabilities:
         lambda_home = self.clamp_lambda(lambda_home)
         lambda_away = self.clamp_lambda(lambda_away)
-        matrix = self.score_matrix_from_lambdas(lambda_home, lambda_away)
+        matrix = self.score_matrix_from_lambdas(lambda_home, lambda_away, rho=rho)
         p_home = 0.0
         p_draw = 0.0
         p_away = 0.0
@@ -132,7 +148,13 @@ class PoissonScoreModel:
 
         return normalize_probability_triplet(p_home, p_draw, p_away)
 
-    def score_matrix_from_lambdas(self, lambda_home: float, lambda_away: float) -> list[list[float]]:
+    def score_matrix_from_lambdas(
+        self,
+        lambda_home: float,
+        lambda_away: float,
+        *,
+        rho: float | None = None,
+    ) -> list[list[float]]:
         lambda_home = self.clamp_lambda(lambda_home)
         lambda_away = self.clamp_lambda(lambda_away)
         home_pmf = self.poisson_pmf(lambda_home)
@@ -146,6 +168,7 @@ class PoissonScoreModel:
                     away_goals,
                     lambda_home=lambda_home,
                     lambda_away=lambda_away,
+                    rho=rho,
                 )
                 for away_goals, away_probability in enumerate(away_pmf)
             ]
@@ -161,27 +184,20 @@ class PoissonScoreModel:
 
     def estimate_rho(self, matches: list[Match], *, as_of: datetime) -> float:
         if not matches:
+            self.draw_calibration = build_draw_calibration_diagnostics(
+                [],
+                baseline_draw_log_loss=0.0,
+                selected_rho=0.0,
+            )
             return 0.0
-        candidates = [round(self.min_rho + index * 0.01, 2) for index in range(int((self.max_rho - self.min_rho) / 0.01) + 1)]
-        scored: list[tuple[float, float]] = []
+        candidates = self.rho_candidates()
+        scored: list[tuple[float, float, float, list[DrawCalibrationSample]]] = []
         for rho in candidates:
             likelihood = 0.0
             for match in matches:
                 if match.home_score_ft is None or match.away_score_ft is None:
                     continue
-                lambda_home = self.lambda_for(
-                    attacking_team_id=match.home_team_id,
-                    defending_team_id=match.away_team_id,
-                )
-                lambda_away = self.lambda_for(
-                    attacking_team_id=match.away_team_id,
-                    defending_team_id=match.home_team_id,
-                )
-                if not match.is_neutral_site:
-                    lambda_home *= self.home_goal_multiplier
-                    lambda_away /= sqrt(self.home_goal_multiplier)
-                lambda_home = self.clamp_lambda(lambda_home)
-                lambda_away = self.clamp_lambda(lambda_away)
+                lambda_home, lambda_away = self.lambdas_for_match(match)
                 adjustment = self.dixon_coles_adjustment(
                     match.home_score_ft,
                     match.away_score_ft,
@@ -198,9 +214,95 @@ class PoissonScoreModel:
                     * adjustment
                 )
                 likelihood += self.match_weight(match, as_of=as_of) * log(max(1e-12, probability))
-            scored.append((likelihood, rho))
-        best_likelihood, best_rho = max(scored, key=lambda item: (item[0], -abs(item[1])))
-        return best_rho if isfinite(best_likelihood) else 0.0
+            samples = self.draw_calibration_samples_for_matches(
+                matches,
+                as_of=as_of,
+                rho=rho,
+            )
+            scored.append((likelihood, rho, draw_log_loss(samples), samples))
+        baseline = min(scored, key=lambda item: abs(item[1]))
+        baseline_draw_loss = baseline[2]
+        eligible = [
+            item
+            for item in scored
+            if isfinite(item[0]) and item[2] <= baseline_draw_loss + 1e-12
+        ]
+        best = max(
+            eligible or [baseline],
+            key=lambda item: (item[0], -abs(item[1])),
+        )
+        best_likelihood, best_rho, _best_draw_loss, best_samples = best
+        if not isfinite(best_likelihood):
+            best_rho = 0.0
+            best_samples = baseline[3]
+        self.draw_calibration = build_draw_calibration_diagnostics(
+            best_samples,
+            baseline_draw_log_loss=baseline_draw_loss,
+            selected_rho=best_rho,
+        )
+        return best_rho
+
+    def rho_candidates(self) -> list[float]:
+        min_rho = min(self.min_rho, self.max_rho)
+        max_rho = max(self.min_rho, self.max_rho)
+        count = int((max_rho - min_rho) / 0.01)
+        candidates = {
+            round(min_rho + index * 0.01, 2)
+            for index in range(count + 1)
+        }
+        candidates.update({round(min_rho, 2), 0.0, round(max_rho, 2)})
+        return sorted(
+            rho for rho in candidates if min_rho <= rho <= max_rho
+        )
+
+    def draw_calibration_samples_for_matches(
+        self,
+        matches: list[Match],
+        *,
+        as_of: datetime,
+        rho: float,
+    ) -> list[DrawCalibrationSample]:
+        samples: list[DrawCalibrationSample] = []
+        for match in matches:
+            if match.home_score_ft is None or match.away_score_ft is None:
+                continue
+            lambda_home, lambda_away = self.lambdas_for_match(match)
+            samples.append(
+                DrawCalibrationSample(
+                    probabilities=self.probabilities_from_lambdas(
+                        lambda_home,
+                        lambda_away,
+                        rho=rho,
+                    ),
+                    result_wdl=self.result_wdl(match),
+                    weight=self.match_weight(match, as_of=as_of),
+                )
+            )
+        return samples
+
+    def lambdas_for_match(self, match: Match) -> tuple[float, float]:
+        lambda_home = self.lambda_for(
+            attacking_team_id=match.home_team_id,
+            defending_team_id=match.away_team_id,
+        )
+        lambda_away = self.lambda_for(
+            attacking_team_id=match.away_team_id,
+            defending_team_id=match.home_team_id,
+        )
+        if not match.is_neutral_site:
+            lambda_home *= self.home_goal_multiplier
+            lambda_away /= sqrt(self.home_goal_multiplier)
+        return self.clamp_lambda(lambda_home), self.clamp_lambda(lambda_away)
+
+    @staticmethod
+    def result_wdl(match: Match) -> str:
+        if match.home_score_ft is None or match.away_score_ft is None:
+            return "D"
+        if match.home_score_ft > match.away_score_ft:
+            return "H"
+        if match.away_score_ft > match.home_score_ft:
+            return "A"
+        return "D"
 
     def dixon_coles_adjustment(
         self,

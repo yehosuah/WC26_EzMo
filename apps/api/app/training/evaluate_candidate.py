@@ -9,6 +9,10 @@ from sqlalchemy.orm import Session
 
 from app.db import SessionLocal
 from app.models import ModelArtifact, ModelMetric
+from app.training.lightgbm_quarantine import (
+    LIGHTGBM_QUARANTINE_MODEL_KEYS,
+    decide_lightgbm_quarantine,
+)
 
 
 @dataclass(frozen=True)
@@ -85,30 +89,45 @@ def promotion_gate_results(
             "warning": "candidate_metrics_not_found",
             "checks": {},
         }
+    quarantine_check = lightgbm_quarantine_check(db, candidate_version=candidate_version)
+    small_sample_exemption = local_small_sample_exemption(candidate_metrics.values())
     baseline = latest_promoted_artifact(db)
     if baseline is None:
+        checks: dict[str, object] = {
+            metric_name: {
+                "candidate": metric.metric_value,
+                "baseline": None,
+                "threshold": PROMOTION_METRIC_THRESHOLDS.get(metric_name, 0.0),
+                "passed": True,
+            }
+            for metric_name, metric in candidate_metrics.items()
+        }
+        checks["lightgbm_quarantine"] = quarantine_check
+        checks["local_small_sample_exemption"] = small_sample_exemption
+        if not quarantine_check["passed"] and not small_sample_exemption["passed"]:
+            warning = (
+                "lightgbm_quarantine:"
+                + ";".join(str(outlier["message"]) for outlier in quarantine_check["outliers"])
+            )
+            return {
+                "passed": False,
+                "warning": warning,
+                "checks": checks,
+            }
         return {
             "passed": True,
             "warning": None,
-            "checks": {
-                metric_name: {
-                    "candidate": metric.metric_value,
-                    "baseline": None,
-                    "threshold": PROMOTION_METRIC_THRESHOLDS.get(metric_name, 0.0),
-                    "passed": True,
-                }
-                for metric_name, metric in candidate_metrics.items()
-            },
+            "checks": checks,
         }
     baseline_metrics = latest_metrics_for_version(db, baseline.model_version)
     failures: list[str] = []
-    checks: dict[str, dict[str, object]] = {}
-    small_sample_exemption = local_small_sample_exemption(candidate_metrics.values())
+    checks: dict[str, object] = {}
     checks["local_small_sample_exemption"] = small_sample_exemption
     sample_check = minimum_sample_count_check(candidate_metrics.values())
     freshness_check = freshness_check_for_metrics(candidate_metrics.values())
     checks["sample_count"] = sample_check
     checks["freshness"] = freshness_check
+    checks["lightgbm_quarantine"] = quarantine_check
     if not sample_check["passed"] and not small_sample_exemption["passed"]:
         failures.append(
             f"minimum_sample_count:actual={sample_check['actual']},required={sample_check['required']}"
@@ -116,6 +135,11 @@ def promotion_gate_results(
     if not freshness_check["passed"]:
         failures.append(
             f"freshness:age_days={freshness_check['age_days']},max_age_days={freshness_check['max_age_days']}"
+        )
+    if not quarantine_check["passed"] and not small_sample_exemption["passed"]:
+        failures.append(
+            "lightgbm_quarantine:"
+            + ";".join(str(outlier["message"]) for outlier in quarantine_check["outliers"])
         )
     for metric_name, threshold in PROMOTION_METRIC_THRESHOLDS.items():
         candidate_metric = candidate_metrics.get(metric_name)
@@ -179,15 +203,81 @@ def latest_promoted_artifact(db: Session) -> ModelArtifact | None:
 
 
 def latest_metrics_for_version(db: Session, model_version: str) -> dict[str, ModelMetric]:
+    return latest_metrics_for_model_version(db, model_key="blender_v2", model_version=model_version)
+
+
+def latest_metrics_for_model_version(
+    db: Session,
+    *,
+    model_key: str,
+    model_version: str,
+) -> dict[str, ModelMetric]:
     rows = db.scalars(
         select(ModelMetric)
-        .where(ModelMetric.model_key == "blender_v2", ModelMetric.model_version == model_version)
+        .where(ModelMetric.model_key == model_key, ModelMetric.model_version == model_version)
         .order_by(ModelMetric.metric_name.asc(), ModelMetric.window_end.desc(), ModelMetric.computed_at.desc())
     ).all()
     latest: dict[str, ModelMetric] = {}
     for row in rows:
         latest.setdefault(row.metric_name, row)
     return latest
+
+
+def lightgbm_quarantine_check(db: Session, *, candidate_version: str) -> dict[str, object]:
+    conservative_metrics = latest_metrics_for_model_version(
+        db,
+        model_key="fixed_elo_poisson",
+        model_version=candidate_version,
+    )
+    feature_blender_metrics = latest_metrics_for_model_version(
+        db,
+        model_key="feature_blender_v1",
+        model_version=candidate_version,
+    )
+    conservative_log_loss = (
+        conservative_metrics["log_loss"].metric_value
+        if "log_loss" in conservative_metrics
+        else None
+    )
+    feature_blender_log_loss = (
+        feature_blender_metrics["log_loss"].metric_value
+        if "log_loss" in feature_blender_metrics
+        else None
+    )
+    outliers: list[dict[str, object]] = []
+    for model_key in LIGHTGBM_QUARANTINE_MODEL_KEYS:
+        metrics = latest_metrics_for_model_version(
+            db,
+            model_key=model_key,
+            model_version=candidate_version,
+        )
+        log_loss_metric = metrics.get("log_loss")
+        if log_loss_metric is None:
+            continue
+        decision = decide_lightgbm_quarantine(
+            lightgbm_log_loss=log_loss_metric.metric_value,
+            conservative_log_loss=conservative_log_loss,
+            feature_blender_log_loss=feature_blender_log_loss,
+        )
+        if not decision.quarantined:
+            continue
+        outliers.append(
+            {
+                "model_key": model_key,
+                "metric_name": "log_loss",
+                "metric_value": log_loss_metric.metric_value,
+                "reason": decision.reason,
+                "message": (
+                    f"{model_key}:log_loss={log_loss_metric.metric_value:.6f},"
+                    f"reason={decision.reason}"
+                ),
+            }
+        )
+    return {
+        "passed": not outliers,
+        "outliers": outliers,
+        "threshold": decide_lightgbm_quarantine(lightgbm_log_loss=0.0).threshold,
+    }
 
 
 def minimum_sample_count_check(metrics: object) -> dict[str, object]:

@@ -1,7 +1,8 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
+import pytest
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -18,6 +19,7 @@ from app.models import (
     Lineup,
     LineupPlayer,
     Match,
+    PlayerAvailabilitySnapshot,
     Player,
     PlayerMatchStat,
     PlayerRating,
@@ -443,6 +445,81 @@ def test_expected_xi_uses_as_of_player_rating_projection_and_availability(
     assert starter.projected_xi_probability == 0.92
     assert starter.availability_status == "available"
     assert starter.club_minutes_90d == 810
+
+
+@pytest.mark.parametrize(
+    ("snapshot_status", "expected_multiplier"),
+    [
+        ("doubtful", 0.35),
+        ("injured", 0.0),
+        ("suspended", 0.0),
+    ],
+)
+def test_expected_xi_uses_fresh_availability_snapshot_before_rating_metadata(
+    db_session: Session,
+    snapshot_status: str,
+    expected_multiplier: float,
+) -> None:
+    target_match, past_match, _future_match, home, _away = seed_match_context(db_session)
+    players = seed_team_players(db_session, team_id=home.id, past_match_id=past_match.id)
+    player = players[10]
+    db_session.add(
+        PlayerRating(
+            id=f"rating_snapshot_override_{snapshot_status}",
+            player_id=player.id,
+            team_id=home.id,
+            as_of_date=PREDICTION_TIME - timedelta(hours=1),
+            rating_type="roster_quality",
+            rating_value=90.0,
+            uncertainty=2.0,
+            source="test_roster_feed",
+            model_version="roster_quality_v0",
+            metadata_json={
+                "projected_xi_probability": 1.0,
+                "availability_status": "available",
+            },
+        )
+    )
+    db_session.add(
+        PlayerAvailabilitySnapshot(
+            id=f"availability_snapshot_override_{snapshot_status}",
+            match_id=target_match.id,
+            team_id=home.id,
+            player_id=player.id,
+            status=snapshot_status,
+            reason=f"provider reports {snapshot_status}",
+            severity=snapshot_status,
+            expected_return_at=None,
+            source="provider_matchday_availability",
+            source_type="provider",
+            source_record_id=f"{target_match.id}-{player.id}-{snapshot_status}",
+            as_of=PREDICTION_TIME - timedelta(minutes=15),
+            confidence=0.95,
+            metadata_json={},
+            imported_at=PREDICTION_TIME - timedelta(minutes=14),
+        )
+    )
+    db_session.flush()
+
+    candidates = build_player_candidates(
+        db_session,
+        match=target_match,
+        team_id=home.id,
+        prediction_time_utc=PREDICTION_TIME,
+    )
+    candidate = next(candidate for candidate in candidates if candidate.player_id == player.id)
+
+    assert candidate.availability_status == snapshot_status
+    assert candidate.start_score == pytest.approx(round(0.88 * expected_multiplier, 6))
+
+    if expected_multiplier == 0.0:
+        lineup = build_team_lineup(
+            db_session,
+            match=target_match,
+            team_id=home.id,
+            prediction_time_utc=PREDICTION_TIME,
+        )
+        assert player.id not in {starter.player_id for starter in lineup.starters}
 
 
 def test_lineup_features_do_not_include_future_player_stat_rows(db_session: Session) -> None:

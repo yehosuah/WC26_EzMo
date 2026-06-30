@@ -87,6 +87,115 @@ class MatchLineupView(BaseModel):
     player_impacts: list[PlayerImpactView]
 
 
+AvailabilitySourceStatus = Literal[
+    "official",
+    "provider",
+    "manual",
+    "expected",
+    "proxy",
+    "unavailable",
+]
+AvailabilitySnapshotSourceType = Literal["official", "provider", "manual"]
+AvailabilitySnapshotStatus = Literal[
+    "available",
+    "doubtful",
+    "injured",
+    "suspended",
+    "illness",
+    "tactical_out",
+    "unknown",
+]
+
+
+class PlayerAvailabilityRow(BaseModel):
+    player_id: str
+    player_name: str
+    team_id: str
+    position_group: str
+    assigned_position: Optional[str]
+    is_starter: bool
+    availability_status: str
+    availability_source: str
+    source_status: AvailabilitySourceStatus
+    projected_xi_probability: Optional[float] = None
+    start_score: Optional[float] = None
+    reason: Optional[str] = None
+    severity: Optional[str] = None
+    expected_return_at: Optional[datetime] = None
+    as_of: Optional[datetime] = None
+    confidence: Optional[float] = None
+    source_record_id: Optional[str] = None
+    caveats: list[str]
+
+
+class TeamAvailabilityView(BaseModel):
+    team_id: str
+    lineup_status: Literal["unavailable", "expected", "confirmed"]
+    source_status: AvailabilitySourceStatus
+    formation: Optional[str]
+    rows: list[PlayerAvailabilityRow]
+    caveats: list[str]
+    warnings: list[DataQualityWarning]
+
+
+class MatchAvailabilitySourceView(BaseModel):
+    status: AvailabilitySourceStatus
+    source_key: str
+    source_label: str
+    is_official: bool
+    last_updated_at: Optional[datetime]
+    detail: str
+
+
+class MatchAvailabilityResponse(BaseModel):
+    match_id: str
+    generated_at: datetime
+    source: MatchAvailabilitySourceView
+    home: TeamAvailabilityView
+    away: TeamAvailabilityView
+    caveats: list[str]
+    warnings: list[DataQualityWarning]
+
+
+class PlayerAvailabilitySnapshotImportRow(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    player_id: str
+    team_id: str
+    status: AvailabilitySnapshotStatus
+    reason: Optional[str] = None
+    severity: Optional[str] = None
+    expected_return_at: Optional[datetime] = None
+    source_record_id: Optional[str] = None
+    confidence: float = Field(ge=0.0, le=1.0)
+    caveats: list[str] = Field(default_factory=list)
+    metadata: dict[str, Any] = Field(default_factory=dict)
+
+
+class PlayerAvailabilitySnapshotImportRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    source: str
+    source_type: AvailabilitySnapshotSourceType
+    provider: Optional[str] = None
+    as_of: datetime
+    caveats: list[str] = Field(default_factory=list)
+    rows: list[PlayerAvailabilitySnapshotImportRow]
+
+
+class MatchAvailabilitySnapshotImportResponse(BaseModel):
+    match_id: str
+    source: str
+    source_type: AvailabilitySnapshotSourceType
+    as_of: datetime
+    created_count: int
+    updated_count: int
+    snapshot_count: int
+    freshness_status: Literal["missing", "fresh", "stale", "after_prediction"]
+    completeness_status: Literal["missing", "complete", "incomplete"]
+    warnings: list[DataQualityWarning]
+
+
 class PairChemistryView(BaseModel):
     player_ids: list[str]
     edge: list[str]
@@ -197,6 +306,18 @@ class ScorelineMatrixView(BaseModel):
     score_matrix: list[list[float]]
 
 
+class PublicationModelView(BaseModel):
+    status: Literal[
+        "active_model_publication",
+        "baseline_publication_fallback",
+        "untrusted_blocked",
+    ]
+    model_version: Optional[str]
+    source_component: Optional[str]
+    probabilities: Optional[ProbabilityTripletView]
+    reason_codes: list[str]
+
+
 class MatchPredictionDetail(BaseModel):
     id: str
     match_id: str
@@ -219,6 +340,272 @@ class MatchPredictionDetail(BaseModel):
     status: str
     components: list[PredictionComponentDetail]
     scorelines: Optional[ScorelineMatrixView] = None
+    publication_model: PublicationModelView
+    publication_readiness: Literal[
+        "ready_to_publish",
+        "publish_with_caveats",
+        "screen_grade",
+        "blocked",
+    ]
+    warnings: list[DataQualityWarning]
+    why_uncertain: list[str]
+    what_would_change_this: list[str]
+
+
+class CurrentPredictionSummary(BaseModel):
+    returned_predictions: int
+    duplicate_current_prediction_count: int
+    publication_scope_mode: str
+
+
+class CurrentPredictionRow(BaseModel):
+    prediction_id: str
+    match_id: str
+    prediction_type: str
+    publication_scope: str
+    duplicate_current_count: int
+    home_team: str
+    away_team: str
+    kickoff_at: datetime
+    predicted_at: datetime
+    model_version: str
+    feature_version: str
+    calibration_version: str
+    probabilities: ProbabilityTripletView
+    predicted_class: Literal["H", "D", "A"]
+    confidence: Literal["low", "medium", "high"]
+    status: str
+    publication_model: PublicationModelView
+    publication_readiness: Literal[
+        "ready_to_publish",
+        "publish_with_caveats",
+        "screen_grade",
+        "blocked",
+    ]
+    warnings: list[DataQualityWarning]
+    why_uncertain: list[str]
+    what_would_change_this: list[str]
+
+
+class CurrentPredictionsResponse(BaseModel):
+    generated_at: datetime
+    summary: CurrentPredictionSummary
+    items: list[CurrentPredictionRow]
+
+
+EvidenceStatus = Literal["present", "generated", "missing", "stale", "blocking"]
+EvidenceLabel = Literal[
+    "official_tournament_fact",
+    "provider_fact",
+    "derived_calculation",
+    "model_output",
+    "analyst_judgment",
+    "assumption",
+    "disputed_or_conflicting",
+]
+PublicationReadinessLabel = Literal[
+    "ready_to_publish",
+    "publish_with_caveats",
+    "screen_grade",
+    "blocked",
+]
+
+
+class EvidenceFieldLabel(BaseModel):
+    name: str
+    label: EvidenceLabel
+    value: Optional[Any] = None
+
+
+class EvidenceOpenItem(BaseModel):
+    code: str
+    description: str
+    owner: Optional[str] = None
+    deadline: Optional[datetime] = None
+    readiness_impact: Optional[str] = None
+    status: str = "open"
+    evidence_label: EvidenceLabel = "analyst_judgment"
+
+
+class ModelPublicationMemoResponse(BaseModel):
+    memo_id: str
+    run_id: str
+    generated_at: datetime
+    evidence_status: EvidenceStatus
+    recommendation: Literal["publish", "publish_with_caveats", "screen_grade_only", "block"]
+    decision_hinge: str
+    source_scope: dict[str, Any]
+    model_scope: dict[str, Any]
+    material_outputs: dict[str, Any]
+    open_items: list[EvidenceOpenItem]
+    evidence_labels: list[EvidenceFieldLabel]
+
+
+class PredictionAuditIssue(BaseModel):
+    code: str
+    severity: Literal["info", "warning", "critical"]
+    category: str
+    affected_entity: Optional[str] = None
+    finding: str
+    decision_impact: str
+    fix: Optional[str] = None
+    owner: Optional[str] = None
+    due_date: Optional[datetime] = None
+    status: str = "open"
+    evidence_label: EvidenceLabel = "analyst_judgment"
+
+
+class PredictionAuditPackResponse(BaseModel):
+    audit_pack_id: str
+    run_id: str
+    generated_at: datetime
+    evidence_status: EvidenceStatus
+    readiness_label: PublicationReadinessLabel
+    calculation_integrity: dict[str, Any]
+    source_integrity: dict[str, Any]
+    decision_readiness: dict[str, Any]
+    issues: list[PredictionAuditIssue]
+    unresolved_critical_issue_count: int
+    evidence_labels: list[EvidenceFieldLabel]
+
+
+class SourceLineageSource(BaseModel):
+    source_key: str
+    source_type: str
+    status: str
+    evidence_label: EvidenceLabel
+    last_success_at: Optional[datetime] = None
+    last_attempt_at: Optional[datetime] = None
+    records_seen: int = 0
+    readiness_required: bool = False
+    readiness_blocking: bool = False
+    message: str
+
+
+class MatchSourceLineageResponse(BaseModel):
+    match_id: str
+    prediction_id: Optional[str]
+    prediction_run_id: Optional[str]
+    generated_at: datetime
+    evidence_status: EvidenceStatus
+    prediction_lineage: dict[str, Any]
+    artifact_lineage: dict[str, Any]
+    sources: list[SourceLineageSource]
+    missing_lineage_fields: list[str]
+    evidence_labels: list[EvidenceFieldLabel]
+
+
+class ModelThesisComponent(BaseModel):
+    component_key: str
+    status: Literal["active", "watch", "breached", "missing"]
+    thesis_statement: str
+    pillars: list[str]
+    confirming_evidence: list[str]
+    disconfirming_evidence: list[str]
+    kill_criteria: list[str]
+    action_triggers: list[str]
+    next_proof_point: str
+    owner: Optional[str] = None
+    evidence_label: EvidenceLabel = "analyst_judgment"
+
+
+class ModelThesisTrackerSummary(BaseModel):
+    required_components: list[str]
+    covered_components: list[str]
+    missing_components: list[str]
+    kill_criteria_breaches: int
+
+
+class ModelThesisTrackerResponse(BaseModel):
+    generated_at: datetime
+    evidence_status: EvidenceStatus
+    summary: ModelThesisTrackerSummary
+    components: list[ModelThesisComponent]
+    evidence_labels: list[EvidenceFieldLabel]
+
+
+class TournamentCatalyst(BaseModel):
+    catalyst_id: str
+    catalyst_type: str
+    window_start: Optional[datetime] = None
+    window_end: Optional[datetime] = None
+    source: str
+    confidence: Literal["low", "medium", "high"]
+    linked_match_id: Optional[str] = None
+    linked_team_id: Optional[str] = None
+    linked_model_key: Optional[str] = None
+    owner: Optional[str] = None
+    prep_action: str
+    decision_implication: str
+    impact_score: float
+    status: str
+    evidence_label: EvidenceLabel = "analyst_judgment"
+
+
+class TournamentCatalystsSummary(BaseModel):
+    catalyst_count: int
+    high_impact_count: int
+    high_impact_without_owner_count: int
+    blocking_count: int
+
+
+class TournamentCatalystsResponse(BaseModel):
+    tournament_id: str
+    generated_at: datetime
+    evidence_status: EvidenceStatus
+    summary: TournamentCatalystsSummary
+    catalysts: list[TournamentCatalyst]
+    open_items: list[EvidenceOpenItem]
+    evidence_labels: list[EvidenceFieldLabel]
+
+
+class RiskRegisterItem(BaseModel):
+    risk_id: str
+    risk_type: str
+    severity: Literal["info", "medium", "high", "critical"]
+    intended_edge: str
+    unwanted_risk: str
+    retained_uncertainty: str
+    binding_constraint: str
+    downside_case: str
+    mitigation: str
+    monitoring_trigger: str
+    owner: Optional[str] = None
+    status: str
+    decision_impact: str
+    evidence_label: EvidenceLabel = "analyst_judgment"
+
+
+class RiskRegisterSummary(BaseModel):
+    item_count: int
+    open_critical_count: int
+    missing_mitigation_count: int
+    blocking_count: int
+
+
+class RiskRegisterResponse(BaseModel):
+    generated_at: datetime
+    evidence_status: EvidenceStatus
+    summary: RiskRegisterSummary
+    items: list[RiskRegisterItem]
+    open_items: list[EvidenceOpenItem]
+    evidence_labels: list[EvidenceFieldLabel]
+
+
+class PublicationEvidenceGenerationRequest(BaseModel):
+    run_id: Optional[str] = None
+    tournament_id: Optional[str] = None
+
+
+class PublicationEvidenceGenerationResponse(BaseModel):
+    generated_at: datetime
+    run_id: str
+    tournament_id: Optional[str] = None
+    memo_id: str
+    audit_pack_id: str
+    updated_artifact_ids: list[str]
+    evidence_statuses: dict[str, EvidenceStatus]
+    open_blockers: list[EvidenceOpenItem]
 
 
 class PredictionSnapshotSummary(BaseModel):
@@ -547,6 +934,19 @@ class ModelPredictionCoverage(BaseModel):
     coverage_rate: float
 
 
+class ModelConfidenceCounts(BaseModel):
+    low: int
+    medium: int
+    high: int
+
+
+class ModelPredictionDistribution(BaseModel):
+    scheduled_prediction_count: int
+    average_top_probability: Optional[float]
+    confidence_counts: ModelConfidenceCounts
+    duplicate_current_prediction_count: int
+
+
 class ModelCalibrationMismatch(BaseModel):
     is_mismatch: bool
     latest_run_calibration: Optional[str]
@@ -571,9 +971,36 @@ class ModelCommandCenterResponse(BaseModel):
     tournament: Optional[CompetitionRef]
     latest_run: Optional[ModelRunRow]
     prediction_coverage: ModelPredictionCoverage
+    prediction_distribution: ModelPredictionDistribution
     calibration_mismatch: ModelCalibrationMismatch
     disagreements: list[ModelDisagreementRow]
     stale_inputs: list[ModelStaleInputRow]
+    warnings: list[ModelWarning]
+
+
+class ModelPromotionGate(BaseModel):
+    code: str
+    status: Literal["passed", "warning", "blocked"]
+    message: str
+    metric_name: Optional[str] = None
+    metric_value: Optional[float] = None
+    threshold: Optional[float] = None
+    decision_impact: str
+
+
+class ModelPromotionGatesSummary(BaseModel):
+    gates_passed: int
+    gates_warning: int
+    gates_blocked: int
+    required_log_loss_lift_pct: float
+    best_model_key: Optional[str]
+
+
+class ModelPromotionGatesResponse(BaseModel):
+    generated_at: datetime
+    status: Literal["passed", "warning", "blocked"]
+    summary: ModelPromotionGatesSummary
+    gates: list[ModelPromotionGate]
     warnings: list[ModelWarning]
 
 

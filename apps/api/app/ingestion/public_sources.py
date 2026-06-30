@@ -200,6 +200,41 @@ def provider_registry() -> dict[str, PublicSourceProvider]:
             env_vars=("API_FOOTBALL_KEY",),
         ),
         PublicSourceProvider(
+            source_key="official_player_availability_provider",
+            provider="Official player availability provider",
+            category="availability",
+            requires_key=True,
+            default_enabled=False,
+            fragile=False,
+            refresh_interval="matchday_6h",
+            source_url="provider://official-player-availability",
+            coverage={
+                "injuries": "official_or_contracted_provider_feed",
+                "suspensions": "official_or_contracted_provider_feed",
+                "doubtful": "official_or_contracted_provider_feed",
+                "status": "availability_snapshot_import",
+            },
+            env_vars=("WC26_OFFICIAL_AVAILABILITY_PROVIDER",),
+        ),
+        PublicSourceProvider(
+            source_key="official_lineup_provider",
+            provider="Official lineup provider",
+            category="lineups",
+            requires_key=True,
+            default_enabled=False,
+            fragile=False,
+            refresh_interval="matchday_1h",
+            source_url="provider://official-lineups",
+            coverage={
+                "official_xi": "official_starting_xi",
+                "bench": "official_bench",
+                "formation": "official_formation",
+                "publish_time": "official_publish_time",
+                "update_time": "official_update_time",
+            },
+            env_vars=("WC26_OFFICIAL_LINEUP_PROVIDER",),
+        ),
+        PublicSourceProvider(
             source_key="kaggle_public",
             provider="Kaggle Public Datasets",
             category="imports",
@@ -325,7 +360,14 @@ def _payload_for_provider(provider: PublicSourceProvider) -> SourcePayload:
         return _world_football_elo_payload(provider)
     if provider.source_key == "manual_public_import":
         return _manual_public_import_payload(provider)
-    return SourcePayload()
+    raise SourceSyncSkipped(
+        status="skipped_not_implemented",
+        message=(
+            f"{provider.source_key} provider client is not implemented; registry metadata "
+            "does not provide live source rows."
+        ),
+        metadata=provider.to_metadata(),
+    )
 
 
 def _world_football_elo_payload(provider: PublicSourceProvider) -> SourcePayload:

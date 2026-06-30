@@ -7,17 +7,25 @@ import { useSearchParams } from "next/navigation";
 import { ApiErrorNotice } from "@/components/api-error-notice";
 import {
   fetchApiHealth,
+  fetchDataHealth,
   fetchEndpointStatus,
+  fetchOpsReadiness,
   fetchTournamentDataQuality,
   fetchTournaments,
   type ApiHealthResponse,
+  type DataHealthJobStatus,
+  type DataHealthResponse,
+  type DataHealthSourceStatus,
   type EndpointStatus,
+  type OpsReadinessResponse,
   type TournamentDataQualityResponse,
   type TournamentListResponse
 } from "@/lib/api";
 
 type DataHealthState = {
   health: ApiHealthResponse;
+  backendHealth: DataHealthResponse;
+  opsReadiness: OpsReadinessResponse;
   tournaments: TournamentListResponse;
   quality: TournamentDataQualityResponse[];
   focusedEndpoint: EndpointStatus | null;
@@ -29,6 +37,171 @@ function formatPercent(value: number): string {
 
 function warningKey(warning: { code: string }, index: number): string {
   return `${warning.code}-${index}`;
+}
+
+function formatDateTime(value: string | null): string {
+  if (!value) {
+    return "never";
+  }
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) {
+    return "n/a";
+  }
+  return new Intl.DateTimeFormat("en", {
+    month: "short",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit"
+  }).format(date);
+}
+
+function SourceHealthRows({ sources }: { sources: DataHealthSourceStatus[] }): ReactElement {
+  return (
+    <section className="dashboard-panel" aria-label="Provider and source health">
+      <div className="panel-heading">
+        <div>
+          <span>Providers</span>
+          <h2>Provider & source health</h2>
+        </div>
+      </div>
+      <div className="data-health-list">
+        {sources.length === 0 ? <div className="state state-compact">No provider source rows reported.</div> : null}
+        {sources.map((source) => (
+          <article key={source.source_key}>
+            <div>
+              <strong>{source.source_key}</strong>
+              <span>
+                {source.source_type} · {source.records_seen} records · last success {formatDateTime(source.last_success_at)}
+              </span>
+              <span>{source.message}</span>
+            </div>
+            <span className={`status status-${source.status}`}>{source.status}</span>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function JobHealthRows({ jobs }: { jobs: DataHealthJobStatus[] }): ReactElement {
+  return (
+    <section className="dashboard-panel" aria-label="Job health">
+      <div className="panel-heading">
+        <div>
+          <span>Jobs</span>
+          <h2>Job health</h2>
+        </div>
+      </div>
+      <div className="data-health-list">
+        {jobs.length === 0 ? <div className="state state-compact">No backend job rows reported.</div> : null}
+        {jobs.map((job) => (
+          <article key={job.job_key}>
+            <div>
+              <strong>{job.job_key}</strong>
+              <span>last success {formatDateTime(job.last_success_at)}</span>
+              <span>{job.message}</span>
+            </div>
+            <span className={`status status-${job.status}`}>{job.status}</span>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function BackendHealthPanel({ health }: { health: DataHealthResponse }): ReactElement {
+  const summary = health.summary;
+  return (
+    <section className="dashboard-panel" aria-label="Backend data health">
+      <div className="panel-heading">
+        <div>
+          <span>Backend contract</span>
+          <h2>Backend Data Health</h2>
+        </div>
+        <span className={`status status-${health.health_status}`}>{health.health_status}</span>
+      </div>
+      <section className="quality-grid">
+        <article>
+          <span>Missing predictions</span>
+          <strong>{summary.missing_predictions}</strong>
+        </article>
+        <article>
+          <span>Unscored predictions</span>
+          <strong>{summary.unscored_predictions}</strong>
+        </article>
+        <article>
+          <span>Open issues</span>
+          <strong>{summary.open_issues}</strong>
+        </article>
+        <article>
+          <span>Unmatched players</span>
+          <strong>{summary.unmatched_players}</strong>
+        </article>
+      </section>
+      <div className="warning-list">
+        {health.checks.length === 0 ? <div className="state state-compact">No backend data-health checks are warning.</div> : null}
+        {health.checks.map((warning, index) => (
+          <article className={`warning-row warning-${warning.severity}`} key={warningKey(warning, index)}>
+            <strong>{warning.code}</strong>
+            <span>{warning.message}</span>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function readinessStatusClass(status: OpsReadinessResponse["status"] | OpsReadinessResponse["checks"][number]["status"]): string {
+  return status === "ready" || status === "passed" ? "status status-healthy" : "status status-broken";
+}
+
+function OpsReadinessPanel({ readiness }: { readiness: OpsReadinessResponse }): ReactElement {
+  const summary = readiness.summary;
+  return (
+    <section className="dashboard-panel" aria-label="Ops readiness">
+      <div className="panel-heading">
+        <div>
+          <span>Readiness</span>
+          <h2>Ops Readiness</h2>
+        </div>
+        <span className={readinessStatusClass(readiness.status)}>{readiness.status}</span>
+      </div>
+      <section className="quality-grid">
+        <article>
+          <span>Duplicate current predictions</span>
+          <strong>{summary.duplicate_current_predictions}</strong>
+        </article>
+        <article>
+          <span>Cleaned duplicates</span>
+          <strong>{summary.duplicate_current_predictions_cleaned ?? 0}</strong>
+        </article>
+        <article>
+          <span>Stale started jobs</span>
+          <strong>{summary.stale_started_jobs}</strong>
+        </article>
+        <article>
+          <span>Blocking source failures</span>
+          <strong>{summary.source_health_problems}</strong>
+        </article>
+        <article>
+          <span>Optional source caveats</span>
+          <strong>{summary.source_health_caveats ?? 0}</strong>
+        </article>
+      </section>
+      <div className="data-health-list">
+        {readiness.checks.map((check) => (
+          <article key={check.code}>
+            <div>
+              <strong>{check.code.replaceAll("_", " ")}</strong>
+              <span>{check.message}</span>
+              {check.cleaned_count ? <span>{check.cleaned_count} duplicate current prediction(s) cleaned</span> : null}
+            </div>
+            <span className={readinessStatusClass(check.status)}>{check.status}</span>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
 }
 
 export function DataHealthView(): ReactElement {
@@ -43,16 +216,18 @@ export function DataHealthView(): ReactElement {
     Promise.all([
       fetchApiHealth(),
       fetchTournaments(),
+      fetchDataHealth(),
+      fetchOpsReadiness(),
       focusedEndpointPath ? fetchEndpointStatus(focusedEndpointPath) : Promise.resolve(null)
     ])
-      .then(async ([health, tournaments, focusedEndpoint]) => {
+      .then(async ([health, tournaments, backendHealth, opsReadiness, focusedEndpoint]) => {
         const quality = await Promise.all(
           tournaments.tournaments.map((row) =>
             fetchTournamentDataQuality(row.competition.id)
           )
         );
         if (alive) {
-          setData({ health, tournaments, quality, focusedEndpoint });
+          setData({ health, backendHealth, opsReadiness, tournaments, quality, focusedEndpoint });
         }
       })
       .catch((apiError: unknown) => {
@@ -147,6 +322,10 @@ export function DataHealthView(): ReactElement {
           <strong>{data.tournaments.tournaments.length}</strong>
         </div>
         <div>
+          <span>Backend health</span>
+          <strong>{data.backendHealth.health_status}</strong>
+        </div>
+        <div>
           <span>Data completeness</span>
           <strong>{formatPercent(aggregate.completeness)}</strong>
         </div>
@@ -154,6 +333,14 @@ export function DataHealthView(): ReactElement {
           <span>Prediction coverage</span>
           <strong>{formatPercent(aggregate.prediction)}</strong>
         </div>
+      </section>
+
+      <BackendHealthPanel health={data.backendHealth} />
+      <OpsReadinessPanel readiness={data.opsReadiness} />
+
+      <section className="dashboard-two-col">
+        <SourceHealthRows sources={data.backendHealth.source_statuses} />
+        <JobHealthRows jobs={data.backendHealth.job_statuses} />
       </section>
 
       <section className="quality-grid">

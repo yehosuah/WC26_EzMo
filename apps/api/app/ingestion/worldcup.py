@@ -945,8 +945,10 @@ def _fifa_fixture_lineup_payloads(
             lineups.append(
                 {
                     "id": lineup_id,
-                    "source": str(match["source"]),
+                    "source": "fifa_match_centre",
+                    "match_id": _payload_match_id(match),
                     "match_source_id": _payload_source_match_id(match),
+                    "team_id": team_id,
                     "team_source_id": team_source_key,
                     "status": "confirmed",
                     "formation": team.get("formation")
@@ -976,9 +978,11 @@ def _fifa_fixture_lineup_payloads(
                             "fifa_match_centre",
                             readable=player_source_id,
                         ),
-                        "source": str(match["source"]),
+                        "source": "fifa_match_centre",
                         "lineup_id": lineup_id,
+                        "team_id": team_id,
                         "team_source_id": team_source_key,
+                        "player_id": player_id,
                         "player_source_id": player_source_id,
                         "is_starter": True,
                         "position": assigned_position,

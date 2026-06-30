@@ -86,8 +86,8 @@ const performancePayload = {
   generated_at: "2026-06-23T12:04:00Z",
   summary: {
     scored_predictions: 8217,
-    best_model_key: "active_model",
-    warnings_count: 0
+    best_model_key: "elo_only",
+    warnings_count: 1
   },
   model_comparison: [
     {
@@ -96,13 +96,29 @@ const performancePayload = {
       model_version: "wdl_snapshot_v0",
       calibration_version: "cal_20260623_120000",
       sample_count: 8217,
-      metrics: { log_loss: 0.72, brier_score: 0.44, ranked_probability_score: 0.21 }
+      metrics: { log_loss: 0.76, brier_score: 0.44, ranked_probability_score: 0.21 }
+    },
+    {
+      model_key: "elo_only",
+      label: "Elo baseline",
+      model_version: "elo_v0",
+      calibration_version: "uncalibrated_v0",
+      sample_count: 8217,
+      metrics: { log_loss: 0.74, brier_score: 0.43, ranked_probability_score: 0.2 }
     }
   ],
   rolling_metrics: [],
   best_calls: [],
   worst_calls: [],
-  warnings: []
+  warnings: [
+    {
+      severity: "warning",
+      code: "active_underperforms_baseline",
+      message: "Active advanced model underperforms Elo baseline on latest log loss and should not be treated as healthy without caveats.",
+      metric_name: "log_loss",
+      metric_value: 0.76
+    }
+  ]
 };
 
 const summaryPayload = {
@@ -118,6 +134,16 @@ const summaryPayload = {
     predicted_scheduled: 99,
     missing_scheduled: 5,
     coverage_rate: 0.951923
+  },
+  prediction_distribution: {
+    scheduled_prediction_count: 99,
+    average_top_probability: 0.41,
+    confidence_counts: {
+      low: 62,
+      medium: 36,
+      high: 1
+    },
+    duplicate_current_prediction_count: 0
   },
   calibration_mismatch: {
     is_mismatch: true,
@@ -301,6 +327,148 @@ const simulationPayload = {
   warnings: []
 };
 
+const sourceHealthPayload = {
+  generated_at: "2026-06-23T12:08:00Z",
+  health_status: "warning",
+  summary: {
+    total: 3,
+    healthy: 2,
+    warning: 1,
+    stale: 0,
+    broken: 0,
+    blocking_problem_count: 1,
+    caveat_count: 0
+  },
+  sources: [
+    {
+      source_key: "fixture_sync",
+      source_type: "fixtures",
+      status: "healthy",
+      last_success_at: "2026-06-23T11:55:00Z",
+      last_attempt_at: "2026-06-23T11:55:00Z",
+      last_failure_at: null,
+      records_seen: 104,
+      message: "Normalized fixture/result rows are present."
+    },
+    {
+      source_key: "player_value_sync",
+      source_type: "player_values",
+      status: "warning",
+      last_success_at: null,
+      last_attempt_at: "2026-06-23T11:40:00Z",
+      last_failure_at: null,
+      records_seen: 0,
+      message: "Player values have not been refreshed."
+    }
+  ]
+};
+
+const promotionGatesPayload = {
+  generated_at: "2026-06-23T12:09:00Z",
+  status: "blocked",
+  summary: {
+    gates_passed: 2,
+    gates_warning: 1,
+    gates_blocked: 2,
+    required_log_loss_lift_pct: 1.5,
+    best_model_key: "elo_only"
+  },
+  gates: [
+    {
+      code: "baseline_log_loss_lift",
+      status: "blocked",
+      message: "Active model log loss 0.7600 does not beat Elo-only 0.7400 by the required 1.5%.",
+      metric_name: "log_loss",
+      metric_value: 0.76,
+      threshold: 0.7289,
+      decision_impact: "Block promotion and keep predictions caveated or baseline-backed."
+    },
+    {
+      code: "calibration_current",
+      status: "warning",
+      message: "Current tournament slate is uncalibrated while a trained calibration is available.",
+      metric_name: null,
+      metric_value: null,
+      threshold: null,
+      decision_impact: "Block model promotion and prediction publication."
+    },
+    {
+      code: "publication_memo_required",
+      status: "passed",
+      message: "Publication memo memo_run_stage5_latest recommends publish_with_caveats.",
+      decision_impact: "Publication memo gate passed for promotion review."
+    },
+    {
+      code: "audit_pack_required",
+      status: "blocked",
+      message: "prediction_audit_pack evidence is missing; 1 unresolved critical issue(s) block promotion.",
+      decision_impact: "Block every model promotion until audit packs and critical-issue gates exist."
+    },
+    {
+      code: "model_thesis_required",
+      status: "passed",
+      message: "Model thesis tracker covers all required components with kill criteria and action triggers.",
+      decision_impact: "Model thesis gate passed for promotion review."
+    }
+  ],
+  warnings: [
+    {
+      severity: "critical",
+      code: "baseline_log_loss_lift",
+      message: "Active model log loss 0.7600 does not beat Elo-only 0.7400 by the required 1.5%.",
+      metric_name: "log_loss",
+      metric_value: 0.76
+    }
+  ]
+};
+
+const publicationMemoPayload = {
+  memo_id: "memo_run_stage5_latest",
+  run_id: "run_stage5_latest",
+  generated_at: "2026-06-23T12:10:00Z",
+  evidence_status: "present",
+  recommendation: "publish_with_caveats",
+  decision_hinge: "Publish with caveats until baseline gate clears.",
+  source_scope: {},
+  model_scope: {},
+  material_outputs: {},
+  open_items: []
+};
+
+const auditPackPayload = {
+  audit_pack_id: "audit_run_stage5_latest",
+  run_id: "run_stage5_latest",
+  generated_at: "2026-06-23T12:11:00Z",
+  evidence_status: "missing",
+  readiness_label: "blocked",
+  calculation_integrity: {},
+  source_integrity: {},
+  decision_readiness: {},
+  issues: [
+    {
+      code: "audit_pack_missing",
+      severity: "critical",
+      category: "evidence",
+      finding: "Audit pack missing.",
+      decision_impact: "Block model promotion.",
+      status: "open"
+    }
+  ],
+  unresolved_critical_issue_count: 1
+};
+
+const thesisTrackerPayload = {
+  generated_at: "2026-06-23T12:12:00Z",
+  evidence_status: "present",
+  summary: {
+    required_components: ["elo_baseline", "scoreline_model", "lineup_features", "ensemble"],
+    covered_components: ["elo_baseline", "scoreline_model", "lineup_features", "ensemble"],
+    missing_components: [],
+    kill_criteria_breaches: 0
+  },
+  components: []
+};
+
 beforeEach(() => {
   vi.restoreAllMocks();
 });
@@ -313,6 +481,18 @@ describe("ModelCommandCenter", () => {
       requestedUrls.push(url);
       const payload = url.includes("/api/model/summary")
         ? summaryPayload
+        : url.includes("/api/model/promotion-gates")
+        ? promotionGatesPayload
+        : url.includes("/api/publications/run_stage5_latest/memo")
+        ? publicationMemoPayload
+        : url.includes("/api/publications/run_stage5_latest/audit-pack")
+        ? auditPackPayload
+        : url.includes("/api/model/thesis-tracker")
+        ? thesisTrackerPayload
+        : url.includes("/api/model/performance")
+        ? performancePayload
+        : url.includes("/api/sources/health")
+        ? sourceHealthPayload
         : url.includes("/api/model/artifacts")
         ? artifactsPayload
         : url.includes("/api/model/feature-importance")
@@ -340,10 +520,21 @@ describe("ModelCommandCenter", () => {
     expect(requestedUrls.some((url) => url.includes("/api/model/artifacts"))).toBe(true);
     expect(requestedUrls.some((url) => url.includes("/api/model/feature-importance"))).toBe(true);
     expect(requestedUrls.some((url) => url.includes("/api/model/drift"))).toBe(true);
+    expect(requestedUrls.some((url) => url.includes("/api/model/performance"))).toBe(true);
+    expect(requestedUrls.some((url) => url.includes("/api/model/promotion-gates"))).toBe(true);
+    expect(requestedUrls.some((url) => url.includes("/api/publications/run_stage5_latest/memo"))).toBe(true);
+    expect(requestedUrls.some((url) => url.includes("/api/publications/run_stage5_latest/audit-pack"))).toBe(true);
+    expect(requestedUrls.some((url) => url.includes("/api/model/thesis-tracker"))).toBe(true);
+    expect(requestedUrls.some((url) => url.includes("/api/sources/health"))).toBe(true);
     expect(requestedUrls.some((url) => url.includes("/api/tournaments/comp_demo_wc26/simulation"))).toBe(true);
     expect(screen.getByText("World Cup 2026 only")).toBeInTheDocument();
     expect(screen.getByText("Current tournament slate")).toBeInTheDocument();
     expect(screen.getByText("95.2%")).toBeInTheDocument();
+    expect(screen.getByText("Avg top probability")).toBeInTheDocument();
+    expect(screen.getByText("41.0%")).toBeInTheDocument();
+    expect(screen.getByText("Confidence mix")).toBeInTheDocument();
+    expect(screen.getByText("low 62 / med 36 / high 1")).toBeInTheDocument();
+    expect(screen.getByText("Duplicate current rows")).toBeInTheDocument();
     expect(screen.getByText("Model vs baseline")).toBeInTheDocument();
     expect(screen.getByText("Review candidate")).toBeInTheDocument();
     expect(screen.getByText(/inspect calibration and component drivers/i)).toBeInTheDocument();
@@ -370,5 +561,22 @@ describe("ModelCommandCenter", () => {
     expect(screen.getByText("prediction_psi:p_home")).toBeInTheDocument();
     expect(screen.getByText("United States")).toBeInTheDocument();
     expect(screen.getByText("72.0%")).toBeInTheDocument();
+    expect(screen.getByText("active underperforms baseline")).toBeInTheDocument();
+    expect(screen.getByText(/underperforms Elo baseline/i)).toBeInTheDocument();
+    expect(screen.getByText("Source Health")).toBeInTheDocument();
+    expect(screen.getByText("warning overall")).toBeInTheDocument();
+    expect(screen.getByText("fixture_sync")).toBeInTheDocument();
+    expect(screen.getByText("player_value_sync")).toBeInTheDocument();
+    expect(screen.getByText("2 healthy / 1 warning / 0 stale / 0 broken")).toBeInTheDocument();
+    expect(screen.getByText("Promotion Gates")).toBeInTheDocument();
+    expect(screen.getByText("2 passed / 1 warning / 2 blocked · best model elo_only")).toBeInTheDocument();
+    expect(screen.getByText("Active model underperforms baseline")).toBeInTheDocument();
+    expect(screen.getAllByText(/does not beat Elo-only 0.7400/i).length).toBeGreaterThan(0);
+    expect(screen.getByText("Publication Evidence")).toBeInTheDocument();
+    expect(screen.getByText("Latest publication memo")).toBeInTheDocument();
+    expect(screen.getByText("Publish with caveats until baseline gate clears.")).toBeInTheDocument();
+    expect(screen.getByText("Prediction audit pack")).toBeInTheDocument();
+    expect(screen.getByText("1 unresolved critical issue(s)")).toBeInTheDocument();
+    expect(screen.getByText("Model thesis tracker")).toBeInTheDocument();
   });
 });

@@ -111,6 +111,42 @@ def test_jobs_rerun_endpoint_dispatches_only_whitelisted_local_actions(
     assert stored.triggered_by == "local_api"
 
 
+def test_jobs_rerun_endpoint_tolerates_worker_recording_task_first(
+    client: TestClient,
+    db_session: Session,
+    monkeypatch,
+) -> None:
+    monkeypatch.setenv("WC26_ENABLE_LOCAL_JOB_RERUNS", "true")
+    from app.api import jobs as jobs_api
+    from app.jobs.history import record_task_started
+
+    def fake_send_task(
+        task_name: str,
+        args: list[object] | None = None,
+        kwargs: dict[str, object] | None = None,
+    ) -> SimpleNamespace:
+        record_task_started(
+            "celery_task_raced",
+            task_name,
+            args=args or [],
+            kwargs=kwargs or {},
+            db=db_session,
+        )
+        return SimpleNamespace(id="celery_task_raced")
+
+    monkeypatch.setattr(jobs_api.celery_app, "send_task", fake_send_task)
+
+    response = client.post("/api/jobs/actions/run-predictions/run", headers=LOCAL_HEADERS)
+
+    assert response.status_code == 202
+    assert response.json()["task_id"] == "celery_task_raced"
+    stored = db_session.get(JobRun, "celery_task_raced")
+    assert stored is not None
+    assert stored.status == "started"
+    assert stored.action_key == "run-predictions"
+    assert stored.triggered_by == "local_api"
+
+
 def test_jobs_rerun_endpoint_rejects_non_local_hosts(
     client: TestClient,
     monkeypatch,

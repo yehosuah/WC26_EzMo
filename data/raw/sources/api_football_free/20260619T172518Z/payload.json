@@ -1,0 +1,19 @@
+{
+  "category_counts": {
+    "competitions": 0,
+    "external_consensus_snapshots": 0,
+    "lineup_players": 0,
+    "lineups": 0,
+    "matches": 0,
+    "player_match_stats": 0,
+    "player_ratings": 0,
+    "player_values": 0,
+    "players": 0,
+    "seasons": 0,
+    "standings_snapshots": 0,
+    "team_match_stats": 0,
+    "team_memberships": 0,
+    "team_ratings": 0,
+    "teams": 0
+  }
+}

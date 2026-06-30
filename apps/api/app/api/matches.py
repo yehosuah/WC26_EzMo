@@ -2,12 +2,16 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from math import ceil
-from typing import Literal, Optional
+from typing import Iterable, Literal, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import Select, func, or_, select
 from sqlalchemy.orm import Session, aliased
 
+from app.api.availability import availability_readiness_for_match
+from app.api.data_health import source_health_payload
+from app.api.model import calibration_mismatch, metric_comparison
+from app.api.model_promotion import baseline_log_loss_gate, segment_regression_gate
 from app.db import get_db
 from app.features.lineups import build_match_lineup_snapshot
 from app.models import (
@@ -41,12 +45,20 @@ from app.schemas import (
     PredictionComponentDetail,
     MatchResult,
     MatchRow,
+    MetricComparisonRow,
     NeutralSite,
     PlayerImpactView,
+    PublicationModelView,
     ProbabilityTripletView,
     TeamChemistryView,
     TeamRef,
     TeamLineupView,
+)
+from app.predictions.probabilities import (
+    WdlProbabilities,
+    confidence_for,
+    entropy_for,
+    predicted_class_for,
 )
 
 router = APIRouter(tags=["matches"])
@@ -67,6 +79,28 @@ PROBABILITY_LABELS = {
     "H": "home",
     "D": "draw",
     "A": "away",
+}
+
+READINESS_ORDER = {
+    "ready_to_publish": 0,
+    "publish_with_caveats": 1,
+    "screen_grade": 2,
+    "blocked": 3,
+}
+
+BASELINE_PUBLICATION_COMPONENT = "elo"
+BASELINE_PUBLICATION_MODEL_KEY = "elo"
+BASELINE_PUBLICATION_COMPONENTS_BY_MODEL_KEY = {
+    "poisson_only": "poisson_score_model",
+    "poisson_dixon_coles_only": "poisson_score_model",
+    "fixed_elo_poisson": "blend",
+    "elo_only": "elo",
+}
+BASELINE_PUBLICATION_FALLBACK_CODE = "baseline_publication_fallback"
+BASELINE_FALLBACK_REASON_CODES = {
+    "active_model_underperforms_baseline",
+    "active_model_baseline_evidence_missing",
+    "segment_regression_guard",
 }
 
 
@@ -585,6 +619,17 @@ def load_match_or_404(db: Session, match_id: str) -> Match:
 
 
 def latest_prediction(db: Session, *, match_id: str) -> MatchPrediction | None:
+    current = db.scalars(
+        select(MatchPrediction)
+        .where(
+            MatchPrediction.match_id == match_id,
+            MatchPrediction.prediction_type != "historical_backtest",
+            MatchPrediction.status == "current",
+        )
+        .order_by(MatchPrediction.predicted_at.desc(), MatchPrediction.id.desc())
+    ).first()
+    if current is not None:
+        return current
     return db.scalars(
         select(MatchPrediction)
         .where(
@@ -792,6 +837,655 @@ def scoreline_view(prediction: MatchPrediction) -> ScorelineMatrixView | None:
     )
 
 
+def prediction_publication_metadata(
+    prediction: MatchPrediction,
+    *,
+    calibration_state: object | None = None,
+    source_health: dict[str, object] | None = None,
+    availability_state: object | None = None,
+) -> tuple[str, list[DataQualityWarning], list[str], list[str]]:
+    readiness = "ready_to_publish"
+    warnings: list[DataQualityWarning] = []
+    warning_keys: set[tuple[str, str | None, str | None]] = set()
+    why_uncertain: list[str] = []
+    what_would_change_this: list[str] = []
+
+    def add_warning(
+        *,
+        severity: str,
+        code: str,
+        message: str,
+        readiness_floor: str = "publish_with_caveats",
+        why: str | None = None,
+        what: str | None = None,
+        team_id: str | None = None,
+        player_id: str | None = None,
+    ) -> None:
+        nonlocal readiness
+        readiness = _worse_readiness(readiness, readiness_floor)
+        key = (code, team_id, player_id)
+        if key not in warning_keys:
+            warnings.append(
+                DataQualityWarning(
+                    severity=severity,
+                    code=code,
+                    message=message,
+                    team_id=team_id,
+                    player_id=player_id,
+                )
+            )
+            warning_keys.add(key)
+        if why is not None and why not in why_uncertain:
+            why_uncertain.append(why)
+        if what is not None and what not in what_would_change_this:
+            what_would_change_this.append(what)
+
+    if prediction.status != "current":
+        add_warning(
+            severity="warning",
+            code="prediction_not_current",
+            message="This snapshot is not marked as the current live prediction.",
+            readiness_floor="screen_grade",
+            why="The selected snapshot is not marked current, so it may not represent the latest operator-approved state.",
+            what="Run live predictions again or promote the intended snapshot to current before publication.",
+        )
+    if prediction.prediction_type == "historical_backtest":
+        add_warning(
+            severity="critical",
+            code="backtest_prediction",
+            message="Historical backtest predictions are not publishable live forecasts.",
+            readiness_floor="blocked",
+            why="The selected prediction was generated for backtesting rather than live publication.",
+            what="Generate a live pre-match prediction snapshot for this match.",
+        )
+    if not prediction.is_calibrated or prediction.calibration_version == "uncalibrated_v0":
+        add_warning(
+            severity="warning",
+            code="calibration_not_trained",
+            message="The prediction is using an untrained or fallback calibration.",
+            why="Probabilities have not been adjusted by a trained calibration layer.",
+            what="Complete calibration training and rerun live predictions.",
+        )
+    _add_calibration_mismatch_warning(
+        calibration_state,
+        add_warning=add_warning,
+    )
+    _add_source_health_warnings(
+        source_health,
+        add_warning=add_warning,
+    )
+    _add_availability_feed_warning(
+        availability_state,
+        add_warning=add_warning,
+    )
+
+    _add_lineup_warnings(
+        prediction,
+        add_warning=add_warning,
+    )
+    _add_match_feature_warnings(
+        prediction,
+        add_warning=add_warning,
+    )
+    _add_component_warnings(
+        prediction,
+        add_warning=add_warning,
+    )
+    _add_run_metadata_warnings(
+        prediction,
+        add_warning=add_warning,
+    )
+
+    return readiness, warnings, why_uncertain, what_would_change_this
+
+
+def promotion_publication_caveats(
+    db: Session,
+) -> tuple[str, list[DataQualityWarning], list[str], list[str]]:
+    readiness = "ready_to_publish"
+    warnings: list[DataQualityWarning] = []
+    why_uncertain: list[str] = []
+    what_would_change_this: list[str] = []
+
+    baseline_gate = baseline_log_loss_gate(metric_comparison(db))
+    if baseline_gate.status in {"blocked", "warning"}:
+        readiness_floor = (
+            "blocked" if baseline_gate.status == "blocked" else "publish_with_caveats"
+        )
+        readiness = _worse_readiness(readiness, readiness_floor)
+        warnings.append(
+            DataQualityWarning(
+                severity=(
+                    "critical" if baseline_gate.status == "blocked" else "warning"
+                ),
+                code=_baseline_gate_warning_code(baseline_gate),
+                message=baseline_gate.message,
+            )
+        )
+        why_uncertain.append(
+            "The active model has not cleared the PRD v2 active-vs-Elo baseline lift gate."
+        )
+        what_would_change_this.append(
+            "Publish validated baseline-backed fallback probabilities or keep the prediction "
+            "blocked until the active model clears baseline promotion evidence."
+        )
+
+    segment_gate = segment_regression_gate(db)
+    if segment_gate.status in {"blocked", "warning"}:
+        readiness_floor = (
+            "blocked" if segment_gate.status == "blocked" else "publish_with_caveats"
+        )
+        readiness = _worse_readiness(readiness, readiness_floor)
+        warnings.append(
+            DataQualityWarning(
+                severity="critical" if segment_gate.status == "blocked" else "warning",
+                code=segment_gate.code,
+                message=segment_gate.message,
+            )
+        )
+        why_uncertain.append(
+            "Model promotion segment evidence is not clean enough to treat the active "
+            "model as a trusted published predictor."
+        )
+        what_would_change_this.append(segment_gate.decision_impact)
+
+    return readiness, warnings, why_uncertain, what_would_change_this
+
+
+def publication_model_view(
+    prediction: MatchPrediction,
+    *,
+    publication_readiness: str,
+    warnings: list[DataQualityWarning],
+    comparison: list[MetricComparisonRow] | None = None,
+) -> PublicationModelView:
+    fallback_reason_codes = _fallback_reason_codes(warnings)
+    if fallback_reason_codes:
+        baseline_model_key, baseline_component = _baseline_publication_component(
+            prediction,
+            comparison=comparison,
+        )
+        if baseline_component is None:
+            return PublicationModelView(
+                status="untrusted_blocked",
+                model_version=None,
+                source_component=None,
+                probabilities=None,
+                reason_codes=fallback_reason_codes,
+            )
+        return PublicationModelView(
+            status="baseline_publication_fallback",
+            model_version=f"{baseline_model_key}_baseline_fallback",
+            source_component=baseline_component.component_name,
+            probabilities=ProbabilityTripletView(
+                p_home=baseline_component.p_home,
+                p_draw=baseline_component.p_draw,
+                p_away=baseline_component.p_away,
+            ),
+            reason_codes=_unique_text(
+                [*fallback_reason_codes, BASELINE_PUBLICATION_FALLBACK_CODE]
+            ),
+        )
+    if publication_readiness in {"blocked", "screen_grade"}:
+        return PublicationModelView(
+            status="untrusted_blocked",
+            model_version=None,
+            source_component=None,
+            probabilities=None,
+            reason_codes=_warning_codes(warnings),
+        )
+    return PublicationModelView(
+        status="active_model_publication",
+        model_version=prediction.model_version,
+        source_component="active_model",
+        probabilities=ProbabilityTripletView(
+            p_home=prediction.p_home,
+            p_draw=prediction.p_draw,
+            p_away=prediction.p_away,
+        ),
+        reason_codes=_warning_codes(warnings),
+    )
+
+
+def published_probability_metadata(
+    prediction: MatchPrediction,
+    publication_model: PublicationModelView,
+) -> tuple[ProbabilityTripletView, str, str, float]:
+    probabilities = publication_model.probabilities or ProbabilityTripletView(
+        p_home=prediction.p_home,
+        p_draw=prediction.p_draw,
+        p_away=prediction.p_away,
+    )
+    wdl_probabilities = WdlProbabilities(
+        p_home=probabilities.p_home,
+        p_draw=probabilities.p_draw,
+        p_away=probabilities.p_away,
+    )
+    return (
+        probabilities,
+        predicted_class_for(wdl_probabilities),
+        confidence_for(wdl_probabilities),
+        entropy_for(wdl_probabilities),
+    )
+
+
+def publication_model_warnings(
+    publication_model: PublicationModelView,
+) -> list[DataQualityWarning]:
+    if publication_model.status != "baseline_publication_fallback":
+        return []
+    source = publication_model.source_component or BASELINE_PUBLICATION_COMPONENT
+    return [
+        DataQualityWarning(
+            severity="warning",
+            code=BASELINE_PUBLICATION_FALLBACK_CODE,
+            message=(
+                f"Publication probabilities use the {source} baseline fallback; "
+                "active-model component probabilities remain audit-only until promotion "
+                "gates pass."
+            ),
+        )
+    ]
+
+
+def _baseline_gate_warning_code(gate: object) -> str:
+    if getattr(gate, "metric_value", None) is None or getattr(gate, "threshold", None) is None:
+        return "active_model_baseline_evidence_missing"
+    return "active_model_underperforms_baseline"
+
+
+def _fallback_reason_codes(warnings: list[DataQualityWarning]) -> list[str]:
+    reason_codes: list[str] = []
+    for warning in warnings:
+        if warning.code not in BASELINE_FALLBACK_REASON_CODES:
+            continue
+        if warning.code == "segment_regression_guard" and warning.severity != "critical":
+            continue
+        reason_codes.append(warning.code)
+    return _unique_text(reason_codes)
+
+
+def _baseline_publication_component(
+    prediction: MatchPrediction,
+    *,
+    comparison: list[MetricComparisonRow] | None,
+) -> tuple[str, object | None]:
+    components_by_name = {
+        component.component_name: component for component in prediction.components
+    }
+    if comparison:
+        ranked_baselines = sorted(
+            (
+                row
+                for row in comparison
+                if row.model_key in BASELINE_PUBLICATION_COMPONENTS_BY_MODEL_KEY
+                and row.metrics.get("log_loss") is not None
+            ),
+            key=lambda row: row.metrics["log_loss"],
+        )
+        for row in ranked_baselines:
+            component_name = BASELINE_PUBLICATION_COMPONENTS_BY_MODEL_KEY[row.model_key]
+            component = components_by_name.get(component_name)
+            if component is not None:
+                return row.model_key, component
+    return BASELINE_PUBLICATION_MODEL_KEY, components_by_name.get(
+        BASELINE_PUBLICATION_COMPONENT
+    )
+
+
+def _warning_codes(warnings: list[DataQualityWarning]) -> list[str]:
+    return _unique_text([warning.code for warning in warnings])
+
+
+def _unique_text(items: Iterable[str]) -> list[str]:
+    result: list[str] = []
+    seen: set[str] = set()
+    for item in items:
+        if item in seen:
+            continue
+        result.append(item)
+        seen.add(item)
+    return result
+
+
+def _merge_data_quality_warnings(
+    *warning_groups: Iterable[DataQualityWarning],
+) -> list[DataQualityWarning]:
+    merged: list[DataQualityWarning] = []
+    keys: set[tuple[str, str | None, str | None]] = set()
+    for warnings in warning_groups:
+        for warning in warnings:
+            key = (warning.code, warning.team_id, warning.player_id)
+            if key in keys:
+                continue
+            merged.append(warning)
+            keys.add(key)
+    return merged
+
+
+def _worse_readiness(current: str, candidate: str) -> str:
+    return candidate if READINESS_ORDER[candidate] > READINESS_ORDER[current] else current
+
+
+def _add_calibration_mismatch_warning(
+    calibration_state: object | None,
+    *,
+    add_warning,
+) -> None:
+    if calibration_state is None or not bool(getattr(calibration_state, "is_mismatch", False)):
+        return
+    run_calibration = getattr(calibration_state, "latest_run_calibration", None)
+    trained_calibration = getattr(calibration_state, "latest_trained_calibration", None)
+    message = str(
+        getattr(
+            calibration_state,
+            "message",
+            "Prediction calibration is stale relative to the latest trained calibration.",
+        )
+    )
+    if trained_calibration is not None and str(trained_calibration) not in message:
+        message = f"{message} Latest trained calibration: {trained_calibration}."
+    add_warning(
+        severity=str(getattr(calibration_state, "severity", "critical") or "critical"),
+        code="calibration_mismatch",
+        message=message,
+        readiness_floor="blocked",
+        why=(
+            f"The prediction run used calibration {run_calibration or 'unknown'}, while "
+            f"{trained_calibration or 'a newer trained calibration'} is available."
+        ),
+        what="Promote the latest trained calibration and rerun live predictions.",
+    )
+
+
+def _add_source_health_warnings(
+    source_health: dict[str, object] | None,
+    *,
+    add_warning,
+) -> None:
+    if source_health is None:
+        return
+    sources = source_health.get("sources")
+    if not isinstance(sources, list):
+        return
+    degraded = [
+        source
+        for source in sources
+        if isinstance(source, dict)
+        and str(source.get("status") or "") in {"warning", "stale", "broken"}
+    ]
+    if not degraded:
+        return
+    worst_status = _worst_source_health_status(degraded)
+    severity = "critical" if worst_status == "broken" else "warning"
+    source_summary = ", ".join(
+        f"{source.get('source_key', 'unknown')}={source.get('status', 'unknown')}"
+        for source in degraded[:5]
+    )
+    if len(degraded) > 5:
+        source_summary = f"{source_summary}, +{len(degraded) - 5} more"
+    health_status = str(source_health.get("health_status") or worst_status)
+    add_warning(
+        severity=severity,
+        code="source_health_degraded",
+        message=(
+            f"Source health is {health_status}; {len(degraded)} source feed(s) need "
+            f"attention: {source_summary}."
+        ),
+        readiness_floor="blocked",
+        why="One or more source feeds required for trusted forecast publication are degraded.",
+        what="Restore affected source syncs and rerun live predictions after source health returns healthy.",
+    )
+
+
+def _worst_source_health_status(sources: list[dict[str, object]]) -> str:
+    priority = {"healthy": 0, "warning": 1, "stale": 2, "broken": 3}
+    return max(
+        (str(source.get("status") or "warning") for source in sources),
+        key=lambda status: priority.get(status, 1),
+    )
+
+
+def _add_availability_feed_warning(
+    availability_state: object | None = None,
+    *,
+    add_warning,
+) -> None:
+    if availability_state is not None:
+        warnings = getattr(availability_state, "warnings", [])
+        if isinstance(warnings, list):
+            for warning in warnings:
+                if not isinstance(warning, DataQualityWarning):
+                    continue
+                add_warning(
+                    severity=warning.severity,
+                    code=warning.code,
+                    message=warning.message,
+                    readiness_floor=(
+                        "blocked" if warning.severity == "critical" else "publish_with_caveats"
+                    ),
+                    why=(
+                        "Official lineup and player availability inputs are not complete "
+                        "and fresh source-backed facts for trusted publication."
+                    ),
+                    what=(
+                        "Integrate the selected official lineup/player availability provider "
+                        "or import approved manual availability snapshots, then rerun "
+                        "publication checks."
+                    ),
+                    team_id=warning.team_id,
+                    player_id=warning.player_id,
+                )
+        if bool(getattr(availability_state, "is_ready", False)):
+            return
+        if warnings:
+            return
+    add_warning(
+        severity="critical",
+        code="official_availability_feed_missing",
+        message=(
+            "No complete fresh player_availability_snapshots rows or "
+            "injury/suspension/sidelined availability provider import is available; "
+            "official lineup rows, when present, only prove starter participation."
+        ),
+        readiness_floor="blocked",
+        why=(
+            "Player availability is not first-class source-backed evidence; injuries, "
+            "suspensions, illnesses, tactical absences, and expected returns are unavailable."
+        ),
+        what=(
+            "Integrate the selected official lineup/player availability provider, store "
+            "player_availability_snapshots, and rerun live predictions."
+        ),
+    )
+
+
+def _add_lineup_warnings(
+    prediction: MatchPrediction,
+    *,
+    add_warning,
+) -> None:
+    snapshot = prediction.lineup_snapshot
+    if snapshot is None:
+        add_warning(
+            severity="warning",
+            code="lineup_snapshot_missing",
+            message="No lineup feature snapshot is attached to this prediction.",
+            readiness_floor="screen_grade",
+            why="Lineup inputs are missing from the prediction snapshot.",
+            what="Refresh lineup features and rerun the live prediction.",
+        )
+        return
+
+    statuses = {snapshot.home_status, snapshot.away_status}
+    if "unavailable" in statuses:
+        add_warning(
+            severity="warning",
+            code="lineup_unavailable",
+            message="At least one team has unavailable lineup inputs.",
+            readiness_floor="screen_grade",
+            why="One side does not have a usable expected or confirmed lineup.",
+            what="Load squad and lineup source data, then rerun the prediction.",
+        )
+    elif statuses != {"confirmed"}:
+        add_warning(
+            severity="warning",
+            code="lineup_expected",
+            message="The prediction is based on expected lineups, not confirmed XIs.",
+            why="Expected lineups can move materially once official starters are published.",
+            what="Replace expected lineups with confirmed starters and rerun the prediction.",
+        )
+
+    min_certainty = min(snapshot.lineup_certainty_home, snapshot.lineup_certainty_away)
+    if min_certainty < 0.5:
+        add_warning(
+            severity="warning",
+            code="lineup_low_certainty",
+            message="Lineup certainty is low for at least one team.",
+            readiness_floor="screen_grade",
+            why="Low-certainty lineup projections make player-value and chemistry inputs unstable.",
+            what="Refresh player availability, recent minutes, and confirmed lineup data.",
+        )
+
+    _add_payload_warnings(
+        snapshot.features_json.get("warnings", []),
+        add_warning=add_warning,
+        readiness_floor="publish_with_caveats",
+        why="Lineup source warnings are present in the stored prediction snapshot.",
+        what="Resolve lineup source warnings and rerun live predictions.",
+    )
+
+
+def _add_match_feature_warnings(
+    prediction: MatchPrediction,
+    *,
+    add_warning,
+) -> None:
+    snapshot = prediction.match_feature_snapshot
+    if snapshot is None:
+        add_warning(
+            severity="warning",
+            code="match_features_missing",
+            message="No chemistry/matchup feature snapshot is attached to this prediction.",
+            readiness_floor="screen_grade",
+            why="Chemistry and matchup explanatory inputs are missing from the snapshot.",
+            what="Refresh match feature generation and rerun the prediction.",
+        )
+        return
+    for section in ("chemistry", "matchups"):
+        payload = snapshot.features_jsonb.get(section)
+        if not isinstance(payload, dict):
+            continue
+        _add_payload_warnings(
+            payload.get("warnings", []),
+            add_warning=add_warning,
+            readiness_floor="publish_with_caveats",
+            why="Chemistry or matchup source warnings are present in the stored snapshot.",
+            what="Refresh feature source data and rerun live predictions.",
+        )
+
+
+def _add_component_warnings(
+    prediction: MatchPrediction,
+    *,
+    add_warning,
+) -> None:
+    for component in prediction.components:
+        details = component.details_json
+        _add_payload_warnings(
+            details.get("warnings", []),
+            add_warning=add_warning,
+            readiness_floor="publish_with_caveats",
+            why="A prediction component carries source-data caveats.",
+            what="Resolve component source warnings and rerun live predictions.",
+        )
+        validated_lift = details.get("validated_lift")
+        if isinstance(validated_lift, dict) and validated_lift.get("status") == "pending_walk_forward":
+            add_warning(
+                severity="info",
+                code=f"{component.component_name}_validation_pending",
+                message=(
+                    f"{component.component_name.replace('_', ' ').title()} has not completed "
+                    "walk-forward validation."
+                ),
+                readiness_floor="publish_with_caveats",
+                why="At least one explanatory or learned component is pending validation.",
+                what="Complete walk-forward validation for pending model components.",
+            )
+        artifact_status = details.get("artifact_status")
+        if artifact_status is not None and artifact_status not in {"loaded", "loaded_previous"}:
+            add_warning(
+                severity="warning",
+                code=f"{component.component_name}_artifact_not_loaded",
+                message=(
+                    f"{component.component_name.replace('_', ' ').title()} artifact status is "
+                    f"{artifact_status}."
+                ),
+                readiness_floor="publish_with_caveats",
+                why="A learned model artifact did not load cleanly for this prediction.",
+                what="Promote or restore the model artifact, then rerun live predictions.",
+            )
+
+
+def _add_run_metadata_warnings(
+    prediction: MatchPrediction,
+    *,
+    add_warning,
+) -> None:
+    run = prediction.prediction_run
+    metadata = run.metadata_json if run is not None else {}
+    artifact = metadata.get("artifact") if isinstance(metadata, dict) else None
+    if isinstance(artifact, dict):
+        artifact_status = artifact.get("status")
+        if artifact_status not in {"loaded", "loaded_previous"}:
+            add_warning(
+                severity="info",
+                code="advanced_model_unavailable",
+                message="The advanced model artifact was unavailable; fallback model output is in use.",
+                readiness_floor="publish_with_caveats",
+                why="The live run used fallback prediction logic instead of a promoted advanced artifact.",
+                what="Promote a healthy advanced model artifact and rerun live predictions.",
+            )
+    calibration = metadata.get("calibration") if isinstance(metadata, dict) else None
+    if isinstance(calibration, dict) and not calibration.get("is_trained"):
+        add_warning(
+            severity="warning",
+            code="calibration_not_trained",
+            message="The prediction run metadata reports untrained calibration.",
+            why="The run did not use a trained calibration artifact.",
+            what="Train or promote calibration and rerun live predictions.",
+        )
+
+
+def _add_payload_warnings(
+    raw_warnings: object,
+    *,
+    add_warning,
+    readiness_floor: str,
+    why: str,
+    what: str,
+) -> None:
+    if not isinstance(raw_warnings, list):
+        return
+    for raw_warning in raw_warnings:
+        if not isinstance(raw_warning, dict):
+            continue
+        code = raw_warning.get("code")
+        message = raw_warning.get("message")
+        if code is None or message is None:
+            continue
+        add_warning(
+            severity=str(raw_warning.get("severity") or "warning"),
+            code=str(code),
+            message=str(message),
+            readiness_floor=readiness_floor,
+            why=why,
+            what=what,
+            team_id=raw_warning.get("team_id") and str(raw_warning["team_id"]),
+            player_id=raw_warning.get("player_id") and str(raw_warning["player_id"]),
+        )
+
+
 @router.get("/matches/{match_id}/features", response_model=MatchFeatureResponse)
 def get_match_features(match_id: str, db: Session = Depends(get_db)) -> MatchFeatureResponse:
     match = load_match_or_404(db, match_id)
@@ -907,6 +1601,37 @@ def get_match_prediction(match_id: str, db: Session = Depends(get_db)) -> MatchP
         raise HTTPException(status_code=404, detail="Prediction not found")
 
     components = prediction_component_views(prediction)
+    comparison = metric_comparison(db)
+    publication_readiness, warnings, why_uncertain, what_would_change_this = (
+        prediction_publication_metadata(
+            prediction,
+            calibration_state=calibration_mismatch(prediction.prediction_run, db),
+            source_health=source_health_payload(db),
+            availability_state=availability_readiness_for_match(
+                db,
+                match=prediction.match,
+                reference_at=prediction.predicted_at,
+            ),
+        )
+    )
+    gate_readiness, gate_warnings, gate_why, gate_what = promotion_publication_caveats(db)
+    publication_readiness = _worse_readiness(publication_readiness, gate_readiness)
+    warnings = _merge_data_quality_warnings(warnings, gate_warnings)
+    why_uncertain = _unique_text([*why_uncertain, *gate_why])
+    what_would_change_this = _unique_text([*what_would_change_this, *gate_what])
+    publication_model = publication_model_view(
+        prediction,
+        publication_readiness=publication_readiness,
+        warnings=warnings,
+        comparison=comparison,
+    )
+    warnings = _merge_data_quality_warnings(
+        warnings,
+        publication_model_warnings(publication_model),
+    )
+    published_probabilities, published_class, published_confidence, published_entropy = (
+        published_probability_metadata(prediction, publication_model)
+    )
     return MatchPredictionDetail(
         id=prediction.id,
         match_id=prediction.match_id,
@@ -919,16 +1644,21 @@ def get_match_prediction(match_id: str, db: Session = Depends(get_db)) -> MatchP
         raw_p_home=prediction.raw_p_home,
         raw_p_draw=prediction.raw_p_draw,
         raw_p_away=prediction.raw_p_away,
-        p_home=prediction.p_home,
-        p_draw=prediction.p_draw,
-        p_away=prediction.p_away,
-        predicted_class=prediction.predicted_class,
-        confidence=prediction.confidence,
-        entropy=prediction.entropy,
+        p_home=published_probabilities.p_home,
+        p_draw=published_probabilities.p_draw,
+        p_away=published_probabilities.p_away,
+        predicted_class=published_class,  # type: ignore[arg-type]
+        confidence=published_confidence,  # type: ignore[arg-type]
+        entropy=published_entropy,
         is_calibrated=prediction.is_calibrated,
         status=prediction.status,
         components=components,
         scorelines=scoreline_view(prediction),
+        publication_model=publication_model,
+        publication_readiness=publication_readiness,  # type: ignore[arg-type]
+        warnings=warnings,
+        why_uncertain=why_uncertain,
+        what_would_change_this=what_would_change_this,
     )
 
 

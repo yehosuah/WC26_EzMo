@@ -1,12 +1,12 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from fastapi.testclient import TestClient
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.ingestion.seed_demo import seed_demo_data
 from app.jobs.score_predictions import score_completed_predictions
-from app.models import Match, MatchPrediction, Team
+from app.models import CalibrationRun, JobRun, Match, MatchPrediction, ModelAlert, SourceSyncRun, Team
 from app.predictions.service import run_prediction_snapshots
 
 
@@ -49,6 +49,182 @@ def test_data_health_endpoint_summarizes_backend_operational_gaps(
         row["job_key"] for row in payload["job_statuses"]
     }
     assert any(check["code"] == "missing_predictions" for check in payload["checks"])
+
+
+def test_source_health_endpoint_reports_sources_without_persisting_alerts(
+    client: TestClient,
+    db_session: Session,
+) -> None:
+    seed_demo_data(db_session)
+    attempted_at = datetime(2026, 6, 10, 12, tzinfo=timezone.utc)
+    db_session.add(
+        SourceSyncRun(
+            id="fixture-sync-failed",
+            source_key="fixture_sync",
+            source_type="fixtures",
+            status="failed",
+            started_at=attempted_at,
+            completed_at=attempted_at,
+            records_seen=0,
+            records_created=0,
+            records_updated=0,
+            error_message="provider down",
+            metadata_json={},
+        )
+    )
+    db_session.flush()
+
+    response = client.get("/api/sources/health")
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["health_status"] in {"healthy", "warning", "stale", "broken"}
+    assert payload["summary"]["broken"] >= 1
+    fixture_status = next(
+        row for row in payload["sources"] if row["source_key"] == "fixture_sync"
+    )
+    assert fixture_status["status"] == "broken"
+    assert fixture_status["last_attempt_at"] is not None
+    assert fixture_status["last_failure_at"] is not None
+    assert "provider down" in fixture_status["message"]
+    assert db_session.scalar(select(func.count()).select_from(ModelAlert)) == 0
+
+
+def test_jobs_endpoint_cleans_stale_runs_before_summary(
+    client: TestClient,
+    db_session: Session,
+) -> None:
+    now = datetime.now(timezone.utc)
+    stale_started_at = now - timedelta(minutes=45)
+    db_session.add(
+        JobRun(
+            task_id="stale-api-job",
+            task_name="wc26.run_predictions",
+            action_key="run-predictions",
+            label="Run predictions",
+            status="started",
+            enqueued_at=stale_started_at,
+            started_at=stale_started_at,
+            args_json=[],
+            kwargs_json={},
+            result_json={},
+            triggered_by="celery",
+        )
+    )
+    db_session.flush()
+
+    response = client.get("/api/jobs")
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["summary"]["running"] == 0
+    stale_row = next(row for row in payload["recent_jobs"] if row["task_id"] == "stale-api-job")
+    assert stale_row["status"] == "failed"
+    assert stale_row["completed_at"] is not None
+    assert "stale" in stale_row["error_message"].lower()
+
+
+def test_ops_readiness_blocks_unhealthy_publication_state(
+    client: TestClient,
+    db_session: Session,
+) -> None:
+    seed_predictions(db_session)
+    now = datetime(2026, 6, 10, 13, tzinfo=timezone.utc)
+    prediction = db_session.scalars(
+        select(MatchPrediction)
+        .where(MatchPrediction.status == "current")
+        .order_by(MatchPrediction.id.asc())
+    ).first()
+    assert prediction is not None
+    db_session.add(
+        MatchPrediction(
+            id=f"{prediction.id}-duplicate",
+            match_id=prediction.match_id,
+            prediction_run_id=prediction.prediction_run_id,
+            model_version=prediction.model_version,
+            feature_version=prediction.feature_version,
+            calibration_version=prediction.calibration_version,
+            predicted_at=prediction.predicted_at + timedelta(minutes=1),
+            prediction_type=prediction.prediction_type,
+            raw_p_home=prediction.raw_p_home,
+            raw_p_draw=prediction.raw_p_draw,
+            raw_p_away=prediction.raw_p_away,
+            p_home=prediction.p_home,
+            p_draw=prediction.p_draw,
+            p_away=prediction.p_away,
+            predicted_class=prediction.predicted_class,
+            confidence=prediction.confidence,
+            entropy=prediction.entropy,
+            is_calibrated=prediction.is_calibrated,
+            status="current",
+        )
+    )
+    db_session.add(
+        CalibrationRun(
+            id="calibration-latest",
+            calibration_version="cal_20260610_130000",
+            started_at=now,
+            completed_at=now,
+            status="completed",
+            window_size=100,
+            min_samples=20,
+            sample_count=100,
+            warning=None,
+            parameters_json={},
+        )
+    )
+    stale_started_at = now - timedelta(minutes=45)
+    db_session.add(
+        JobRun(
+            task_id="readiness-stale-job",
+            task_name="wc26.run_predictions",
+            action_key="run-predictions",
+            label="Run predictions",
+            status="started",
+            enqueued_at=stale_started_at,
+            started_at=stale_started_at,
+            args_json=[],
+            kwargs_json={},
+            result_json={},
+            triggered_by="celery",
+        )
+    )
+    db_session.add(
+        SourceSyncRun(
+            id="readiness-fixture-sync-failed",
+            source_key="fixture_sync",
+            source_type="fixtures",
+            status="failed",
+            started_at=now,
+            completed_at=now,
+            records_seen=0,
+            records_created=0,
+            records_updated=0,
+            error_message="provider down",
+            metadata_json={},
+        )
+    )
+    db_session.flush()
+
+    response = client.get("/api/ops/readiness")
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["status"] == "blocked"
+    checks = {check["code"]: check for check in payload["checks"]}
+    assert checks["duplicate_current_predictions"]["status"] == "passed"
+    assert checks["duplicate_current_predictions"]["count"] == 0
+    assert checks["duplicate_current_predictions"]["cleaned_count"] == 1
+    assert checks["stale_started_jobs"]["status"] == "blocked"
+    assert checks["calibration_mismatch"]["status"] == "blocked"
+    assert checks["source_health"]["status"] == "blocked"
+    assert payload["summary"]["duplicate_current_predictions"] == 0
+    assert payload["summary"]["duplicate_current_predictions_cleaned"] == 1
+    assert payload["summary"]["stale_started_jobs"] == 1
+    assert payload["summary"]["source_health_problems"] >= 1
+    assert payload["summary"]["calibration_mismatch"] is True
+    assert db_session.get(MatchPrediction, f"{prediction.id}-duplicate").status == "current"
+    assert db_session.get(MatchPrediction, prediction.id).status == "superseded"
 
 
 def test_model_run_and_diagnostic_endpoints_use_stored_snapshots(

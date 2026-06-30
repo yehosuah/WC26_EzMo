@@ -15,6 +15,7 @@ from sqlalchemy import (
     String,
     Text,
     UniqueConstraint,
+    text,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -222,6 +223,56 @@ class LineupPlayer(Base):
     player: Mapped[Player] = relationship()
 
 
+class PlayerAvailabilitySnapshot(Base):
+    __tablename__ = "player_availability_snapshots"
+    __table_args__ = (
+        UniqueConstraint(
+            "match_id",
+            "team_id",
+            "player_id",
+            "source",
+            "source_record_id",
+            "as_of",
+            name="uq_player_availability_snapshot_identity",
+        ),
+        Index(
+            "ix_player_availability_snapshots_match_as_of",
+            "match_id",
+            "as_of",
+        ),
+        Index(
+            "ix_player_availability_snapshots_player_as_of",
+            "player_id",
+            "as_of",
+        ),
+        Index(
+            "ix_player_availability_snapshots_team_as_of",
+            "team_id",
+            "as_of",
+        ),
+    )
+
+    id: Mapped[str] = mapped_column(String(220), primary_key=True)
+    player_id: Mapped[str] = mapped_column(ForeignKey("players.id"), index=True, nullable=False)
+    team_id: Mapped[str] = mapped_column(ForeignKey("teams.id"), index=True, nullable=False)
+    match_id: Mapped[Optional[str]] = mapped_column(ForeignKey("matches.id"), index=True)
+    status: Mapped[str] = mapped_column(String(32), index=True, nullable=False)
+    reason: Mapped[Optional[str]] = mapped_column(Text)
+    severity: Mapped[Optional[str]] = mapped_column(String(32))
+    expected_return_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
+    source: Mapped[str] = mapped_column(String(96), index=True, nullable=False)
+    source_type: Mapped[str] = mapped_column(String(32), index=True, nullable=False)
+    source_record_id: Mapped[Optional[str]] = mapped_column(String(160), index=True)
+    as_of: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True, nullable=False)
+    confidence: Mapped[float] = mapped_column(Float, nullable=False)
+    metadata_json: Mapped[dict[str, object]] = mapped_column(JSON, default=dict, nullable=False)
+    imported_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+    match: Mapped[Optional[Match]] = relationship()
+    team: Mapped[Team] = relationship()
+    player: Mapped[Player] = relationship()
+
+
 class SourceEntityMapping(Base):
     __tablename__ = "source_entity_mappings"
     __table_args__ = (
@@ -257,6 +308,15 @@ class MatchPrediction(Base):
     __tablename__ = "match_predictions"
     __table_args__ = (
         Index("ix_match_predictions_match_predicted", "match_id", "predicted_at"),
+        Index(
+            "uq_match_predictions_current_match_type",
+            "match_id",
+            "prediction_type",
+            unique=True,
+            postgresql_where=text(
+                "status = 'current' AND prediction_type <> 'historical_backtest'"
+            ),
+        ).ddl_if(dialect="postgresql"),
     )
 
     id: Mapped[str] = mapped_column(String(180), primary_key=True)

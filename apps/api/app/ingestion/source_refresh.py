@@ -6,7 +6,7 @@ import time
 from contextlib import contextmanager
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from typing import Iterator
+from typing import Callable, Iterator
 from urllib.request import Request, urlopen
 
 from wc26.data.aliases import canonical_team_name
@@ -92,10 +92,29 @@ def fetch_espn_worldcup_results(today: date | None = None) -> list[dict[str, obj
     return results
 
 
-def fetch_json(url: str) -> dict[str, object]:
-    request = Request(url, headers={"User-Agent": "wc26-source-refresh/0.1"})
-    with urlopen(request, timeout=30) as response:
-        return json.loads(response.read().decode("utf-8"))
+def fetch_json(
+    url: str,
+    *,
+    attempts: int = 3,
+    base_delay_seconds: float = 0.5,
+    sleep: Callable[[float], object] = time.sleep,
+    opener: Callable[..., object] = urlopen,
+) -> dict[str, object]:
+    if attempts < 1:
+        raise ValueError("attempts must be at least 1")
+    for attempt in range(1, attempts + 1):
+        request = Request(url, headers={"User-Agent": "wc26-source-refresh/0.1"})
+        try:
+            with opener(request, timeout=30) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+            if not isinstance(payload, dict):
+                raise ValueError("Expected ESPN JSON response to be an object")
+            return payload
+        except Exception:
+            if attempt == attempts:
+                raise
+            sleep(base_delay_seconds * (2 ** (attempt - 1)))
+    raise RuntimeError("unreachable fetch_json retry state")
 
 
 def espn_event_result(event: object) -> dict[str, object] | None:
